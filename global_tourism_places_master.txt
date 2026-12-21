@@ -1,0 +1,894 @@
+GLOBAL TOURISM PLACES MASTER LIST
+=================================
+Purpose: Seed destination/attraction data for a tourism web application.
+Hierarchy: CONTINENT -> COUNTRY -> CITY/REGION -> TOURIST PLACES
+Seed coverage: 7 continent groups | 107 country/region entries | 518 destination clusters
+
+
+### AFRICA
+==========
+
+Egypt
+-----
+  - Cairo: Pyramids of Giza; Great Sphinx; Egyptian Museum; Khan el-Khalili; Al-Azhar Mosque
+  - Luxor: Valley of the Kings; Karnak Temple; Luxor Temple; Colossi of Memnon
+  - Aswan: Philae Temple; Nubian villages; Nile River; Abu Simbel
+  - Sharm El Sheikh: Naama Bay; Ras Mohammed; Red Sea diving; SOHO Square
+  - Alexandria: Bibliotheca Alexandrina; Qaitbay Citadel; Montaza Palace
+
+Morocco
+-------
+  - Marrakesh: Jemaa el-Fnaa; Bahia Palace; Majorelle Garden; Koutoubia Mosque
+  - Fez: Fes el Bali; Al Quaraouiyine; Bou Inania Madrasa; tanneries
+  - Chefchaouen: Blue Medina; Kasbah; Spanish Mosque
+  - Casablanca: Hassan II Mosque; Corniche; Habous Quarter
+  - Rabat: Kasbah of the Udayas; Hassan Tower; Mohammed V Mausoleum
+  - Merzouga: Erg Chebbi dunes; Sahara desert camps; camel trekking
+  - Essaouira: Medina; Skala de la Ville; beaches; harbour
+
+South Africa
+------------
+  - Cape Town: Table Mountain; Robben Island; V&A Waterfront; Cape Point; Boulders Beach
+  - Johannesburg: Apartheid Museum; Soweto; Constitution Hill; Maboneng
+  - Kruger National Park: safari; wildlife drives; wilderness camps
+  - Durban: Golden Mile; uShaka Marine World; beaches
+  - Garden Route: Knysna; Plettenberg Bay; Tsitsikamma; Wilderness
+
+Kenya
+-----
+  - Nairobi: Nairobi National Park; Giraffe Centre; Karen Blixen Museum; David Sheldrick Wildlife Centre
+  - Maasai Mara: safari; Great Migration; Maasai villages
+  - Mombasa: Fort Jesus; Old Town; Diani Beach; marine parks
+  - Amboseli: Mount Kilimanjaro views; elephants; safari
+  - Lake Nakuru: national park; flamingos; rhinos
+
+Tanzania
+--------
+  - Serengeti: Great Migration; safari; Olduvai region
+  - Ngorongoro: Crater; wildlife; Maasai communities
+  - Zanzibar: Stone Town; Nungwi; Kendwa; Jozani Forest
+  - Arusha: safari gateway; Arusha National Park
+  - Mount Kilimanjaro: trekking routes; Uhuru Peak
+
+Mauritius
+---------
+  - Port Louis: Central Market; Aapravasi Ghat; waterfront; museums
+  - Grand Baie: beaches; boating; shopping
+  - Le Morne: Le Morne Brabant; lagoon; beaches
+  - Chamarel: Seven Coloured Earth; Chamarel Waterfall
+  - Black River Gorges: rainforest; hiking; viewpoints
+
+Seychelles
+----------
+  - Mahé: Victoria; Beau Vallon; Morne Seychellois National Park
+  - Praslin: Vallée de Mai; Anse Lazio; Anse Georgette
+  - La Digue: Anse Source d'Argent; Grand Anse; cycling
+
+Namibia
+-------
+  - Windhoek: Independence Memorial; National Museum; Christ Church
+  - Sossusvlei: red dunes; Deadvlei; Sesriem Canyon
+  - Swakopmund: beaches; desert excursions; coastal activities
+  - Etosha: Etosha National Park; wildlife viewing
+  - Fish River Canyon: viewpoints; hiking; canyon landscapes
+
+Botswana
+--------
+  - Okavango Delta: mokoro trips; safari; wildlife
+  - Chobe National Park: elephants; river safari; game drives
+  - Maun: Okavango gateway; cultural experiences
+  - Makgadikgadi Pans: salt pans; wildlife; Kubu Island
+
+Zambia
+------
+  - Livingstone: Victoria Falls; Zambezi River; Devil's Pool
+  - South Luangwa: safari; walking safari
+  - Lower Zambezi: safari; canoeing; river wildlife
+
+Zimbabwe
+--------
+  - Victoria Falls: Victoria Falls; Zambezi; viewpoints; adventure activities
+  - Hwange National Park: elephants; safari
+  - Harare: National Heroes Acre; Mukuvisi Woodlands; museums
+  - Great Zimbabwe: Great Zimbabwe ruins
+
+Uganda
+------
+  - Kampala: Uganda Museum; Kasubi Tombs; markets
+  - Bwindi: gorilla trekking; Bwindi Impenetrable Forest
+  - Queen Elizabeth National Park: safari; Kazinga Channel
+  - Murchison Falls: waterfall; Nile; safari
+  - Jinja: Source of the Nile; rafting; adventure activities
+
+Rwanda
+------
+  - Kigali: Kigali Genocide Memorial; markets; museums
+  - Volcanoes National Park: gorilla trekking; volcano hiking
+  - Lake Kivu: Gisenyi; Kibuye; lake activities
+
+Ethiopia
+--------
+  - Addis Ababa: National Museum; Holy Trinity Cathedral; Merkato
+  - Lalibela: rock-hewn churches
+  - Gondar: Fasil Ghebbi; Debre Birhan Selassie
+  - Simien Mountains: trekking; wildlife
+  - Axum: obelisks; archaeological sites
+
+Madagascar
+----------
+  - Antananarivo: Rova; markets; museums
+  - Avenue of the Baobabs: baobab landscape
+  - Andasibe-Mantadia: lemurs; rainforest
+  - Nosy Be: beaches; diving; marine life
+
+Ghana
+-----
+  - Accra: Kwame Nkrumah Memorial; Independence Square; Labadi Beach
+  - Cape Coast: Cape Coast Castle; Kakum National Park
+  - Kumasi: Manhyia Palace; Kejetia Market
+  - Elmina: Elmina Castle; historic harbour
+
+Senegal
+-------
+  - Dakar: African Renaissance Monument; markets; museums
+  - Gorée Island: historic island; House of Slaves
+  - Saint-Louis: historic centre; Faidherbe Bridge
+  - Saly: beaches; resorts
+
+Tunisia
+-------
+  - Tunis: Medina; Bardo Museum; Carthage
+  - Sidi Bou Said: blue-and-white village; Mediterranean views
+  - Hammamet: beaches; old town
+  - Tozeur: oasis; desert excursions
+
+Algeria
+-------
+  - Algiers: Casbah; Martyrs' Memorial; waterfront
+  - Oran: Fort Santa Cruz; old town
+  - Constantine: suspension bridges; gorge
+  - Tamanrasset: Hoggar Mountains; Sahara
+
+Mozambique
+----------
+  - Maputo: Maputo Fortress; Central Market; waterfront
+  - Tofo: beaches; diving; whale sharks
+  - Bazaruto Archipelago: islands; diving; marine life
+  - Quirimbas: islands; beaches; marine activities
+
+Malawi
+------
+  - Lilongwe: Lilongwe Wildlife Centre; city markets
+  - Lake Malawi: beaches; snorkeling; kayaking
+  - Liwonde: safari; elephants; river
+
+Cameroon
+--------
+  - Yaoundé: National Museum; Mfoundi Market
+  - Douala: markets; waterfront
+  - Mount Cameroon: hiking; volcano landscapes
+  - Waza National Park: wildlife
+
+Côte d’Ivoire
+-------------
+  - Abidjan: Plateau; St Paul's Cathedral; Banco National Park
+  - Grand-Bassam: historic quarter; beaches
+  - Yamoussoukro: Basilica of Our Lady of Peace
+
+São Tomé and Príncipe
+---------------------
+  - São Tomé: historic centre; plantations; markets
+  - Príncipe: rainforest; beaches; biodiversity
+  - Pico Cão Grande: volcanic landscape
+
+### ASIA
+========
+
+India
+-----
+  - Delhi: Red Fort; India Gate; Qutub Minar; Humayun's Tomb; Lotus Temple; Akshardham
+  - Agra: Taj Mahal; Agra Fort; Fatehpur Sikri; Mehtab Bagh
+  - Jaipur: Amber Fort; City Palace; Hawa Mahal; Jantar Mantar; Jal Mahal
+  - Mumbai: Gateway of India; Marine Drive; Elephanta Caves; CSMVS; Colaba
+  - Goa: Baga; Calangute; Anjuna; Old Goa; Basilica of Bom Jesus; Dudhsagar Falls
+  - Varanasi: Dashashwamedh Ghat; Assi Ghat; Kashi Vishwanath; Ganges ghats
+  - Udaipur: City Palace; Lake Pichola; Jag Mandir; Sajjangarh
+  - Jodhpur: Mehrangarh Fort; Jaswant Thada; blue city
+  - Jaisalmer: Jaisalmer Fort; Patwon Ki Haveli; Sam Sand Dunes
+  - Kerala: Kochi; Munnar; Alleppey; Thekkady; Varkala; Kovalam
+  - Kashmir: Srinagar; Dal Lake; Gulmarg; Pahalgam; Sonamarg
+  - Ladakh: Leh; Pangong Lake; Nubra Valley; Khardung La; monasteries
+  - Himachal Pradesh: Shimla; Manali; Dharamshala; Kasol; Spiti
+  - Uttarakhand: Rishikesh; Haridwar; Nainital; Mussoorie; Valley of Flowers
+  - Tamil Nadu: Chennai; Mahabalipuram; Madurai; Ooty; Rameswaram; Kanyakumari
+  - Karnataka: Bengaluru; Mysuru; Hampi; Coorg; Gokarna
+  - Sikkim: Gangtok; Tsomgo Lake; Nathula; Pelling
+  - Northeast India: Shillong; Cherrapunji; Kaziranga; Tawang; Ziro; Majuli
+
+Japan
+-----
+  - Tokyo: Shibuya; Shinjuku; Asakusa; Meiji Shrine; Tokyo Skytree; teamLab
+  - Kyoto: Fushimi Inari; Kiyomizu-dera; Arashiyama; Gion; Kinkaku-ji
+  - Osaka: Dotonbori; Osaka Castle; Umeda; Universal Studios Japan
+  - Nara: Todai-ji; Nara Park; Kasuga Taisha
+  - Hiroshima: Peace Memorial Park; Atomic Bomb Dome; Miyajima
+  - Mount Fuji: Fuji Five Lakes; Chureito Pagoda; Hakone
+  - Hokkaido: Sapporo; Niseko; Furano; Otaru
+  - Okinawa: Naha; beaches; islands; marine activities
+
+China
+-----
+  - Beijing: Great Wall; Forbidden City; Temple of Heaven; Summer Palace
+  - Shanghai: Bund; Yu Garden; Pudong; Shanghai Tower
+  - Xi'an: Terracotta Army; Ancient City Wall; Muslim Quarter
+  - Chengdu: Giant Panda Base; Jinli Street
+  - Guilin/Yangshuo: Li River; karst mountains; Xingping
+  - Zhangjiajie: national park; Tianzi Mountains; glass bridge
+  - Hangzhou: West Lake; Lingyin Temple; tea villages
+  - Hong Kong: Victoria Peak; Victoria Harbour; Tsim Sha Tsui; Big Buddha
+  - Macau: Historic Centre; Ruins of St Paul's; Senado Square; Cotai
+
+Thailand
+--------
+  - Bangkok: Grand Palace; Wat Pho; Wat Arun; Chatuchak; Chinatown
+  - Chiang Mai: Old City; Doi Suthep; night markets
+  - Phuket: Patong; Old Town; Big Buddha area; island trips
+  - Krabi: Railay Beach; Ao Nang; Phi Phi access; islands
+  - Ayutthaya: historic temples; ruins
+  - Pattaya: Sanctuary of Truth; beaches; viewpoints
+  - Koh Samui: beaches; Ang Thong; temples
+  - Koh Phi Phi: Maya Bay; viewpoints; snorkeling
+
+Indonesia
+---------
+  - Bali: Ubud; Uluwatu; Seminyak; Canggu; Nusa Dua; Tegallalang
+  - Jakarta: Kota Tua; National Monument; museums
+  - Yogyakarta: Borobudur; Prambanan; Sultan's Palace
+  - Komodo: Komodo National Park; Pink Beach; Padar Island
+  - Lombok: Mount Rinjani; Kuta Lombok; Gili Islands
+  - Raja Ampat: islands; diving; marine biodiversity
+
+Singapore
+---------
+  - Marina Bay: Marina Bay Sands; Gardens by the Bay; Merlion
+  - Sentosa: Universal Studios Singapore; beaches; S.E.A. Aquarium
+  - Chinatown: Buddha Tooth Relic Temple; markets
+  - Little India: Sri Veeramakaliamman Temple; markets
+  - Singapore Zoo: zoo; Night Safari; River Wonders
+
+Malaysia
+--------
+  - Kuala Lumpur: Petronas Towers; Batu Caves; Bukit Bintang; KLCC
+  - Penang: George Town; street art; Kek Lok Si; food markets
+  - Langkawi: Sky Bridge; beaches; cable car
+  - Malacca: Jonker Street; A Famosa; historic centre
+  - Sabah: Mount Kinabalu; islands; wildlife
+  - Sarawak: Kuching; caves; rainforests
+
+Vietnam
+-------
+  - Hanoi: Old Quarter; Hoan Kiem Lake; Temple of Literature
+  - Ho Chi Minh City: War Remnants Museum; Ben Thanh Market; Cu Chi Tunnels
+  - Ha Long Bay: cruises; karst islands; caves
+  - Hoi An: Ancient Town; Japanese Covered Bridge; lantern streets
+  - Da Nang: My Khe Beach; Marble Mountains; Golden Bridge
+  - Ninh Binh: Trang An; Tam Coc; Hoa Lu
+
+Nepal
+-----
+  - Kathmandu: Durbar Square; Swayambhunath; Pashupatinath; Boudhanath
+  - Pokhara: Phewa Lake; Sarangkot; World Peace Pagoda
+  - Everest Region: Everest Base Camp; Namche Bazaar; mountain trekking
+  - Chitwan: Chitwan National Park; jungle safari
+  - Lumbini: Maya Devi Temple; monasteries
+
+Bhutan
+------
+  - Thimphu: Buddha Dordenma; Tashichho Dzong; markets
+  - Paro: Tiger's Nest; Paro Dzong; National Museum
+  - Punakha: Punakha Dzong; suspension bridge
+  - Phobjikha: valley; Gangtey Monastery
+
+Sri Lanka
+---------
+  - Colombo: Galle Face Green; Gangaramaya Temple; markets
+  - Kandy: Temple of the Tooth; Kandy Lake; Peradeniya
+  - Sigiriya: Lion Rock; ancient palace
+  - Ella: Nine Arches Bridge; Little Adam's Peak; tea country
+  - Galle: Galle Fort; lighthouse; beaches
+  - Yala: Yala National Park; safari
+  - Mirissa: beach; whale watching
+
+Maldives
+--------
+  - Malé: Old Friday Mosque; Sultan Park; local markets
+  - North Malé Atoll: resorts; diving; snorkeling
+  - Ari Atoll: resorts; manta rays; whale sharks
+  - Baa Atoll: Hanifaru Bay; marine life
+
+UAE
+---
+  - Dubai: Burj Khalifa; Dubai Mall; Palm Jumeirah; Dubai Marina; Museum of the Future; Burj Al Arab
+  - Abu Dhabi: Sheikh Zayed Grand Mosque; Louvre Abu Dhabi; Qasr Al Watan; Corniche
+  - Sharjah: Al Noor Mosque; heritage area; museums
+  - Ras Al Khaimah: Jebel Jais; desert; beaches
+
+Turkey
+------
+  - Istanbul: Hagia Sophia; Blue Mosque; Topkapi Palace; Grand Bazaar; Bosphorus
+  - Cappadocia: Göreme; hot-air balloons; underground cities; valleys
+  - Antalya: Kaleici; beaches; Duden Waterfalls
+  - Pamukkale: travertines; Hierapolis
+  - Ephesus: ancient city; Library of Celsus
+  - Bodrum: castle; marina; beaches
+
+Jordan
+------
+  - Amman: Citadel; Roman Theatre; downtown
+  - Petra: Treasury; Monastery; Siq; Royal Tombs
+  - Wadi Rum: desert; camps; jeep tours
+  - Dead Sea: resorts; floating; mud treatments
+  - Jerash: Roman ruins; colonnaded streets
+
+Saudi Arabia
+------------
+  - Riyadh: Diriyah; Kingdom Centre; National Museum; Edge of the World
+  - Jeddah: Al-Balad; Corniche; waterfront
+  - AlUla: Hegra; Elephant Rock; AlUla Old Town; canyons
+  - Mecca: Masjid al-Haram and pilgrimage sites
+  - Medina: Prophet's Mosque and pilgrimage sites
+
+South Korea
+-----------
+  - Seoul: Gyeongbokgung; Bukchon; Myeongdong; N Seoul Tower; Hongdae
+  - Busan: Haeundae; Gamcheon Culture Village; Jagalchi Market
+  - Jeju: Hallasan; Seongsan Ilchulbong; waterfalls; beaches
+  - Gyeongju: Bulguksa; historic areas; royal tombs
+
+Philippines
+-----------
+  - Manila: Intramuros; Rizal Park; National Museum
+  - Palawan: El Nido; Coron; lagoons; island beaches
+  - Boracay: White Beach; Bulabog Beach
+  - Cebu: Kawasan Falls; diving; islands
+  - Bohol: Chocolate Hills; tarsiers; Panglao
+  - Siargao: surfing; island lagoons
+
+Qatar
+-----
+  - Doha: Souq Waqif; Museum of Islamic Art; National Museum; Corniche
+  - The Pearl-Qatar: marina; shopping; dining
+  - Khor Al Adaid: Inland Sea; dunes; desert
+
+Oman
+----
+  - Muscat: Sultan Qaboos Grand Mosque; Mutrah Souq; Royal Opera House
+  - Nizwa: Nizwa Fort; souq
+  - Wahiba Sands: desert camps; dune activities
+  - Wadi Shab: canyon; pools; hiking
+  - Salalah: beaches; wadis; khareef landscapes
+
+Georgia
+-------
+  - Tbilisi: Old Town; Narikala; sulfur baths; Freedom Square
+  - Kazbegi: Gergeti Trinity Church; Caucasus mountains
+  - Batumi: Black Sea boulevard; botanical garden
+  - Kakheti: vineyards; wineries; monasteries
+
+Armenia
+-------
+  - Yerevan: Cascade; Republic Square; museums
+  - Geghard: monastery; Azat Gorge
+  - Lake Sevan: lake; monasteries; beaches
+  - Tatev: monastery; Wings of Tatev cableway
+
+Azerbaijan
+----------
+  - Baku: Old City; Flame Towers; Heydar Aliyev Centre; boulevard
+  - Gobustan: rock art; mud volcanoes
+  - Sheki: Palace of Sheki Khans; old town
+
+Kazakhstan
+----------
+  - Almaty: Kok-Tobe; Medeu; Shymbulak; Big Almaty Lake
+  - Astana: Bayterek; modern architecture; National Museum
+  - Charyn Canyon: canyon viewpoints; hiking
+  - Kolsai Lakes: alpine lakes; hiking
+
+Uzbekistan
+----------
+  - Samarkand: Registan; Shah-i-Zinda; Gur-e-Amir
+  - Bukhara: Kalon Mosque; Ark Fortress; old city
+  - Khiva: Itchan Kala; city walls; minarets
+  - Tashkent: Chorsu Bazaar; museums; metro
+
+### EUROPE
+==========
+
+France
+------
+  - Paris: Eiffel Tower; Louvre; Notre-Dame; Montmartre; Arc de Triomphe; Versailles
+  - Nice: Promenade des Anglais; Old Town; Castle Hill
+  - Lyon: Vieux Lyon; Basilica of Notre-Dame de Fourvière; food districts
+  - Bordeaux: historic centre; wine region
+  - Strasbourg: Petite France; Strasbourg Cathedral
+  - Normandy: Mont-Saint-Michel; D-Day beaches
+  - French Riviera: Cannes; Antibes; Saint-Tropez
+
+Italy
+-----
+  - Rome: Colosseum; Vatican Museums; St Peter's Basilica; Trevi Fountain; Pantheon
+  - Florence: Duomo; Uffizi; Ponte Vecchio; Palazzo Vecchio
+  - Venice: St Mark's Square; Grand Canal; Rialto; Murano; Burano
+  - Milan: Duomo; Galleria Vittorio Emanuele II; Last Supper
+  - Naples: historic centre; Pompeii; Vesuvius
+  - Amalfi Coast: Positano; Amalfi; Ravello; coastal roads
+  - Tuscany: Florence; Siena; Pisa; San Gimignano; vineyards
+  - Dolomites: Cortina d'Ampezzo; Tre Cime; alpine villages
+
+Spain
+-----
+  - Barcelona: Sagrada Família; Park Güell; Gothic Quarter; La Rambla
+  - Madrid: Prado; Royal Palace; Retiro Park; Plaza Mayor
+  - Seville: Alcázar; Cathedral; Plaza de España; Santa Cruz
+  - Granada: Alhambra; Albaicín
+  - Valencia: City of Arts and Sciences; old town; beaches
+  - Mallorca: Palma; beaches; Serra de Tramuntana
+  - Ibiza: beaches; Dalt Vila; nightlife
+  - San Sebastián: La Concha; Old Town; food
+
+United Kingdom
+--------------
+  - London: Big Ben; Tower of London; British Museum; Buckingham Palace; London Eye
+  - Edinburgh: Edinburgh Castle; Royal Mile; Arthur's Seat
+  - Bath: Roman Baths; Royal Crescent
+  - Oxford: University; Bodleian Library; historic centre
+  - Cambridge: colleges; River Cam; King's College
+  - York: York Minster; Shambles; city walls
+  - Lake District: Windermere; hiking; villages
+  - Scottish Highlands: Glencoe; Loch Ness; Isle of Skye
+  - Wales: Snowdonia; Cardiff Castle; Pembrokeshire
+
+Switzerland
+-----------
+  - Bern: Old Town; Zytglogge; Bear Park
+  - Montreux: Lake Geneva; Chillon Castle; vineyards
+
+Germany
+-------
+  - Berlin: Brandenburg Gate; Museum Island; Berlin Wall; Reichstag
+  - Munich: Marienplatz; Nymphenburg; English Garden; Neuschwanstein access
+  - Hamburg: Speicherstadt; harbour; Elbphilharmonie
+  - Cologne: Cologne Cathedral; Rhine
+  - Frankfurt: Römerberg; skyline; museums
+  - Black Forest: Triberg; Freiburg; scenic villages
+  - Rhine Valley: castles; vineyards; river cruises
+
+Greece
+------
+  - Athens: Acropolis; Parthenon; Acropolis Museum; Plaka
+  - Santorini: Oia; Fira; caldera; volcanic islands
+  - Mykonos: Chora; beaches; windmills
+  - Crete: Chania; Heraklion; Knossos; beaches
+  - Rhodes: Old Town; Palace of the Grand Master; beaches
+  - Meteora: cliff monasteries
+
+Portugal
+--------
+  - Lisbon: Belém; Alfama; São Jorge Castle; Praça do Comércio
+  - Porto: Ribeira; Dom Luís I Bridge; wine cellars
+  - Sintra: Pena Palace; Quinta da Regaleira; Moorish Castle
+  - Algarve: Lagos; Benagil; beaches; cliffs
+  - Madeira: Funchal; levadas; viewpoints; mountains
+
+Netherlands
+-----------
+  - Amsterdam: canals; Rijksmuseum; Van Gogh Museum; Anne Frank House
+  - Rotterdam: Cube Houses; Markthal; modern architecture
+  - The Hague: Mauritshuis; Peace Palace; Scheveningen
+  - Keukenhof/Lisse: seasonal gardens
+  - Giethoorn: canals; village
+
+Austria
+-------
+  - Vienna: Schönbrunn; Hofburg; Belvedere; St Stephen's Cathedral
+  - Salzburg: Old Town; Hohensalzburg Fortress; Mirabell
+  - Innsbruck: Golden Roof; Nordkette; alpine views
+  - Hallstatt: village; lake; salt mine
+
+Czechia
+-------
+  - Prague: Charles Bridge; Prague Castle; Old Town Square; Astronomical Clock
+  - Český Krumlov: historic centre; castle
+  - Karlovy Vary: spa town; colonnades
+
+Norway
+------
+  - Oslo: Vigeland Park; Opera House; museums
+  - Bergen: Bryggen; Fløibanen; fjords
+  - Tromsø: northern lights; Arctic activities
+  - Lofoten: islands; fishing villages; hiking
+  - Geirangerfjord: fjord cruises; viewpoints
+
+Sweden
+------
+  - Stockholm: Gamla Stan; Vasa Museum; archipelago
+  - Gothenburg: canals; archipelago; Liseberg
+  - Abisko: northern lights; hiking
+
+Denmark
+-------
+  - Copenhagen: Nyhavn; Tivoli; Rosenborg; Little Mermaid
+  - Aarhus: ARoS; Den Gamle By
+  - Bornholm: cliffs; beaches; villages
+
+Finland
+-------
+  - Helsinki: Suomenlinna; Helsinki Cathedral; Market Square
+  - Rovaniemi: Arctic Circle; Santa Claus Village
+  - Finnish Lapland: northern lights; husky and winter activities
+
+Iceland
+-------
+  - Reykjavik: Hallgrímskirkja; Harpa; geothermal pools
+  - Golden Circle: Þingvellir; Geysir; Gullfoss
+  - South Coast: Seljalandsfoss; Skógafoss; Reynisfjara
+  - Jökulsárlón: glacier lagoon; Diamond Beach
+  - Blue Lagoon: geothermal spa
+
+Ireland
+-------
+  - Dublin: Trinity College; Guinness Storehouse; Temple Bar; Dublin Castle
+  - Cliffs of Moher: cliffs; Atlantic views
+  - Galway: Latin Quarter; coast
+  - Killarney: national park; lakes; Ring of Kerry
+  - Cork: English Market; Cobh access
+
+Croatia
+-------
+  - Dubrovnik: Old Town; city walls; Fort Lovrijenac
+  - Split: Diocletian's Palace; Riva
+  - Plitvice Lakes: waterfalls; lakes; trails
+  - Hvar: old town; beaches; islands
+  - Zagreb: Upper Town; museums; markets
+
+Poland
+------
+  - Kraków: Wawel Castle; Old Town; Kazimierz
+  - Warsaw: Old Town; Royal Castle; museums
+  - Gdańsk: Long Market; waterfront; historic centre
+  - Wrocław: Market Square; islands; dwarf statues
+
+Hungary
+-------
+  - Budapest: Parliament; Buda Castle; Fisherman's Bastion; thermal baths
+  - Lake Balaton: lake resorts; villages
+  - Eger: castle; wine region
+
+Slovenia
+--------
+  - Ljubljana: Old Town; Ljubljana Castle; riverfront
+  - Lake Bled: lake; island church; castle
+  - Lake Bohinj: lake; Alps; hiking
+  - Postojna: cave; Predjama Castle
+
+Romania
+-------
+  - Bucharest: Old Town; Palace of Parliament; museums
+  - Brașov: Old Town; Black Church; mountain access
+  - Sibiu: historic centre; squares
+  - Transylvania: Bran Castle; fortified villages
+
+Scotland
+--------
+  - Edinburgh: Castle; Royal Mile; Arthur's Seat
+  - Isle of Skye: Old Man of Storr; Fairy Pools; Quiraing
+  - Glencoe: mountains; hiking
+  - Loch Ness: lake; Urquhart Castle
+
+Malta
+-----
+  - Valletta: St John's Co-Cathedral; Grand Harbour; Upper Barrakka
+  - Mdina: Silent City; cathedral; old streets
+  - Gozo: Citadel; beaches; villages
+  - Comino: Blue Lagoon
+
+### NORTH AMERICA
+=================
+
+United States
+-------------
+  - New York City: Times Square; Central Park; Statue of Liberty; Empire State Building; museums
+  - Los Angeles: Hollywood; Santa Monica; Griffith Observatory; Getty
+  - San Francisco: Golden Gate Bridge; Alcatraz; Fisherman's Wharf; Lombard Street
+  - Las Vegas: Strip; shows; hotels; Red Rock Canyon
+  - Orlando: Walt Disney World; Universal Orlando; theme parks
+  - Miami: South Beach; Art Deco District; Everglades access
+  - Washington DC: National Mall; Smithsonian museums; Capitol; White House
+  - Chicago: Millennium Park; Art Institute; architecture cruises
+  - New Orleans: French Quarter; Bourbon Street; jazz; Garden District
+  - Boston: Freedom Trail; Harvard area; waterfront
+  - Seattle: Space Needle; Pike Place Market; waterfront
+  - Grand Canyon: South Rim; viewpoints; hiking
+  - Yellowstone: geysers; Grand Prismatic; wildlife
+  - Yosemite: Yosemite Valley; waterfalls; Half Dome
+  - Zion: canyon; hiking; viewpoints
+  - Great Smoky Mountains: mountains; hiking; wildlife
+  - Hawaii: Oahu; Maui; Big Island; Kauai; beaches; volcanoes
+
+Canada
+------
+  - Toronto: CN Tower; Harbourfront; Royal Ontario Museum; islands
+  - Vancouver: Stanley Park; Granville Island; Capilano; waterfront
+  - Montreal: Old Montreal; Notre-Dame Basilica; Mount Royal
+  - Quebec City: Old Quebec; Château Frontenac; fortifications
+  - Banff: Lake Louise; Moraine Lake; Rockies; gondola
+  - Jasper: national park; Maligne Lake; mountains
+  - Niagara Falls: waterfalls; viewpoints; boat experiences
+  - Whistler: skiing; hiking; village
+  - Ottawa: Parliament Hill; museums; Rideau Canal
+
+Mexico
+------
+  - Mexico City: Zócalo; National Museum of Anthropology; Chapultepec; Frida Kahlo Museum
+  - Cancún: beaches; hotel zone; nearby cenotes
+  - Tulum: archaeological site; beaches; cenotes
+  - Playa del Carmen: beaches; Quinta Avenida
+  - Chichén Itzá: Maya archaeological site
+  - Oaxaca: historic centre; Monte Albán; food culture
+  - Puerto Vallarta: beaches; Malecón; mountains
+  - Los Cabos: beaches; El Arco; marine activities
+
+Costa Rica
+----------
+  - San José: National Theatre; museums; markets
+  - Arenal: volcano; hot springs; La Fortuna
+  - Monteverde: cloud forest; hanging bridges
+  - Manuel Antonio: national park; beaches; wildlife
+  - Tamarindo: beaches; surfing
+
+Guatemala
+---------
+  - Antigua Guatemala: colonial centre; churches; volcano views
+  - Lake Atitlán: lake; villages; volcanoes
+  - Tikal: Maya ruins; rainforest
+  - Semuc Champey: pools; waterfalls
+
+Panama
+------
+  - Panama City: Panama Canal; Casco Viejo; skyline
+  - Bocas del Toro: islands; beaches; snorkeling
+  - Boquete: mountains; coffee; hiking
+  - San Blas Islands: islands; beaches; Indigenous culture
+
+Jamaica
+-------
+  - Montego Bay: beaches; resorts
+  - Kingston: Bob Marley Museum; cultural sites
+  - Ocho Rios: Dunn's River Falls; beaches
+  - Negril: Seven Mile Beach; cliffs; sunsets
+
+Dominican Republic
+------------------
+  - Punta Cana: beaches; resorts; excursions
+  - Santo Domingo: Colonial Zone; museums; waterfront
+  - Samaná: beaches; waterfalls; whale watching
+
+Cuba
+----
+  - Havana: Old Havana; Malecón; Capitol; classic architecture
+  - Varadero: beaches; resorts
+  - Viñales: valley; tobacco farms; caves
+
+Bahamas
+-------
+  - Nassau: Paradise Island; forts; beaches
+  - Exuma: swimming pigs; cays; beaches
+  - Grand Bahama: beaches; nature
+
+Barbados
+--------
+  - Bridgetown: historic centre; Parliament; waterfront
+  - St Lawrence Gap: nightlife; beaches
+  - Harrison's Cave: cave tours
+
+Puerto Rico
+-----------
+  - San Juan: Old San Juan; El Morro; beaches
+  - El Yunque: rainforest; waterfalls
+  - Vieques: bioluminescent bay; beaches
+
+Bermuda
+-------
+  - Hamilton: waterfront; museums
+  - Horseshoe Bay: beach
+  - St George's: historic town
+
+### SOUTH AMERICA
+=================
+
+Brazil
+------
+  - Rio de Janeiro: Christ the Redeemer; Sugarloaf; Copacabana; Ipanema; Tijuca
+  - São Paulo: Paulista Avenue; museums; Ibirapuera Park
+  - Salvador: Pelourinho; churches; waterfront
+  - Iguaçu Falls: waterfalls; national park
+  - Amazon: Manaus; rainforest; river excursions
+  - Florianópolis: beaches; islands
+  - Brasília: modernist architecture; monuments
+
+Argentina
+---------
+  - Buenos Aires: Plaza de Mayo; Recoleta; La Boca; Teatro Colón
+  - Iguazú: Iguazú Falls
+  - Patagonia: El Calafate; Perito Moreno Glacier
+  - Bariloche: lakes; mountains; skiing
+  - Mendoza: vineyards; Andes
+
+Peru
+----
+  - Lima: Miraflores; Barranco; historic centre; museums
+  - Cusco: historic centre; Sacsayhuamán; Sacred Valley
+  - Machu Picchu: Inca citadel; mountain scenery
+  - Arequipa: Plaza de Armas; Santa Catalina
+  - Lake Titicaca: islands; highland culture
+  - Nazca: Nazca Lines
+
+Chile
+-----
+  - Santiago: Plaza de Armas; museums; Sky Costanera
+  - Atacama Desert: Valle de la Luna; geysers; stargazing
+  - Torres del Paine: hiking; mountains; glaciers
+  - Valparaíso: colourful hills; historic quarter
+  - Easter Island: moai; Rapa Nui National Park
+
+Colombia
+--------
+  - Bogotá: La Candelaria; Gold Museum; Monserrate
+  - Cartagena: Walled City; Castillo San Felipe; beaches
+  - Medellín: Comuna 13; cable cars; museums
+  - Coffee Region: Salento; Cocora Valley; coffee farms
+  - Tayrona: beaches; rainforest; hiking
+
+Ecuador
+-------
+  - Quito: historic centre; TelefériQo; churches
+  - Galápagos: islands; wildlife; snorkeling
+  - Baños: waterfalls; hot springs; adventure
+  - Cuenca: historic centre; architecture
+  - Cotopaxi: volcano; national park
+
+Bolivia
+-------
+  - La Paz: cable cars; Moon Valley; markets
+  - Uyuni: Salar de Uyuni; salt flats; lagoons
+  - Sucre: colonial centre; museums
+  - Potosí: historic centre; Cerro Rico
+
+Uruguay
+-------
+  - Montevideo: Ciudad Vieja; Rambla; markets
+  - Punta del Este: beaches; La Mano; marina
+  - Colonia del Sacramento: historic quarter
+
+Venezuela
+---------
+  - Caracas: Ávila; museums; plazas
+  - Angel Falls: Canaima National Park; waterfall
+  - Los Roques: islands; beaches; diving
+
+Guyana
+------
+  - Georgetown: Stabroek Market; wooden architecture
+  - Kaieteur Falls: waterfall; rainforest
+
+Suriname
+--------
+  - Paramaribo: historic centre; waterfront; markets
+  - Central Suriname Nature Reserve: rainforest
+
+Paraguay
+--------
+  - Asunción: historic centre; Palacio de los López; waterfront
+  - Encarnación: waterfront; Jesuit missions access
+  - Jesuit Missions: Trinidad; Jesús
+
+### OCEANIA
+===========
+
+Australia
+---------
+  - Sydney: Opera House; Harbour Bridge; Bondi Beach; Royal Botanic Garden
+  - Melbourne: Federation Square; laneways; Great Ocean Road
+  - Brisbane: South Bank; Lone Pine; riverfront
+  - Gold Coast: Surfers Paradise; theme parks; beaches
+  - Cairns: Great Barrier Reef; Kuranda; rainforest
+  - Uluru: Uluru-Kata Tjuta National Park; Kata Tjuta
+  - Perth: Kings Park; beaches; Fremantle
+  - Tasmania: Hobart; Cradle Mountain; Freycinet
+
+New Zealand
+-----------
+  - Auckland: Sky Tower; harbour; Waiheke Island
+  - Queenstown: adventure sports; Lake Wakatipu; mountains
+  - Rotorua: geothermal areas; Māori culture
+  - Wellington: Te Papa; waterfront; cable car
+  - Christchurch: gardens; Antarctic Centre; Port Hills
+  - Milford Sound: fjord; cruises; waterfalls
+  - Franz Josef: glacier; rainforest
+
+Fiji
+----
+  - Nadi: Sri Siva Subramaniya Temple; markets; gateway to islands
+  - Denarau: resorts; marina
+  - Coral Coast: beaches; reefs
+  - Yasawa Islands: beaches; snorkeling; diving
+
+French Polynesia
+----------------
+  - Tahiti: Papeete; beaches; mountains
+  - Bora Bora: lagoon; Mount Otemanu; resorts
+  - Moorea: lagoon; hiking; beaches
+
+Samoa
+-----
+  - Apia: markets; museums; waterfront
+  - Upolu: To Sua Ocean Trench; beaches; waterfalls
+  - Savai'i: lava fields; villages; beaches
+
+Palau
+-----
+  - Koror: Rock Islands; diving; marine lakes
+  - Jellyfish Lake: marine experience
+  - Milky Way Lagoon: lagoon
+
+Vanuatu
+-------
+  - Port Vila: markets; waterfront
+  - Tanna: Mount Yasur; volcanic landscapes
+  - Espiritu Santo: beaches; Blue Holes; diving
+
+New Caledonia
+-------------
+  - Nouméa: beaches; museums; waterfront
+  - Île des Pins: beaches; lagoons
+  - Lifou: cliffs; beaches; marine life
+
+### ANTARCTICA
+==============
+
+Antarctic Peninsula
+-------------------
+  - Antarctic Peninsula: iceberg landscapes; penguin colonies; expedition cruises
+  - Deception Island: volcanic caldera; geothermal areas
+  - Lemaire Channel: dramatic cliffs; icebergs
+  - Port Lockroy: historic station; museum; penguins
+  - South Shetland Islands: penguin colonies; expedition landings
+
+EXPANSION TARGETS FOR THE TOURISM APP
+=====================================
+The dataset is intentionally organized for app ingestion and can be expanded with:
+- country
+- state/province/region
+- city/town/village
+- attraction
+- attraction category
+- latitude/longitude
+- description
+- best season
+- opening hours
+- ticket price
+- activities
+- accessibility
+- family/couple/solo suitability
+- image URL
+- official website
+- UNESCO / national heritage status
+
+DATASET NOTE
+============
+This is a curated tourism seed dataset, not a literal list of every physical place on Earth.
+A literal "every place" dataset is not finite in practice because cities contain thousands of
+businesses, streets, viewpoints, trails, villages and temporary attractions. For a production
+tourism application, this seed should be combined with a maintained places/POI source and
+regularly updated.
