@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Heart, X, Trash2, ArrowRight, Calendar } from 'lucide-react';
 import { sizedImage } from '../utils/image';
+import { formatRange } from '../utils/dates';
 
 const TIER_LABEL = { budget: 'Eco', midRange: 'Mid-Range', luxury: 'Luxury' };
 
@@ -58,7 +59,8 @@ export default function SavedTripsModal({ trips, onOpen, onRemove, onClose }) {
                 <button onClick={() => onOpen(trip)} className="flex-1 min-w-0 text-left">
                   <span className="block font-extrabold text-sm text-[#1a1a2e] font-heading truncate">{trip.name}</span>
                   <span className="text-xs text-slate-500 flex items-center gap-1.5">
-                    <Calendar className="h-3 w-3" /> {trip.params.days} days · {TIER_LABEL[trip.params.tier]}
+                    <Calendar className="h-3 w-3" /> {trip.params.start && `${formatRange(trip.params.start, trip.params.days)} · `}
+                    {trip.params.days} {trip.params.days === 1 ? 'day' : 'days'} · {TIER_LABEL[trip.params.tier]}
                   </span>
                 </button>
                 <button

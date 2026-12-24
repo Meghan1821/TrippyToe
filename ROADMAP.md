@@ -11,7 +11,7 @@ Effort: 🟢 small (≤1 day) · 🟡 medium (2–5 days) · 🔴 large (1–3 w
 
 | # | Feature | Reference | Effort | Notes |
 |---|---------|-----------|--------|-------|
-| 1 | **Date picker instead of "number of days"** | MMT/Goibibo search bar | 🟢 | Pick from and to dates. Shows weekday names in the itinerary and enables season warnings ("Monsoon in Goa"). |
+| 1 | **Date picker instead of "number of days"** | MMT/Goibibo search bar | ✅ done | Pick from and to dates. Shows weekday names in the itinerary. Still open: season warnings ("Monsoon in Goa"). |
 | 2 | **Travellers & rooms selector** | MMT "Rooms & Guests" | 🟢 | Adults, children and rooms. Multiply costs and pick room types to match. |
 | 3 | **Origin city ("From")** | Every OTA | 🟢 | Needed for realistic transport prices (Delhi→Goa vs Mumbai→Goa). |
 | 4 | **Recent searches** | MMT, Goibibo home | 🟢 | Last 5 searches as chips under the search bar (localStorage). |
@@ -41,7 +41,7 @@ Effort: 🟢 small (≤1 day) · 🟡 medium (2–5 days) · 🔴 large (1–3 w
 | # | Feature | Reference | Effort | Free source |
 |---|---------|-----------|--------|-------------|
 | 20 | **Interactive map of the itinerary** | Google Trips, Wanderlog | 🟡 | Leaflet + OpenStreetMap (free, no key). Pins per day, route lines. |
-| 21 | **Weather forecast for trip dates** | MMT "weather at destination" | 🟢 | Open-Meteo API (free, no key). |
+| 21 | **Weather forecast for trip dates** | MMT "weather at destination" | ✅ done | Open-Meteo API (free, no key). |
 | 22 | **Live currency rates** | n/a | 🟢 | Frankfurter API (free, no key). Replaces the hard-coded rates in `currency.js`. |
 | 23 | **Real AI itineraries** | MMT "Myra" assistant | 🟡 | A Vercel serverless function calls an LLM API. The current planner is template-based. |
 | 24 | **AI trip chat assistant** | MMT Myra, Booking AI | 🟡 | "Make day 2 more relaxed" or "add a vegetarian dinner spot". |

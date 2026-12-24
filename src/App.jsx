@@ -12,12 +12,15 @@ import RecommendedCarousel from './components/RecommendedCarousel';
 import DestinationGrid     from './components/DestinationGrid';
 import SettingsModal       from './components/SettingsModal';
 import SavedTripsModal     from './components/SavedTripsModal';
+import TripDates           from './components/TripDates';
 
 import { allDestinations, findDestinationById } from './data';
 import { generateAIItinerary }       from './utils/aiPlanner';
 import { findOrGenerateDestination } from './utils/destinationGenerator';
 import { sizedImage }                from './utils/image';
+import { MIN_DAYS, MAX_DAYS, clampDays, formatRange } from './utils/dates';
 import { useLocalStorage }           from './hooks/useLocalStorage';
+import { useForecast }               from './hooks/useForecast';
 import { useTripUrl, buildTripUrl }  from './hooks/useTripUrl';
 
 const TIERS = [
@@ -56,9 +59,9 @@ export default function App() {
   const [toast, setToast]                       = useState(null);
   const toastTimer = useRef(null);
 
-  /* ── Trip state lives in the URL (?dest=…&days=…&tier=…) ── */
+  /* ── Trip state lives in the URL (?dest=…&from=…&days=…&tier=…) ── */
   const [trip, setTrip] = useTripUrl();
-  const { days, tier: budgetTier } = trip;
+  const { start, days, tier: budgetTier } = trip;
   const excludedKey = trip.excluded.join(',');
 
   const activeDestination = useMemo(() => {
@@ -74,9 +77,11 @@ export default function App() {
   }, [activeDestination, excludedKey]);
 
   const itinerary = useMemo(() => activeDestination
-    ? generateAIItinerary({ destination: activeDestination, days, budgetTier, selectedPlaceIds })
+    ? generateAIItinerary({ destination: activeDestination, startDate: start, days, budgetTier, selectedPlaceIds })
     : null,
-  [activeDestination, days, budgetTier, selectedPlaceIds]);
+  [activeDestination, start, days, budgetTier, selectedPlaceIds]);
+
+  const forecast = useForecast(activeDestination, start, days);
 
   useEffect(() => {
     document.title = activeDestination
@@ -94,9 +99,9 @@ export default function App() {
   const destParams = (destination) =>
     findDestinationById(destination.id) ? { dest: destination.id } : { q: destination.name };
 
-  const handleSearch = ({ destination, days, budgetTier, customBudget }) => {
+  const handleSearch = ({ destination, start = null, days, budgetTier, customBudget }) => {
     setBudgetUSD(customBudget ?? null);
-    setTrip({ ...destParams(destination), days, tier: budgetTier, excluded: [] });
+    setTrip({ ...destParams(destination), start, days, tier: budgetTier, excluded: [] });
     scrollToResults();
   };
 
@@ -128,7 +133,7 @@ export default function App() {
     const url = window.location.href;
     const title = `${days}-day ${activeDestination.name} trip plan`;
     if (navigator.share) {
-      try { await navigator.share({ title, text: `Check out my ${title} on TrippyToe`, url }); return; }
+      try { await navigator.share({ title, text: `Check out my ${title}${start ? ` (${formatRange(start, days)})` : ''} on TrippyToe`, url }); return; }
       catch (e) { if (e.name === 'AbortError') return; }
     }
     try {
@@ -252,17 +257,18 @@ export default function App() {
               {/* Toolbar: adjust days & budget in place, share, save, print */}
               <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 p-3 rounded-xl mb-4 shadow-sm print:hidden">
                 <div className="flex flex-wrap items-center gap-3">
+                  <TripDates start={start} days={days} onChange={(next) => updateTrip({ start: next })} />
                   <div className="flex items-center rounded-lg border border-slate-200 bg-slate-50" aria-label="Trip length">
                     <button
-                      onClick={() => updateTrip({ days: Math.max(1, days - 1) })}
-                      disabled={days <= 1}
+                      onClick={() => updateTrip({ days: clampDays(days - 1) })}
+                      disabled={days <= MIN_DAYS}
                       aria-label="One day fewer"
                       className="p-2 text-slate-500 hover:text-orange-600 disabled:opacity-30"
                     ><Minus className="h-3.5 w-3.5" /></button>
                     <span className="text-xs font-bold text-slate-700 w-14 text-center">{days} {days === 1 ? 'day' : 'days'}</span>
                     <button
-                      onClick={() => updateTrip({ days: Math.min(14, days + 1) })}
-                      disabled={days >= 14}
+                      onClick={() => updateTrip({ days: clampDays(days + 1) })}
+                      disabled={days >= MAX_DAYS}
                       aria-label="One day more"
                       className="p-2 text-slate-500 hover:text-orange-600 disabled:opacity-30"
                     ><Plus className="h-3.5 w-3.5" /></button>
@@ -317,6 +323,7 @@ export default function App() {
                 selectedCurrency={selectedCurrency}
                 budgetUSD={budgetUSD}
                 days={days}
+                forecast={forecast}
               />
             </div>
           </div>

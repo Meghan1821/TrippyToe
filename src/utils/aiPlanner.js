@@ -1,9 +1,11 @@
+import { addDays } from './dates';
+
 /**
  * AI Itinerary Planner Simulator
  * Dynamically computes day-by-day itineraries based on user constraints
  */
 
-export function generateAIItinerary({ destination, days, budgetTier, selectedPlaceIds }) {
+export function generateAIItinerary({ destination, startDate = null, days, budgetTier, selectedPlaceIds }) {
   const allPlaces = destination.places;
   
   // Filter selected places or default to all places if none selected
@@ -145,6 +147,7 @@ export function generateAIItinerary({ destination, days, budgetTier, selectedPla
 
     itineraryDays.push({
       dayNumber: d,
+      date: startDate ? addDays(startDate, d - 1) : null,
       title: `Day ${d}: ${d === 1 ? 'Arrival & Icons' : d === days ? 'Farewell & Views' : 'Deep Culture & Discovery'}`,
       activities: dayActivities
     });

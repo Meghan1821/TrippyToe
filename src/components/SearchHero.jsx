@@ -1,16 +1,24 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Search, Calendar, Wallet, Sparkles, MapPin, ArrowRight } from 'lucide-react';
 import { allDestinations, featuredDestinations } from '../data';
 import { findOrGenerateDestination } from '../utils/destinationGenerator';
 import { conversionRates } from '../utils/currency';
 import { sizedImage } from '../utils/image';
+import { MAX_DAYS, addDays, daysBetween, isValidISODate, todayISO } from '../utils/dates';
 
 const MAX_SUGGESTIONS = 8;
+const DEFAULT_DAYS = 4;
+const DEFAULT_LEAD_DAYS = 7; // the form opens on a trip starting a week from today
 const TIER_DEFAULT_BUDGET_USD = { budget: 700, midRange: 1800, luxury: 4000 };
 
 export default function SearchHero({ onSearch, selectedCurrency = 'USD' }) {
   const [searchQuery, setSearchQuery] = useState('');
-  const [days, setDays] = useState(4);
+  const today = todayISO();
+  const [from, setFrom] = useState(() => addDays(today, DEFAULT_LEAD_DAYS));
+  const [to, setTo] = useState(() => addDays(today, DEFAULT_LEAD_DAYS + DEFAULT_DAYS - 1));
+  const [days, setDays] = useState(DEFAULT_DAYS); // last valid length, kept when the start moves
+  const fromRef = useRef(null);
+  const toRef = useRef(null);
   const [budgetTier, setBudgetTier] = useState('midRange');
   // Budget is stored in USD internally and shown in the user's chosen currency
   const [customBudget, setCustomBudget] = useState(TIER_DEFAULT_BUDGET_USD.midRange);
@@ -29,6 +37,24 @@ export default function SearchHero({ onSearch, selectedCurrency = 'USD' }) {
     ).slice(0, MAX_SUGGESTIONS);
   }, [searchQuery]);
 
+  const fromOk = isValidISODate(from) && from >= today;
+
+  // Typing a date passes through half-finished values. They are kept as typed, and the
+  // browser's own min/max messages explain any that are still wrong on submit.
+  const handleFrom = (value) => {
+    setFrom(value);
+    if (isValidISODate(value) && value >= today) setTo(addDays(value, days - 1));
+  };
+
+  const handleTo = (value) => {
+    setTo(value);
+    if (!fromOk || !isValidISODate(value)) return;
+    const length = daysBetween(from, value) + 1;
+    if (length >= 1 && length <= MAX_DAYS) setDays(length);
+  };
+
+  const datesAreValid = () => fromRef.current.reportValidity() && toRef.current.reportValidity();
+
   const handleSelectDest = (destName) => {
     setSearchQuery(destName);
     setShowDropdown(false);
@@ -38,7 +64,7 @@ export default function SearchHero({ onSearch, selectedCurrency = 'USD' }) {
     e.preventDefault();
     setShowDropdown(false);
     const matched = findOrGenerateDestination(searchQuery);
-    onSearch({ destination: matched, days, budgetTier, customBudget });
+    onSearch({ destination: matched, start: from, days, budgetTier, customBudget });
   };
 
   return (
@@ -134,22 +160,38 @@ export default function SearchHero({ onSearch, selectedCurrency = 'USD' }) {
               )}
             </div>
 
-            {/* Days */}
-            <div className="md:col-span-3">
+            {/* Dates */}
+            <div className="md:col-span-8">
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
-                <Calendar className="h-3.5 w-3.5 text-orange-500" /> Duration (Days)
+                <Calendar className="h-3.5 w-3.5 text-orange-500" /> Travel dates
+                <span className="normal-case tracking-normal text-slate-400">({days} {days === 1 ? 'day' : 'days'}, up to {MAX_DAYS})</span>
               </label>
-              <input
-                type="number" min="1" max="14" value={days}
-                onChange={(e) => setDays(Math.min(14, Math.max(1, parseInt(e.target.value, 10) || 1)))}
-                aria-label="Trip length in days"
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[#1a1a2e] focus:outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100 transition-all font-medium text-sm"
-                required
-              />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {[
+                  { label: 'From', ref: fromRef, value: from, onChange: handleFrom, min: today },
+                  {
+                    label: 'To', ref: toRef, value: to, onChange: handleTo,
+                    min: fromOk ? from : today,
+                    max: fromOk ? addDays(from, MAX_DAYS - 1) : undefined,
+                  },
+                ].map(({ label, onChange, ...field }) => (
+                  <label key={label} className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-4 focus-within:border-orange-400 focus-within:ring-2 focus-within:ring-orange-100 transition-all">
+                    <span className="text-xs font-bold text-slate-400 w-8">{label}</span>
+                    <input
+                      type="date"
+                      {...field}
+                      onChange={(e) => onChange(e.target.value)}
+                      aria-label={label === 'From' ? 'Trip start date' : 'Trip end date'}
+                      className="flex-1 min-w-0 bg-transparent py-3 text-[#1a1a2e] focus:outline-none font-medium text-sm"
+                      required
+                    />
+                  </label>
+                ))}
+              </div>
             </div>
 
             {/* Budget */}
-            <div className="md:col-span-5">
+            <div className="md:col-span-12">
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
                 <Wallet className="h-3.5 w-3.5 text-orange-500" /> Budget Per Person
               </label>
@@ -208,8 +250,9 @@ export default function SearchHero({ onSearch, selectedCurrency = 'USD' }) {
                 type="button"
                 key={dest.id}
                 onClick={() => {
+                  if (!datesAreValid()) return;
                   setSearchQuery(dest.name);
-                  onSearch({ destination: dest, days, budgetTier, customBudget });
+                  onSearch({ destination: dest, start: from, days, budgetTier, customBudget });
                 }}
                 className="group relative h-28 rounded-2xl overflow-hidden cursor-pointer border-2 border-white/20 hover:border-orange-400 transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1"
               >

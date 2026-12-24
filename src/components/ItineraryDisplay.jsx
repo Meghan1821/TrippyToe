@@ -5,6 +5,8 @@ import {
 } from 'lucide-react';
 import { convertAndFormat } from '../utils/currency';
 import { sizedImage } from '../utils/image';
+import { formatDay } from '../utils/dates';
+import DayWeather from './DayWeather';
 
 const IconMapper = ({ iconName, className }) => {
   const map = {
@@ -20,7 +22,7 @@ const IconMapper = ({ iconName, className }) => {
   return <IconComponent className={className} />;
 };
 
-export default function ItineraryDisplay({ itinerary, destination, selectedCurrency, budgetUSD, days }) {
+export default function ItineraryDisplay({ itinerary, destination, selectedCurrency, budgetUSD, days, forecast }) {
   const [selectedDay, setSelectedDay] = useState(1);
 
   if (!itinerary) return null;
@@ -28,6 +30,7 @@ export default function ItineraryDisplay({ itinerary, destination, selectedCurre
   // If the trip gets shorter (or a new trip loads), never point at a day that no longer exists
   const activeDay = Math.min(selectedDay, itinerary.days.length);
   const setActiveDay = setSelectedDay;
+  const currentDay = itinerary.days.find((d) => d.dayNumber === activeDay);
 
   // Rough per-person trip total: daily spend from the planner + cheapest stay in the chosen tier
   const tierHotels = destination.hotels?.[itinerary.budgetTier] || destination.hotels?.midRange || [];
@@ -95,16 +98,22 @@ export default function ItineraryDisplay({ itinerary, destination, selectedCurre
                 : 'bg-white border-slate-200 text-slate-500 hover:text-[#1a1a2e] hover:border-slate-300'
             }`}
           >
-            <Calendar className="h-4 w-4" /> Day {day.dayNumber}
+            <Calendar className="h-4 w-4" />
+            <span className="text-left leading-tight">
+              Day {day.dayNumber}
+              {day.date && <span className="block text-[11px] font-semibold opacity-90">{formatDay(day.date)}</span>}
+            </span>
           </button>
         ))}
       </div>
 
+      {currentDay.date && (
+        <DayWeather day={currentDay} forecast={forecast} bestTime={destination.bestTime} />
+      )}
+
       {/* Timeline */}
       <div className="relative border-l-2 border-orange-200 ml-4 pl-8 py-2 flex flex-col gap-6">
-        {itinerary.days
-          .find((d) => d.dayNumber === activeDay)
-          ?.activities.map((activity, index) => {
+        {currentDay.activities.map((activity, index) => {
             const matchedPlace = activity.placeId
               ? destination.places.find(p => p.id === activity.placeId)
               : null;
