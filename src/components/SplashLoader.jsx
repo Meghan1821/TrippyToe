@@ -1,84 +1,92 @@
-import React, { useState, useEffect } from 'react';
-import { Plane, Compass, Globe, Sparkles } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 
-const travelQuotes = [
-  "Building your perfect travel plan...",
-  "Sourcing top-rated local experiences...",
-  "Curating the best local experiences...",
-  "Matching hotels to your budget...",
-  "Optimising routes and transit options...",
-  "Scouting the best local delicacies..."
+const SHOW_MS = 2600;       // from the shade starting to open until we fly through the window
+const LEAVE_MS = 650;
+const PHOTO_WAIT_MS = 1000; // on a slow connection, open the shade onto a plain sunset sky instead
+
+const WINDOWS = [
+  { sky: '0% 50%',  shade: 30 },
+  { sky: '22% 50%', shade: 62 },
+  { sky: '72% 50%', shade: 88, opens: true },
+  { sky: '60% 20%', shade: 48 },
+  { sky: '40% 40%', shade: 20 },
 ];
 
 export default function SplashLoader({ onComplete }) {
-  const [progress, setProgress] = useState(0);
-  const [quoteIndex, setQuoteIndex] = useState(0);
+  const [ready, setReady] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const calm = useRef(window.matchMedia('(prefers-reduced-motion: reduce)').matches).current;
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setProgress((old) => {
-        if (old >= 100) {
-          clearInterval(interval);
-          setTimeout(() => onComplete(), 500);
-          return 100;
-        }
-        return Math.min(old + Math.random() * 15 + 5, 100);
-      });
-    }, 250);
+    const sky = new Image();
+    sky.onload = () => setReady(true);
+    sky.src = '/splash-sky.jpg';
+    const timer = setTimeout(() => setReady(true), PHOTO_WAIT_MS);
+    return () => { sky.onload = null; clearTimeout(timer); };
+  }, []);
 
-    const quoteInterval = setInterval(() => {
-      setQuoteIndex((prev) => (prev + 1) % travelQuotes.length);
-    }, 1500);
+  const leave = useCallback(() => setLeaving(true), []);
 
-    return () => { clearInterval(interval); clearInterval(quoteInterval); };
-  }, [onComplete]);
+  useEffect(() => {
+    if (!ready) return undefined;
+    const timer = setTimeout(leave, SHOW_MS);
+    return () => clearTimeout(timer);
+  }, [ready, leave]);
+
+  useEffect(() => {
+    if (!leaving) return undefined;
+    const timer = setTimeout(onComplete, calm ? 0 : LEAVE_MS);
+    return () => clearTimeout(timer);
+  }, [leaving, calm, onComplete]);
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#f8f5f0]">
-      {/* Subtle background blobs */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-orange-300 rounded-full mix-blend-multiply filter blur-[120px] opacity-20 animate-pulse"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-sky-300 rounded-full mix-blend-multiply filter blur-[150px] opacity-20 animate-pulse" style={{ animationDelay: '1.5s' }}></div>
-
-      <div className="relative flex flex-col items-center max-w-sm w-full px-6 text-center">
-        {/* Logo ring */}
-        <div className="relative mb-8 p-6 rounded-full bg-white border border-slate-200 shadow-xl">
-          <Globe className="w-16 h-16 text-orange-400 animate-spin-slow" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <Compass className="w-8 h-8 text-orange-500 animate-pulse" />
-          </div>
-        </div>
-
-        {/* Brand */}
-        <h1 className="text-4xl font-extrabold tracking-tight mb-1 font-heading text-[#1a1a2e]">
-          Trippy<span className="text-orange-500">Toe</span>
-        </h1>
-        <p className="text-slate-500 text-sm font-medium tracking-widest uppercase mb-10 flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-orange-400" /> Your World. Your Journey.
-        </p>
-
-        {/* Progress track */}
-        <div className="relative w-full h-2 bg-slate-200 rounded-full overflow-visible mb-6 border border-slate-300">
+    <div
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center gap-8 overflow-hidden bg-gradient-to-b from-[#0a2f43] via-sea to-[#0a2c3f] text-white transition-opacity duration-500 ${
+        leaving ? 'opacity-0 delay-150' : ''
+      }`}
+    >
+      {/* Row of cabin windows; the middle one opens, then we move through it */}
+      <div
+        aria-hidden="true"
+        className={`flex justify-center gap-[clamp(28px,5vw,72px)] transition-transform duration-700 ease-in ${leaving ? 'scale-[5]' : ''}`}
+      >
+        {WINDOWS.map((w, i) => (
           <div
-            className="absolute -top-3 transition-all duration-300 ease-out"
-            style={{ left: `calc(${progress}% - 14px)` }}
+            key={i}
+            className="w-[clamp(180px,min(24vw,36vh),290px)] flex-none rounded-[44%/32%] bg-gradient-to-br from-[#2a627d] via-[#154a64] to-[#0b3247] p-[17px] shadow-[0_22px_40px_rgba(3,20,30,0.45),inset_0_1px_0_rgba(255,255,255,0.28)]"
+            style={{ aspectRatio: 0.7 }}
           >
-            <Plane className="w-7 h-7 text-orange-500 transform rotate-45 animate-bounce" />
+            <div className="relative h-full w-full overflow-hidden rounded-[42%/30%] bg-gradient-to-b from-[#a9c3d6] to-[#f3c9a8] shadow-[0_0_0_5px_#0a2b3d]">
+              <div
+                className={`absolute inset-0 bg-cover ${ready ? 'animate-splash-drift' : ''}`}
+                style={{ backgroundImage: 'url(/splash-sky.jpg)', backgroundPosition: w.sky }}
+              />
+              <div
+                className={`absolute inset-0 bg-gradient-to-b from-[#dfe6e8] via-[#c3cfd4] to-[#94a6ae] ${ready && w.opens ? 'animate-splash-shade' : ''}`}
+                style={{ transform: `translateY(-${w.opens && !ready ? 0 : w.shade}%)` }}
+              >
+                <div className="absolute bottom-3 left-1/2 h-1.5 w-14 -translate-x-1/2 rounded-full bg-[#7f939c]" />
+              </div>
+              <div className="absolute inset-0 rounded-[42%/30%] shadow-[inset_0_10px_22px_rgba(6,30,44,0.55)]" />
+            </div>
           </div>
-          <div
-            className="h-full bg-gradient-to-r from-orange-500 to-amber-400 rounded-full transition-all duration-300 ease-out shadow-sm"
-            style={{ width: `${progress}%` }}
-          ></div>
-        </div>
+        ))}
+      </div>
 
-        <div className="text-2xl font-bold font-heading text-orange-500 mb-5">
-          {Math.round(progress)}%
-        </div>
-
-        <div className="h-6 overflow-hidden">
-          <p className="text-slate-500 text-sm font-medium animate-pulse">
-            {travelQuotes[quoteIndex]}
-          </p>
-        </div>
+      <div className={`flex flex-col items-center px-6 text-center transition-opacity duration-200 ${leaving ? 'opacity-0' : ''}`}>
+        <svg width="260" height="38" viewBox="0 0 260 38" fill="none" aria-hidden="true">
+          <path className={ready ? 'animate-splash-route' : ''} d="M6 32 C 70 2, 150 2, 226 18" stroke="#f7b48f" strokeWidth="1.6" strokeDasharray="260" />
+          <circle cx="6" cy="32" r="4" fill="#f7b48f" />
+          <path d="M228 10l22 9.5-21 6.5 5-7.5z" fill="#fff" />
+        </svg>
+        <p className="mt-3 font-display text-[clamp(52px,6vw,76px)] leading-none">TrippyToe</p>
+        <p className="mt-3 text-lg text-sea-pale">Your world. Your journey.</p>
+        <button
+          onClick={leave}
+          className="mt-6 min-h-[48px] rounded-full border border-[#6f97aa] px-6 font-semibold transition-colors hover:bg-white hover:text-sea focus-visible:outline-apricot"
+        >
+          Start exploring
+        </button>
       </div>
     </div>
   );

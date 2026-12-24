@@ -20,9 +20,11 @@ for (const d of allWorldDestinations) {
 
 export const findDestinationById = (id) => byId.get(id) || null;
 
-export const featuredDestinations = destinations.slice(0, 4);
+const placeById = new Map(allDestinations.flatMap(d => d.places).map(p => [p.id, p]));
+export const findPlaceById = (id) => placeById.get(id) || null;
 
-export const CONTINENTS = [
-  'All',
-  ...Array.from(new Set(allDestinations.map(d => d.continent).filter(Boolean))),
-];
+// Places that straddle two are listed as "Asia/Europe" and appear under both
+const continentsOf = (d) => (d.continent || '').split('/').filter(Boolean);
+export const isInContinent = (d, continent) => continent === 'All' || continentsOf(d).includes(continent);
+
+export const CONTINENTS = ['All', ...[...new Set(allDestinations.flatMap(continentsOf))].sort()];

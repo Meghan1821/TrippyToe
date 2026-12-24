@@ -11,7 +11,7 @@ Effort: 🟢 small (≤1 day) · 🟡 medium (2–5 days) · 🔴 large (1–3 w
 
 | # | Feature | Reference | Effort | Notes |
 |---|---------|-----------|--------|-------|
-| 1 | **Date picker instead of "number of days"** | MMT/Goibibo search bar | 🟢 | Pick from and to dates. Shows weekday names in the itinerary and enables season warnings ("Monsoon in Goa"). |
+| 1 | **Date picker instead of "number of days"** | MMT/Goibibo search bar | ✅ done | Pick from and to dates. Shows weekday names in the itinerary. Still open: season warnings ("Monsoon in Goa"). |
 | 2 | **Travellers & rooms selector** | MMT "Rooms & Guests" | 🟢 | Adults, children and rooms. Multiply costs and pick room types to match. |
 | 3 | **Origin city ("From")** | Every OTA | 🟢 | Needed for realistic transport prices (Delhi→Goa vs Mumbai→Goa). |
 | 4 | **Recent searches** | MMT, Goibibo home | 🟢 | Last 5 searches as chips under the search bar (localStorage). |
@@ -41,11 +41,11 @@ Effort: 🟢 small (≤1 day) · 🟡 medium (2–5 days) · 🔴 large (1–3 w
 | # | Feature | Reference | Effort | Free source |
 |---|---------|-----------|--------|-------------|
 | 20 | **Interactive map of the itinerary** | Google Trips, Wanderlog | 🟡 | Leaflet + OpenStreetMap (free, no key). Pins per day, route lines. |
-| 21 | **Weather forecast for trip dates** | MMT "weather at destination" | 🟢 | Open-Meteo API (free, no key). |
+| 21 | **Weather forecast for trip dates** | MMT "weather at destination" | ✅ done | Open-Meteo API (free, no key). |
 | 22 | **Live currency rates** | n/a | 🟢 | Frankfurter API (free, no key). Replaces the hard-coded rates in `currency.js`. |
 | 23 | **Real AI itineraries** | MMT "Myra" assistant | 🟡 | A Vercel serverless function calls an LLM API. The current planner is template-based. |
 | 24 | **AI trip chat assistant** | MMT Myra, Booking AI | 🟡 | "Make day 2 more relaxed" or "add a vegetarian dinner spot". |
-| 25 | **Real attraction photos & details** | Tripadvisor | 🟡 | Wikipedia / Wikimedia API (free). Fixes the 20 dead Unsplash photos for good. |
+| 25 | **Real attraction photos & details** | Tripadvisor | 🟡 | Wikipedia / Wikimedia API (free). |
 | 26 | **Search any city worldwide** | All OTAs | 🟡 | Photon / Nominatim geocoding (free) for autocomplete beyond the built-in 59 destinations. |
 | 27 | **Visa requirement checker** | MMT "Visa" tab | 🟡 | "Indian passport → Thailand: visa on arrival". Start with a static dataset. |
 
@@ -59,24 +59,22 @@ Effort: 🟢 small (≤1 day) · 🟡 medium (2–5 days) · 🔴 large (1–3 w
 | 31 | **Holiday packages** | MMT/Goibibo "Holidays" | 🔴 | Curated bundles (stay + transfers + tours) with day-wise plans. TrippyToe already generates these. |
 | 32 | **Cab & airport transfers** | Goibibo cabs | 🟡 | Affiliate (e.g. Savaari, Uber deep-links). |
 | 33 | **Travel insurance add-on** | MMT, Cleartrip | 🟡 | Affiliate (Acko, Digit). |
-| 34 | **Offers & coupon strip** | MMT/Goibibo home banners | 🟢 | Rotating deals carousel. The carousel component can be reused. |
+| 34 | **Offers & coupon strip** | MMT/Goibibo home banners | 🟢 | Rotating deals carousel. The `PopularDestinations` row can be reused. |
 
 ## Phase 5: Make the AR feature real
 
-The repo already has `ARViewPage.jsx` and `ARViewerModal.jsx`, but **nothing links to them**, so the AR feature is currently unreachable.
-On Vercel the site is HTTPS, so phone cameras will work. That removes the need for the ngrok tunnel input.
+Items 35 and 36 are done: itinerary attractions have a "View in AR" button that opens `/ar/:placeId`. The models are still simple built-in shapes, shared by most places.
 
 | # | Feature | Effort | Notes |
 |---|---------|--------|-------|
-| 35 | Re-add a `/ar/:placeId` route, lazy-loaded so it doesn't grow the main bundle | 🟢 | Use `React.lazy`. |
-| 36 | "View in AR" button on itinerary activities, with the QR built from `window.location.origin` | 🟢 | |
+| 35 | ✅ Done. Re-add a `/ar/:placeId` route, lazy-loaded so it doesn't grow the main bundle | 🟢 | Use `React.lazy`. |
+| 36 | ✅ Done. "View in AR" button on itinerary activities, with the QR built from `window.location.origin` | 🟢 | |
 | 37 | Real 3D landmark models via `<model-viewer>` (WebXR / Scene Viewer / Quick Look) | 🟡 | Free models from Sketchfab (check licences). |
 
 ---
 
 ## Technical debt worth fixing along the way
 
-- **20 dead Unsplash photos** in `allDestinations.js` (Eiffel Tower, Louvre, Statue of Liberty, Great Sphinx, Chichen Itza, Moraine Lake, Dubai Mall, Sentosa, Grand Bazaar and others). A placeholder is shown for now. Replace the URLs or move to #25.
 - **TypeScript**: migrate gradually (`.jsx` → `.tsx`). The destination data shape benefits most.
 - **Tests**: Vitest for `aiPlanner`, `useTripUrl` and `destinationGenerator`. Playwright for the search → plan → share flow.
 - **Analytics**: Vercel Web Analytics (free tier) to see which destinations people plan.

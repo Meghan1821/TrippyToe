@@ -1,66 +1,36 @@
 import React from 'react';
-import { Plane, Compass, Heart, Sparkles, Globe2 } from 'lucide-react';
+import { Heart } from 'lucide-react';
 
-export default function Navbar({ onHome, onOpenSaved, savedCount, destinationCount, selectedCurrency, onOpenSettings }) {
+/** Sits on top of the page's hero photo, on the home page and on a trip */
+export default function Navbar({ onHome, showNewTrip, onOpenSaved, savedCount, selectedCurrency, currencySymbol, onOpenSettings }) {
   const home = (e) => { e.preventDefault(); onHome(); };
+  const item = 'inline-flex min-h-[44px] items-center gap-2 rounded-full font-semibold transition-colors hover:bg-white/15 focus-visible:outline-white';
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-black/8 bg-white/90 backdrop-blur-md shadow-sm print:hidden">
-      <div className="container flex h-16 items-center justify-between">
+    <header className="absolute inset-x-0 top-0 z-30 text-white print:hidden">
+      <nav className="container flex min-h-[80px] items-center justify-between gap-2 sm:gap-3" aria-label="Main">
+        <a href="/" onClick={home} className="font-display inline-flex min-h-[44px] items-center text-[30px] leading-none max-[359px]:text-[25px] focus-visible:outline-white">TrippyToe</a>
 
-        <a href="/" onClick={home} className="flex items-center gap-2.5 font-heading text-2xl font-extrabold text-[#1a1a2e]">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 text-white shadow-md">
-            <Plane className="h-5 w-5 transform rotate-45" />
-          </div>
-          <span>Trippy<span className="text-orange-500">Toe</span></span>
-        </a>
-
-        <nav className="hidden md:flex items-center gap-6" aria-label="Main">
-          <a href="/" onClick={home} className="flex items-center gap-1.5 text-sm font-semibold text-orange-500">
-            <Compass className="h-4 w-4" /> Discover
-          </a>
-          <button
-            onClick={onOpenSaved}
-            className="flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-[#1a1a2e] transition-colors"
-          >
-            <Heart className="h-4 w-4" /> Saved Trips
+        <div className="flex items-center gap-1 sm:gap-2">
+          {showNewTrip && (
+            <a href="/" onClick={home} className={`${item} whitespace-nowrap px-2 sm:px-4`}>New trip</a>
+          )}
+          <button onClick={onOpenSaved} aria-label={`Saved trips (${savedCount})`} className={`${item} relative min-w-[44px] justify-center px-2 sm:px-4`}>
+            <Heart className="h-5 w-5" />
+            <span className="hidden sm:inline">Saved trips</span>
             {savedCount > 0 && (
-              <span className="ml-0.5 text-[10px] font-bold bg-rose-500 text-white rounded-full px-1.5 py-0.5 leading-none">{savedCount}</span>
+              <span className="absolute -right-0.5 -top-0.5 min-w-[22px] rounded-full bg-ember px-1.5 text-center text-[13px] font-bold leading-[22px] sm:static">{savedCount}</span>
             )}
           </button>
-          <div className="h-4 w-[1px] bg-slate-200"></div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
-            <Sparkles className="h-3.5 w-3.5" /> {destinationCount}+ Destinations
-          </span>
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <button
-            onClick={onOpenSaved}
-            aria-label={`Saved trips (${savedCount})`}
-            className="md:hidden relative p-2 rounded-xl border border-slate-200 bg-white text-slate-600"
-          >
-            <Heart className="h-4 w-4" />
-            {savedCount > 0 && <span className="absolute -top-1 -right-1 h-4 min-w-4 px-1 text-[9px] font-bold bg-rose-500 text-white rounded-full flex items-center justify-center">{savedCount}</span>}
-          </button>
-
           <button
             onClick={onOpenSettings}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:border-orange-300 hover:bg-orange-50 text-slate-600 hover:text-orange-600 text-sm font-semibold transition-all shadow-sm"
-            title="Configure currency and region"
+            aria-label={`Currency and region, now ${selectedCurrency}`}
+            className={`${item} whitespace-nowrap border border-white/55 min-w-[44px] justify-center bg-sea-dark/40 px-3 sm:px-4`}
           >
-            <Globe2 className="h-4 w-4" />
-            <span className="font-bold text-orange-500">{selectedCurrency || 'INR'}</span>
-          </button>
-
-          <button
-            onClick={onHome}
-            className="hidden sm:inline-flex px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition-all shadow-sm"
-          >
-            New Trip
+            {currencySymbol} <span className={showNewTrip ? 'max-[359px]:hidden' : ''}>{selectedCurrency}</span>
           </button>
         </div>
-      </div>
+      </nav>
     </header>
   );
 }

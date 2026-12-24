@@ -17,5 +17,6 @@ export const regionToCurrency = {
 export function convertAndFormat(amountInUSD, targetCurrency) {
   const currency = conversionRates[targetCurrency] || conversionRates.USD;
   const converted = Math.round(amountInUSD * currency.rate);
-  return `${currency.symbol}${converted.toLocaleString()}`;
+  // Rupees group as 1,54,380 whatever the browser's language
+  return `${currency.symbol}${converted.toLocaleString(currency.symbol === '₹' ? 'en-IN' : undefined)}`;
 }

@@ -15,7 +15,7 @@ export const africa = [
     bestTime: "October to April", currency: "EGP (£E)", tagline: "Unravel the Mysteries of the Ancient World",
     places: [
       { id: "pyramids-giza", name: "Pyramids of Giza", image: "https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=600&q=80", description: "The last surviving wonder of the ancient world.", category: "Ancient Wonder", duration: "4 Hours" },
-      { id: "great-sphinx", name: "Great Sphinx", image: "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=600&q=80", description: "Massive limestone statue guarding the Giza plateau.", category: "Monument", duration: "1.5 Hours" },
+      { id: "great-sphinx", name: "Great Sphinx", image: "https://images.unsplash.com/photo-1562679299-266edbefd6d7?auto=format&fit=crop&w=600&q=80", description: "Massive limestone statue guarding the Giza plateau.", category: "Monument", duration: "1.5 Hours" },
       { id: "egyptian-museum", name: "Egyptian Museum", image: "https://images.unsplash.com/photo-1553913861-c0fddf2619ee?auto=format&fit=crop&w=600&q=80", description: "World's greatest collection of ancient Egyptian antiquities.", category: "Museum", duration: "3 Hours" },
       { id: "khan-el-khalili", name: "Khan el-Khalili Bazaar", image: "https://images.unsplash.com/photo-1577948000111-9c970dfe3743?auto=format&fit=crop&w=600&q=80", description: "Iconic medieval Islamic market bustling with spices, crafts and gold.", category: "Market", duration: "2 Hours" },
     ],
@@ -29,7 +29,7 @@ export const africa = [
     description: "The world's greatest open-air museum, home to the Valley of the Kings, Karnak Temple, and Luxor Temple.",
     bestTime: "October to April", currency: "EGP (£E)", tagline: "Walk Among Pharaohs and Ancient Temples",
     places: [
-      { id: "valley-of-kings-lux", name: "Valley of the Kings", image: "https://images.unsplash.com/photo-1551155375-5e0a2c5c0c7e?auto=format&fit=crop&w=600&q=80", description: "Royal necropolis with 63 carved tombs including Tutankhamun's.", category: "Archaeological Site", duration: "3 Hours" },
+      { id: "valley-of-kings-lux", name: "Valley of the Kings", image: "/photos/valley-of-the-kings.jpg", description: "Royal necropolis with 63 carved tombs including Tutankhamun's.", category: "Archaeological Site", duration: "3 Hours" },
       { id: "karnak-temple-lux", name: "Karnak Temple Complex", image: "https://images.unsplash.com/photo-1553913861-c0fddf2619ee?auto=format&fit=crop&w=600&q=80", description: "The world's largest ancient religious complex.", category: "Temple", duration: "3 Hours" },
       { id: "luxor-temple-lux", name: "Luxor Temple", image: "https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=600&q=80", description: "Magnificent Nile-side temple dedicated to Amun, Mut and Khonsu.", category: "Temple", duration: "2 Hours" },
     ],
@@ -174,13 +174,13 @@ export const asia = [
   },
   {
     id: "india-varanasi", name: "Varanasi", country: "India", continent: "Asia",
-    image: "https://images.unsplash.com/photo-1561361058-c24e27743dc7?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1627938823193-fd13c1c867dd?auto=format&fit=crop&w=1200&q=80",
     description: "One of the world's oldest living cities — sacred Ganges ghats, ancient temples, boat rides at dawn, and the eternal Ganga Aarti.",
     bestTime: "October to March", currency: "INR (₹)", tagline: "Experience the Spiritual Soul of India",
     places: [
-      { id: "dashashwamedh-ghat", name: "Dashashwamedh Ghat", image: "https://images.unsplash.com/photo-1561361058-c24e27743dc7?auto=format&fit=crop&w=600&q=80", description: "Main ghat on the Ganges — site of the spectacular nightly Ganga Aarti.", category: "Ghat", duration: "2 Hours" },
+      { id: "dashashwamedh-ghat", name: "Dashashwamedh Ghat", image: "https://images.unsplash.com/photo-1627938823193-fd13c1c867dd?auto=format&fit=crop&w=600&q=80", description: "Main ghat on the Ganges — site of the spectacular nightly Ganga Aarti.", category: "Ghat", duration: "2 Hours" },
       { id: "kashi-vishwanath", name: "Kashi Vishwanath Temple", image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=600&q=80", description: "One of the holiest Hindu temples dedicated to Lord Shiva.", category: "Temple", duration: "1.5 Hours" },
-      { id: "ganges-boat-ride", name: "Sunrise Ganges Boat Ride", image: "https://images.unsplash.com/photo-1561361058-c24e27743dc7?auto=format&fit=crop&w=600&q=80", description: "Watch dawn break over the ghats from a rowboat on the sacred Ganges.", category: "Experience", duration: "2 Hours" },
+      { id: "ganges-boat-ride", name: "Sunrise Ganges Boat Ride", image: "https://images.unsplash.com/photo-1571536802807-30451e3955d8?auto=format&fit=crop&w=600&q=80", description: "Watch dawn break over the ghats from a rowboat on the sacred Ganges.", category: "Experience", duration: "2 Hours" },
     ],
     hotels: { budget: [{ name: "Stops Hostel Varanasi", rating: "4.3", pricePerNight: 8, image: "https://images.unsplash.com/photo-1529290130-4ca3753253ae?auto=format&fit=crop&w=400&q=80", features: ["Ghat Views", "Rooftop", "Community Kitchen"] }], midRange: [{ name: "BrijRama Palace", rating: "4.7", pricePerNight: 180, image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80", features: ["Ganges Facing", "Heritage Palace", "Ganga Aarti Views"] }], luxury: [{ name: "Taj Ganges Varanasi", rating: "4.9", pricePerNight: 280, image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=400&q=80", features: ["Lush Gardens", "Pool", "Temple City Access"] }] },
     travelModes: [{ type: "Train to Varanasi Junction", price: 8, duration: "8-13 Hours from Delhi", frequency: "Multiple Daily", rating: "4.4/5", features: ["Overnight sleeper available", "Budget friendly"] }],
@@ -230,11 +230,11 @@ export const asia = [
   },
   {
     id: "india-udaipur", name: "Udaipur", country: "India", continent: "Asia",
-    image: "https://images.unsplash.com/photo-1477587458883-47145ed31f2e?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=1200&q=80",
     description: "The City of Lakes — romantic lakeside palaces, the stunning City Palace, and Lake Pichola with the island palace of Jag Mandir.",
     bestTime: "September to March", currency: "INR (₹)", tagline: "The Most Romantic City in India",
     places: [
-      { id: "city-palace-udaipur", name: "City Palace Udaipur", image: "https://images.unsplash.com/photo-1477587458883-47145ed31f2e?auto=format&fit=crop&w=600&q=80", description: "Rajasthan's largest palace complex overlooking Lake Pichola.", category: "Palace", duration: "3 Hours" },
+      { id: "city-palace-udaipur", name: "City Palace Udaipur", image: "https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=600&q=80", description: "Rajasthan's largest palace complex overlooking Lake Pichola.", category: "Palace", duration: "3 Hours" },
       { id: "lake-pichola-udaipur", name: "Lake Pichola Boat Ride", image: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=600&q=80", description: "Sunset boat ride with views of the Lake Palace and Jag Mandir island.", category: "Lake", duration: "1.5 Hours" },
       { id: "sajjangarh-udaipur", name: "Sajjangarh (Monsoon Palace)", image: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=600&q=80", description: "Hilltop palace with panoramic views of the Aravalli hills at sunset.", category: "Palace", duration: "2 Hours" },
     ],
@@ -264,7 +264,7 @@ export const asia = [
     places: [
       { id: "grand-palace-bkk", name: "Grand Palace", image: "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=600&q=80", description: "Dazzling complex of royal halls and the Emerald Buddha temple.", category: "Palace & Temple", duration: "3 Hours" },
       { id: "wat-pho-bkk", name: "Wat Pho Reclining Buddha", image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=600&q=80", description: "46m long gilded Reclining Buddha — Thailand's most famous temple.", category: "Temple", duration: "1.5 Hours" },
-      { id: "chatuchak-market", name: "Chatuchak Weekend Market", image: "https://images.unsplash.com/photo-1509392517070-8b97e2e62d76?auto=format&fit=crop&w=600&q=80", description: "The world's largest weekend market with 8,000+ stalls.", category: "Market", duration: "4 Hours" },
+      { id: "chatuchak-market", name: "Chatuchak Weekend Market", image: "/photos/chatuchak-market.jpg", description: "The world's largest weekend market with 8,000+ stalls.", category: "Market", duration: "4 Hours" },
     ],
     hotels: { budget: [{ name: "Lub d Bangkok Siam", rating: "4.4", pricePerNight: 18, image: "https://images.unsplash.com/photo-1529290130-4ca3753253ae?auto=format&fit=crop&w=400&q=80", features: ["Central Siam", "Pool", "Social Bar"] }], midRange: [{ name: "Capella Bangkok", rating: "4.7", pricePerNight: 280, image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80", features: ["Chao Phraya Views", "Infinity Pool", "Spa"] }], luxury: [{ name: "Mandarin Oriental Bangkok", rating: "4.9", pricePerNight: 750, image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=400&q=80", features: ["150yr Legacy Hotel", "River Views", "Multiple Michelin Dining"] }] },
     travelModes: [{ type: "Flight to Suvarnabhumi Airport", price: 220, duration: "4.5 Hours", frequency: "20+ Daily", rating: "4.7/5", features: ["Major ASEAN hub", "Budget flights available"] }],
@@ -306,7 +306,7 @@ export const asia = [
     places: [
       { id: "burj-khalifa", name: "Burj Khalifa", image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80", description: "World's tallest building at 828m — observation deck offers surreal views.", category: "Skyscraper", duration: "2 Hours" },
       { id: "palm-jumeirah", name: "Palm Jumeirah", image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=600&q=80", description: "The world's largest man-made island with luxury hotels and Atlantis.", category: "Landmark", duration: "Half Day" },
-      { id: "dubai-mall-dt", name: "Dubai Mall", image: "https://images.unsplash.com/photo-1509392517070-8b97e2e62d76?auto=format&fit=crop&w=600&q=80", description: "The world's largest mall with indoor ice rink, aquarium, and Dubai Fountain.", category: "Shopping & Entertainment", duration: "3 Hours" },
+      { id: "dubai-mall-dt", name: "Dubai Mall", image: "/photos/dubai-mall-gold-souk.jpg", description: "The world's largest mall with indoor ice rink, aquarium, and Dubai Fountain.", category: "Shopping & Entertainment", duration: "3 Hours" },
       { id: "museum-of-future", name: "Museum of the Future", image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80", description: "The most beautiful building on Earth — a vision of humanity's future.", category: "Museum", duration: "2 Hours" },
     ],
     hotels: { budget: [{ name: "XVA Art Hotel Dubai", rating: "4.2", pricePerNight: 65, image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=400&q=80", features: ["Al Fahidi Heritage", "Art Gallery", "Courtyard Cafe"] }], midRange: [{ name: "Atlantis The Palm", rating: "4.7", pricePerNight: 350, image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80", features: ["Private Beach", "Aquaventure Waterpark", "Marine Adventures"] }], luxury: [{ name: "Burj Al Arab", rating: "5.0+", pricePerNight: 1500, image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=400&q=80", features: ["World's Only 7-star Hotel", "Private Beach", "Helicopter Transfers"] }] },
@@ -321,7 +321,7 @@ export const asia = [
     places: [
       { id: "hagia-sophia", name: "Hagia Sophia", image: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=600&q=80", description: "1,500-year-old Byzantine cathedral turned mosque — one of history's greatest buildings.", category: "UNESCO Heritage", duration: "2 Hours" },
       { id: "blue-mosque", name: "Blue Mosque", image: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=600&q=80", description: "Iconic Ottoman mosque with six minarets and stunning blue Iznik tile interior.", category: "Mosque", duration: "1.5 Hours" },
-      { id: "grand-bazaar-ist", name: "Grand Bazaar", image: "https://images.unsplash.com/photo-1509392517070-8b97e2e62d76?auto=format&fit=crop&w=600&q=80", description: "One of the world's oldest and largest covered markets with 4,000+ shops.", category: "Market", duration: "3 Hours" },
+      { id: "grand-bazaar-ist", name: "Grand Bazaar", image: "/photos/grand-bazaar-istanbul.jpg", description: "One of the world's oldest and largest covered markets with 4,000+ shops.", category: "Market", duration: "3 Hours" },
       { id: "bosphorus-cruise", name: "Bosphorus Cruise", image: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=600&q=80", description: "Cruise the strait between Europe and Asia past Ottoman palaces.", category: "Experience", duration: "2.5 Hours" },
     ],
     hotels: { budget: [{ name: "SURA Design Hotel Sultanahmet", rating: "4.3", pricePerNight: 55, image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=400&q=80", features: ["Old Town Location", "Rooftop Sea Views", "Free Breakfast"] }], midRange: [{ name: "Pera Palace Hotel Istanbul", rating: "4.7", pricePerNight: 210, image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80", features: ["Legendary Hotel", "Orient Express History", "Afternoon Tea"] }], luxury: [{ name: "Four Seasons Sultanahmet", rating: "4.9", pricePerNight: 680, image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=400&q=80", features: ["Inside a Former Prison", "Courtyard Pool", "Steps from Hagia Sophia"] }] },
@@ -379,7 +379,7 @@ export const asia = [
     places: [
       { id: "gardens-by-bay", name: "Gardens by the Bay", image: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=600&q=80", description: "Stunning supertree grove and glass domes — Cloud Forest and Flower Dome.", category: "Gardens", duration: "3 Hours" },
       { id: "marina-bay-sands", name: "Marina Bay Sands", image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=600&q=80", description: "Iconic boat-shaped infinity pool resort with views of the entire skyline.", category: "Landmark", duration: "2 Hours" },
-      { id: "sentosa", name: "Sentosa Island", image: "https://images.unsplash.com/photo-1509392517070-8b97e2e62d76?auto=format&fit=crop&w=600&q=80", description: "Resort island with Universal Studios, S.E.A. Aquarium, and beaches.", category: "Entertainment", duration: "Full Day" },
+      { id: "sentosa", name: "Sentosa Island", image: "/photos/sentosa-siloso-beach.jpg", description: "Resort island with Universal Studios, S.E.A. Aquarium, and beaches.", category: "Entertainment", duration: "Full Day" },
     ],
     hotels: { budget: [{ name: "Inn Crowd Hostel Singapore", rating: "4.4", pricePerNight: 28, image: "https://images.unsplash.com/photo-1529290130-4ca3753253ae?auto=format&fit=crop&w=400&q=80", features: ["Little India", "Social Common Area", "Free Breakfast"] }], midRange: [{ name: "Hotel Boss Singapore", rating: "4.3", pricePerNight: 95, image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80", features: ["City View", "Pool", "MRT Access"] }], luxury: [{ name: "Marina Bay Sands Hotel", rating: "4.9", pricePerNight: 550, image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=400&q=80", features: ["Infinity Pool Skypark", "Casino", "Michelin Restaurants"] }] },
     travelModes: [{ type: "Flight to Changi Airport", price: 280, duration: "5 Hours", frequency: "Multiple Daily", rating: "5.0/5", features: ["World's best airport (9-time winner)", "Free city tours on layover"] }],
@@ -411,8 +411,8 @@ export const europe = [
     description: "The City of Light — world-class art, fashion, gastronomy and iconic landmarks from the Eiffel Tower to Versailles.",
     bestTime: "April to October", currency: "EUR (€)", tagline: "Experience Romance, Art, and Gastronomy",
     places: [
-      { id: "eiffel-tower-par", name: "Eiffel Tower", image: "https://images.unsplash.com/photo-1543349689-9a4d426bbe8e?auto=format&fit=crop&w=600&q=80", description: "The iconic wrought-iron lattice tower on the Champ de Mars.", category: "Landmark", duration: "2-3 Hours" },
-      { id: "louvre-museum", name: "Louvre Museum", image: "https://images.unsplash.com/photo-1499856871958-5b9647a6409a?auto=format&fit=crop&w=600&q=80", description: "The world's largest art museum, home to the Mona Lisa and Venus de Milo.", category: "Museum", duration: "4 Hours" },
+      { id: "eiffel-tower-par", name: "Eiffel Tower", image: "https://images.unsplash.com/photo-1431274172761-fca41d930114?auto=format&fit=crop&w=600&q=80", description: "The iconic wrought-iron lattice tower on the Champ de Mars.", category: "Landmark", duration: "2-3 Hours" },
+      { id: "louvre-museum", name: "Louvre Museum", image: "https://images.unsplash.com/photo-1567942585146-33d62b775db0?auto=format&fit=crop&w=600&q=80", description: "The world's largest art museum, home to the Mona Lisa and Venus de Milo.", category: "Museum", duration: "4 Hours" },
       { id: "notre-dame", name: "Notre-Dame Cathedral", image: "https://images.unsplash.com/photo-1478147427282-58a87a120781?auto=format&fit=crop&w=600&q=80", description: "A masterpiece of French Gothic architecture being restored after 2019 fire.", category: "Cathedral", duration: "1.5 Hours" },
       { id: "versailles", name: "Palace of Versailles", image: "https://images.unsplash.com/photo-1508873699372-7aeab60b44ab?auto=format&fit=crop&w=600&q=80", description: "The greatest palace in the world — 2,300 rooms and the Hall of Mirrors.", category: "UNESCO Palace", duration: "Full Day" },
     ],
@@ -527,7 +527,7 @@ export const europe = [
     bestTime: "June to August & October to March", currency: "NOK (kr)", tagline: "Dramatic Fjords and the Arctic Circle",
     places: [
       { id: "geirangerfjord", name: "Geirangerfjord", image: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80", description: "UNESCO World Heritage fjord — 15km of emerald-green water flanked by waterfalls.", category: "Natural Wonder", duration: "Full Day" },
-      { id: "bergen-bryggen", name: "Bergen & Bryggen Wharf", image: "https://images.unsplash.com/photo-1529922037651-01f17e2c2d36?auto=format&fit=crop&w=600&q=80", description: "Colourful wooden Hanseatic merchant buildings along Bergen's historic wharf.", category: "UNESCO Heritage", duration: "Half Day" },
+      { id: "bergen-bryggen", name: "Bergen & Bryggen Wharf", image: "/photos/bergen-bryggen.jpg", description: "Colourful wooden Hanseatic merchant buildings along Bergen's historic wharf.", category: "UNESCO Heritage", duration: "Half Day" },
       { id: "lofoten-islands", name: "Lofoten Islands", image: "https://images.unsplash.com/photo-1516912481808-3406841bd33c?auto=format&fit=crop&w=600&q=80", description: "Dramatic Arctic islands with red fishing huts, midnight sun and volcanic peaks.", category: "Islands", duration: "3 Days" },
     ],
     hotels: { budget: [{ name: "Marken Hostel Bergen", rating: "4.3", pricePerNight: 35, image: "https://images.unsplash.com/photo-1529290130-4ca3753253ae?auto=format&fit=crop&w=400&q=80", features: ["City Centre", "Mountain Access", "Social Kitchen"] }], midRange: [{ name: "Union Oye Luxury Hotel", rating: "4.7", pricePerNight: 380, image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80", features: ["Historic Royal Fjord Hotel", "Gourmet Dining", "Boat Trips"] }], luxury: [{ name: "Juvet Landscape Hotel", rating: "4.9", pricePerNight: 750, image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=400&q=80", features: ["Floor-to-Ceiling Fjord Views", "Minimalist Design", "Nature Immersion"] }] },
@@ -542,7 +542,7 @@ export const europe = [
     places: [
       { id: "charles-bridge", name: "Charles Bridge", image: "https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=600&q=80", description: "14th century Gothic bridge decorated with 30 baroque statues spanning the Vltava.", category: "UNESCO Heritage", duration: "1 Hour" },
       { id: "prague-castle", name: "Prague Castle", image: "https://images.unsplash.com/photo-1541532713592-79a0317b6b77?auto=format&fit=crop&w=600&q=80", description: "The world's largest ancient castle — home to St Vitus Cathedral.", category: "Castle", duration: "3 Hours" },
-      { id: "old-town-prague", name: "Old Town Square & Astronomical Clock", image: "https://images.unsplash.com/photo-1467082550786-d3837f8d17ae?auto=format&fit=crop&w=600&q=80", description: "Stunning Gothic square with the medieval Astronomical Clock performing every hour.", category: "Square", duration: "2 Hours" },
+      { id: "old-town-prague", name: "Old Town Square & Astronomical Clock", image: "/photos/prague-old-town-clock.jpg", description: "Stunning Gothic square with the medieval Astronomical Clock performing every hour.", category: "Square", duration: "2 Hours" },
     ],
     hotels: { budget: [{ name: "Sophie's Hostel Prague", rating: "4.5", pricePerNight: 15, image: "https://images.unsplash.com/photo-1529290130-4ca3753253ae?auto=format&fit=crop&w=400&q=80", features: ["Old Town Access", "Social Bar", "Free Breakfast"] }], midRange: [{ name: "Hotel Josef Prague", rating: "4.5", pricePerNight: 145, image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80", features: ["Josefov Jewish Quarter", "Design Hotel", "Garden"] }], luxury: [{ name: "Four Seasons Prague", rating: "4.9", pricePerNight: 680, image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=400&q=80", features: ["Vltava River Views", "Historic Building", "Spa"] }] },
     travelModes: [{ type: "Flight to Prague Vaclav Havel", price: 280, duration: "3.5 Hours", frequency: "Multiple Daily", rating: "4.6/5", features: ["Good transport to city centre", "Budget flights available"] }],
@@ -550,11 +550,11 @@ export const europe = [
   },
   {
     id: "hungary-budapest", name: "Budapest", country: "Hungary", continent: "Europe",
-    image: "https://images.unsplash.com/photo-1541864758629-ca0b0cd1451c?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1616432902940-b7a1acbc60b3?auto=format&fit=crop&w=1200&q=80",
     description: "Pearl of the Danube — stunning Parliament building, Buda Castle, Fisherman's Bastion, and Europe's best thermal bath culture.",
     bestTime: "April to June & September to October", currency: "HUF (Ft)", tagline: "Thermal Baths and Gothic Grandeur on the Danube",
     places: [
-      { id: "hungarian-parliament", name: "Hungarian Parliament", image: "https://images.unsplash.com/photo-1541864758629-ca0b0cd1451c?auto=format&fit=crop&w=600&q=80", description: "Europe's third largest parliament — neo-Gothic masterpiece illuminated on the Danube.", category: "Landmark", duration: "2 Hours" },
+      { id: "hungarian-parliament", name: "Hungarian Parliament", image: "https://images.unsplash.com/photo-1616432902940-b7a1acbc60b3?auto=format&fit=crop&w=600&q=80", description: "Europe's third largest parliament — neo-Gothic masterpiece illuminated on the Danube.", category: "Landmark", duration: "2 Hours" },
       { id: "fishermans-bastion", name: "Fisherman's Bastion", image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=600&q=80", description: "Neo-Romanesque terrace with the best panoramic views over Budapest.", category: "Viewpoint", duration: "1.5 Hours" },
       { id: "szechenyi-baths", name: "Szechenyi Thermal Baths", image: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=600&q=80", description: "Europe's largest medicinal thermal bath complex — outdoor pools open year-round.", category: "Thermal Bath", duration: "3 Hours" },
     ],
@@ -588,7 +588,7 @@ export const northAmerica = [
     description: "The Big Apple — Times Square, Statue of Liberty, Central Park, Broadway, world-class museums and the most iconic skyline on earth.",
     bestTime: "September to November & June to August", currency: "USD ($)", tagline: "Explore the Empire City & Broadway Lights",
     places: [
-      { id: "statue-of-liberty-ny", name: "Statue of Liberty", image: "https://images.unsplash.com/photo-1522083165195-34278a2965d3?auto=format&fit=crop&w=600&q=80", description: "France's monumental copper gift to America on Liberty Island.", category: "Monument", duration: "3 Hours" },
+      { id: "statue-of-liberty-ny", name: "Statue of Liberty", image: "https://images.unsplash.com/photo-1605130284535-11dd9eedc58a?auto=format&fit=crop&w=600&q=80", description: "France's monumental copper gift to America on Liberty Island.", category: "Monument", duration: "3 Hours" },
       { id: "times-square-ny", name: "Times Square", image: "https://images.unsplash.com/photo-1534430480872-3498386e7856?auto=format&fit=crop&w=600&q=80", description: "The high-voltage commercial center with endless digital screens and Broadway theatres.", category: "Square", duration: "1 Hour" },
       { id: "central-park-ny", name: "Central Park", image: "https://images.unsplash.com/photo-1507608869274-d3177c8bb4c7?auto=format&fit=crop&w=600&q=80", description: "An expansive 843-acre urban oasis in the heart of Manhattan.", category: "Park", duration: "3 Hours" },
       { id: "empire-state", name: "Empire State Building", image: "https://images.unsplash.com/photo-1502104034360-73176bb1e92e?auto=format&fit=crop&w=600&q=80", description: "Historic 102-story Art Deco skyscraper with breathtaking Manhattan views.", category: "Tower", duration: "2 Hours" },
@@ -632,7 +632,7 @@ export const northAmerica = [
     bestTime: "June to October & December to March", currency: "CAD (C$)", tagline: "Turquoise Lakes and Rocky Mountain Majesty",
     places: [
       { id: "lake-louise", name: "Lake Louise", image: "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=600&q=80", description: "Glacier-fed turquoise lake with the iconic Fairmont Chateau on its shore.", category: "Lake", duration: "Half Day" },
-      { id: "moraine-lake", name: "Moraine Lake", image: "https://images.unsplash.com/photo-1531566866897-1d3f8b8de27e?auto=format&fit=crop&w=600&q=80", description: "Valley of Ten Peaks lake on the Canadian $20 bill — possibly the most beautiful lake on earth.", category: "Lake", duration: "Half Day" },
+      { id: "moraine-lake", name: "Moraine Lake", image: "https://images.unsplash.com/photo-1561134643-668f9057cce4?auto=format&fit=crop&w=600&q=80", description: "Valley of Ten Peaks lake on the Canadian $20 bill — possibly the most beautiful lake on earth.", category: "Lake", duration: "Half Day" },
       { id: "icefields-parkway", name: "Icefields Parkway", image: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80", description: "World's most scenic highway — 230km through glaciers, waterfalls and alpine meadows.", category: "Scenic Drive", duration: "Full Day" },
     ],
     hotels: { budget: [{ name: "HI Banff Alpine Centre", rating: "4.3", pricePerNight: 45, image: "https://images.unsplash.com/photo-1529290130-4ca3753253ae?auto=format&fit=crop&w=400&q=80", features: ["Mountain Views", "Heated Pool", "Bar"] }], midRange: [{ name: "Buffalo Mountain Lodge Banff", rating: "4.5", pricePerNight: 220, image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80", features: ["Forest Setting", "Fireplace Rooms", "Mountain Views"] }], luxury: [{ name: "Fairmont Chateau Lake Louise", rating: "4.9", pricePerNight: 750, image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=400&q=80", features: ["Lake Louise Frontage", "Legendary Hotel", "Canoe Rentals"] }] },
@@ -645,7 +645,7 @@ export const northAmerica = [
     description: "Caribbean beaches, Mayan ruins at Chichen Itza and Tulum, cenote swimming, and the turquoise waters of the Riviera Maya.",
     bestTime: "November to April", currency: "MXN ($)", tagline: "Caribbean Turquoise and Ancient Maya Ruins",
     places: [
-      { id: "chichen-itza", name: "Chichen Itza", image: "https://images.unsplash.com/photo-1588392382834-a891154bca4d?auto=format&fit=crop&w=600&q=80", description: "One of the New Seven Wonders — the Maya pyramid El Castillo aligned with the equinox sun.", category: "UNESCO Ancient Wonder", duration: "4 Hours" },
+      { id: "chichen-itza", name: "Chichen Itza", image: "https://images.unsplash.com/photo-1518638150340-f706e86654de?auto=format&fit=crop&w=600&q=80", description: "One of the New Seven Wonders — the Maya pyramid El Castillo aligned with the equinox sun.", category: "UNESCO Ancient Wonder", duration: "4 Hours" },
       { id: "tulum-ruins", name: "Tulum Archaeological Site", image: "https://images.unsplash.com/photo-1552074284-5e88ef1aef18?auto=format&fit=crop&w=600&q=80", description: "Mayan ruins on a cliff overlooking turquoise Caribbean waters.", category: "Archaeological Site", duration: "2 Hours" },
       { id: "cenote-swimming", name: "Cenote Swimming", image: "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=600&q=80", description: "Underground freshwater sinkholes unique to the Yucatan — crystal-clear natural pools.", category: "Nature & Swimming", duration: "Half Day" },
     ],
@@ -703,13 +703,13 @@ export const southAmerica = [
   },
   {
     id: "argentina-buenos-aires", name: "Buenos Aires", country: "Argentina", continent: "South America",
-    image: "https://images.unsplash.com/photo-1484968844823-cc8b93a48c77?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1589909202802-8f4aadce1849?auto=format&fit=crop&w=1200&q=80",
     description: "The Paris of South America — tango milongas, Recoleta cemetery, La Boca's colourful Caminito, and incredible steakhouses.",
     bestTime: "September to November & March to May", currency: "ARS ($)", tagline: "Tango, Steak and European Grandeur in South America",
     places: [
-      { id: "la-boca-caminito", name: "La Boca & Caminito", image: "https://images.unsplash.com/photo-1484968844823-cc8b93a48c77?auto=format&fit=crop&w=600&q=80", description: "Buenos Aires' most colourful neighbourhood — tango, painted houses, and street art.", category: "Cultural District", duration: "2 Hours" },
+      { id: "la-boca-caminito", name: "La Boca & Caminito", image: "https://images.unsplash.com/photo-1612294037637-ec328d0e075e?auto=format&fit=crop&w=600&q=80", description: "Buenos Aires' most colourful neighbourhood — tango, painted houses, and street art.", category: "Cultural District", duration: "2 Hours" },
       { id: "recoleta-cemetery", name: "Recoleta Cemetery", image: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=600&q=80", description: "One of the world's most beautiful cemeteries — ornate mausoleums including Eva Peron's tomb.", category: "Cultural Site", duration: "1.5 Hours" },
-      { id: "tango-show", name: "Tango Milonga Show", image: "https://images.unsplash.com/photo-1484968844823-cc8b93a48c77?auto=format&fit=crop&w=600&q=80", description: "Argentina's passionate national dance performed live at a traditional milonga.", category: "Cultural Experience", duration: "Evening" },
+      { id: "tango-show", name: "Tango Milonga Show", image: "/photos/tango-buenos-aires.jpg", description: "Argentina's passionate national dance performed live at a traditional milonga.", category: "Cultural Experience", duration: "Evening" },
     ],
     hotels: { budget: [{ name: "Portal del Sur Hostel", rating: "4.4", pricePerNight: 15, image: "https://images.unsplash.com/photo-1529290130-4ca3753253ae?auto=format&fit=crop&w=400&q=80", features: ["Microcentro", "Pool", "Social Bar"] }], midRange: [{ name: "Hotel Madero Buenos Aires", rating: "4.6", pricePerNight: 145, image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80", features: ["Puerto Madero", "Pool", "River Views"] }], luxury: [{ name: "Alvear Palace Hotel", rating: "4.9", pricePerNight: 450, image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=400&q=80", features: ["Recoleta Palace", "Spa", "Michelin Fine Dining"] }] },
     travelModes: [{ type: "Flight to Buenos Aires Ezeiza", price: 780, duration: "15 Hours", frequency: "Multiple Daily", rating: "4.5/5", features: ["Aerolineas hub", "Shuttle to city centre"] }],
@@ -798,7 +798,7 @@ export const oceania = [
     bestTime: "December to February (summer) & June to August (skiing)", currency: "NZD (NZ$)", tagline: "The Adventure Capital of the World",
     places: [
       { id: "milford-sound-nz", name: "Milford Sound", image: "https://images.unsplash.com/photo-1507699622108-4be3abd695ad?auto=format&fit=crop&w=600&q=80", description: "The 8th Wonder of the World — dramatic fjord with Mitre Peak and cascading waterfalls.", category: "Fjord", duration: "Full Day" },
-      { id: "queenstown-adventure", name: "Queenstown Adventures", image: "https://images.unsplash.com/photo-1531566866897-1d3f8b8de27e?auto=format&fit=crop&w=600&q=80", description: "Bungee jumping, skydiving, jet boating and skiing all within a few km.", category: "Adventure Sports", duration: "Full Day" },
+      { id: "queenstown-adventure", name: "Queenstown Adventures", image: "https://images.unsplash.com/photo-1469521669194-babb45599def?auto=format&fit=crop&w=600&q=80", description: "Bungee jumping, skydiving, jet boating and skiing all within a few km.", category: "Adventure Sports", duration: "Full Day" },
       { id: "rotorua-geothermal", name: "Rotorua Geothermal Area", image: "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=600&q=80", description: "Boiling mud pools, geysers and Maori culture at Wai-O-Tapu and Te Puia.", category: "Geothermal", duration: "Full Day" },
     ],
     hotels: { budget: [{ name: "Base Queenstown Hostel", rating: "4.3", pricePerNight: 30, image: "https://images.unsplash.com/photo-1529290130-4ca3753253ae?auto=format&fit=crop&w=400&q=80", features: ["Lake Views", "Bar", "Social Events"] }], midRange: [{ name: "Eichardt's Private Hotel Queenstown", rating: "4.7", pricePerNight: 380, image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80", features: ["Lake Wakatipu Views", "Heritage Hotel", "Fine Dining"] }], luxury: [{ name: "The Rees Hotel Queenstown", rating: "4.8", pricePerNight: 480, image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=400&q=80", features: ["Lakefront", "Mountain Views", "Spa"] }] },

@@ -1,16 +1,27 @@
-import React, { useMemo, useState } from 'react';
-import { Search, Calendar, Wallet, Sparkles, MapPin, ArrowRight } from 'lucide-react';
-import { allDestinations, featuredDestinations } from '../data';
+import React, { useMemo, useRef, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { allDestinations } from '../data';
 import { findOrGenerateDestination } from '../utils/destinationGenerator';
 import { conversionRates } from '../utils/currency';
 import { sizedImage } from '../utils/image';
+import { MAX_DAYS, addDays, daysBetween, formatRange, isValidISODate, todayISO } from '../utils/dates';
+import TierPicker from './TierPicker';
+
+const HERO_PHOTO = 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&q=72';
 
 const MAX_SUGGESTIONS = 8;
+const DEFAULT_DAYS = 4;
+const DEFAULT_LEAD_DAYS = 7; // the form opens on a trip starting a week from today
 const TIER_DEFAULT_BUDGET_USD = { budget: 700, midRange: 1800, luxury: 4000 };
 
 export default function SearchHero({ onSearch, selectedCurrency = 'USD' }) {
   const [searchQuery, setSearchQuery] = useState('');
-  const [days, setDays] = useState(4);
+  const today = todayISO();
+  const [from, setFrom] = useState(() => addDays(today, DEFAULT_LEAD_DAYS));
+  const [to, setTo] = useState(() => addDays(today, DEFAULT_LEAD_DAYS + DEFAULT_DAYS - 1));
+  const [days, setDays] = useState(DEFAULT_DAYS); // last valid length, kept when the start moves
+  const fromRef = useRef(null);
+  const toRef = useRef(null);
   const [budgetTier, setBudgetTier] = useState('midRange');
   // Budget is stored in USD internally and shown in the user's chosen currency
   const [customBudget, setCustomBudget] = useState(TIER_DEFAULT_BUDGET_USD.midRange);
@@ -29,6 +40,22 @@ export default function SearchHero({ onSearch, selectedCurrency = 'USD' }) {
     ).slice(0, MAX_SUGGESTIONS);
   }, [searchQuery]);
 
+  const fromOk = isValidISODate(from) && from >= today;
+
+  // Typing a date passes through half-finished values. They are kept as typed, and the
+  // browser's own min/max messages explain any that are still wrong on submit.
+  const handleFrom = (value) => {
+    setFrom(value);
+    if (isValidISODate(value) && value >= today) setTo(addDays(value, days - 1));
+  };
+
+  const handleTo = (value) => {
+    setTo(value);
+    if (!fromOk || !isValidISODate(value)) return;
+    const length = daysBetween(from, value) + 1;
+    if (length >= 1 && length <= MAX_DAYS) setDays(length);
+  };
+
   const handleSelectDest = (destName) => {
     setSearchQuery(destName);
     setShowDropdown(false);
@@ -38,74 +65,66 @@ export default function SearchHero({ onSearch, selectedCurrency = 'USD' }) {
     e.preventDefault();
     setShowDropdown(false);
     const matched = findOrGenerateDestination(searchQuery);
-    onSearch({ destination: matched, days, budgetTier, customBudget });
+    onSearch({ destination: matched, start: from, days, budgetTier, customBudget });
   };
 
+  const dateFields = [
+    { label: 'From', ref: fromRef, value: from, onChange: handleFrom, min: today },
+    {
+      label: 'To', ref: toRef, value: to, onChange: handleTo,
+      min: fromOk ? from : today,
+      max: fromOk ? addDays(from, MAX_DAYS - 1) : undefined,
+    },
+  ];
+
   return (
-    <section className="relative overflow-hidden">
-      {/* Full-bleed hero photo */}
-      <div className="absolute inset-0">
+    <section>
+      <div className="relative bg-sea text-white">
         <img
-          src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1600&q=70"
-          srcSet="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1600&q=70 1600w"
-          sizes="100vw"
+          src={`${HERO_PHOTO}&w=1800`}
+          srcSet={[800, 1200, 1800, 2400].map(w => `${HERO_PHOTO}&w=${w} ${w}w`).join(', ')}
+          sizes="(max-width: 700px) 200vw, 100vw"
           fetchpriority="high"
           alt=""
-          className="h-full w-full object-cover object-center"
+          className="absolute inset-0 h-full w-full object-cover object-[60%_60%]"
         />
-        {/* Warm overlay - lighter than before */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/40 to-[#f8f5f0]"></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/30"></div>
+        {/* Darkens the left for the headline and the top for the menu */}
+        <div className="absolute inset-0 bg-gradient-to-r from-sea-dark/90 via-sea-dark/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-sea-dark/60 to-transparent to-45%" />
+
+        <div className="container relative pb-[150px] pt-[140px] sm:pb-[210px] sm:pt-[190px]">
+          <h1 className="max-w-[820px] text-balance font-display text-[clamp(46px,7vw,88px)] leading-[1.02]">
+            Your perfect journey, every step planned
+          </h1>
+          <p className="mt-5 max-w-[540px] text-lg leading-relaxed sm:text-[19px]">
+            Pick a place and your dates. Get a day-by-day itinerary with hotels, transport and local tips.
+          </p>
+        </div>
       </div>
 
-      <div className="container relative z-10 text-center pt-28 pb-24">
-        {/* Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 border border-white/40 text-white text-sm font-semibold mb-6 backdrop-blur-sm">
-          <Sparkles className="h-4 w-4 text-amber-300" /> World-Class Travel Planning
-        </div>
+      <div className="container relative z-10 -mt-[112px]">
+        <form onSubmit={handleSubmit} className="ticket">
+          <div className="grid min-w-0 flex-1 grid-cols-2 gap-x-6 gap-y-5 p-6 sm:p-7 md:grid-cols-4">
 
-        {/* Hero Heading */}
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-5 leading-tight max-w-4xl mx-auto drop-shadow-lg">
-          Craft Your Perfect Journey,{' '}<br className="hidden sm:inline" />
-          <span className="text-gradient-orange">Every Step Planned</span>,{' '}
-          <span style={{ background: 'linear-gradient(135deg,#38bdf8,#818cf8)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>
-            Every Moment Remembered
-          </span>
-        </h1>
+            {/* Destination */}
+            <div className="relative col-span-2">
+              <label htmlFor="destination" className="field-label">Destination</label>
+              <input
+                id="destination"
+                type="text"
+                placeholder="Where to?"
+                value={searchQuery}
+                onChange={(e) => { setSearchQuery(e.target.value); setShowDropdown(true); }}
+                onFocus={() => setShowDropdown(true)}
+                onBlur={() => setShowDropdown(false)}
+                onKeyDown={(e) => e.key === 'Escape' && setShowDropdown(false)}
+                autoComplete="off"
+                className="field text-xl placeholder:font-normal placeholder:text-muted"
+                required
+              />
 
-        <p className="text-white/85 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed drop-shadow">
-          Search any destination worldwide — get a fully curated day-by-day itinerary with hotels, transport options, and local travel tips.
-        </p>
-
-        {/* Search Form Card */}
-        <div className="max-w-4xl mx-auto bg-white/95 backdrop-blur-xl p-6 sm:p-8 rounded-3xl shadow-2xl border border-white/60 animate-slide-up">
-          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end text-left">
-
-            {/* Destination Search */}
-            <div className="md:col-span-4 relative">
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-orange-500" /> Destination
-              </label>
-              <div className="relative">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
-                <input
-                  type="text"
-                  placeholder="Search destination..."
-                  value={searchQuery}
-                  onChange={(e) => { setSearchQuery(e.target.value); setShowDropdown(true); }}
-                  onFocus={() => setShowDropdown(true)}
-                  onBlur={() => setShowDropdown(false)}
-                  onKeyDown={(e) => e.key === 'Escape' && setShowDropdown(false)}
-                  aria-label="Destination"
-                  autoComplete="off"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 pl-11 pr-4 text-[#1a1a2e] placeholder-slate-400 focus:outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100 transition-all font-medium text-sm"
-                  required
-                />
-              </div>
-
-              {/* Dropdown */}
               {showDropdown && searchQuery && (
-                <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden z-30 max-h-60 overflow-y-auto">
+                <div className="absolute inset-x-0 top-full z-30 mt-2 max-h-72 overflow-y-auto rounded-xl border border-line bg-white shadow-ticket">
                   {filteredDestinations.length > 0 ? (
                     filteredDestinations.map(dest => (
                       <button
@@ -113,119 +132,72 @@ export default function SearchHero({ onSearch, selectedCurrency = 'USD' }) {
                         type="button"
                         onMouseDown={(e) => e.preventDefault()}
                         onClick={() => handleSelectDest(dest.name)}
-                        className="w-full px-4 py-3 text-left text-[#1a1a2e] hover:bg-orange-50 flex items-center justify-between border-b border-slate-100 last:border-0 transition-colors"
+                        className="flex w-full items-center gap-3 border-b border-line px-4 py-3 text-left last:border-0 hover:bg-blush"
                       >
-                        <div className="flex items-center gap-3">
-                          <img src={sizedImage(dest.image, 96)} alt="" loading="lazy" className="h-8 w-12 rounded-lg object-cover bg-slate-200" />
-                          <div>
-                            <span className="font-semibold block text-sm">{dest.name}</span>
-                            <span className="text-xs text-slate-400">{dest.country}</span>
-                          </div>
-                        </div>
-                        <ArrowRight className="h-4 w-4 text-slate-400" />
+                        <img src={sizedImage(dest.image, 120)} alt="" loading="lazy" className="h-11 w-14 rounded-lg bg-sea-pale object-cover" />
+                        <span className="min-w-0">
+                          <span className="block font-semibold">{dest.name}</span>
+                          <span className="text-[15px] text-muted">{dest.country}</span>
+                        </span>
                       </button>
                     ))
                   ) : (
-                    <div className="px-4 py-3 text-sm text-slate-500">
-                      Not in our list yet — press <b>Plan My Trip</b> and we'll build a plan for “{searchQuery}”.
-                    </div>
+                    <p className="px-4 py-3 text-muted">
+                      Not in our list yet. Press <b className="text-ink">Plan my trip</b> and we’ll build a plan for “{searchQuery}”.
+                    </p>
                   )}
                 </div>
               )}
             </div>
 
-            {/* Days */}
-            <div className="md:col-span-3">
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
-                <Calendar className="h-3.5 w-3.5 text-orange-500" /> Duration (Days)
+            {/* Dates */}
+            {dateFields.map(({ label, onChange, ...field }) => (
+              <label key={label} className="field-label block min-w-0 max-[359px]:col-span-2">
+                {label}
+                <input
+                  type="date"
+                  {...field}
+                  onChange={(e) => onChange(e.target.value)}
+                  aria-label={label === 'From' ? 'Trip start date' : 'Trip end date'}
+                  className="field text-base"
+                  required
+                />
               </label>
-              <input
-                type="number" min="1" max="14" value={days}
-                onChange={(e) => setDays(Math.min(14, Math.max(1, parseInt(e.target.value, 10) || 1)))}
-                aria-label="Trip length in days"
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[#1a1a2e] focus:outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100 transition-all font-medium text-sm"
-                required
-              />
-            </div>
+            ))}
 
             {/* Budget */}
-            <div className="md:col-span-5">
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
-                <Wallet className="h-3.5 w-3.5 text-orange-500" /> Budget Per Person
-              </label>
-              <div className="flex flex-col sm:flex-row gap-3">
-                <div className="grid grid-cols-3 bg-slate-100 rounded-xl p-1 border border-slate-200 w-full sm:w-auto flex-1">
-                  {[
-                    { key: 'budget', label: '$ Eco' },
-                    { key: 'midRange', label: '$$ Mid' },
-                    { key: 'luxury', label: '$$$ Luxe' }
-                  ].map(tier => (
-                    <button
-                      key={tier.key}
-                      type="button"
-                      onClick={() => {
-                        setBudgetTier(tier.key);
-                        setCustomBudget(TIER_DEFAULT_BUDGET_USD[tier.key]);
-                      }}
-                      className={`py-2 px-3 text-xs font-bold rounded-lg transition-all ${
-                        budgetTier === tier.key
-                          ? 'bg-orange-500 text-white shadow-md'
-                          : 'text-slate-500 hover:text-[#1a1a2e]'
-                      }`}
-                    >
-                      {tier.label}
-                    </button>
-                  ))}
-                </div>
-                <div className="relative flex-1">
-                  <input
-                    type="number" min="1" value={budgetDisplay}
-                    onChange={(e) => setCustomBudget((parseInt(e.target.value, 10) || 0) / currency.rate)}
-                    aria-label={`Total budget per person in ${selectedCurrency}`}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 pl-8 pr-4 text-[#1a1a2e] focus:outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100 transition-all font-medium text-sm"
-                    required
-                  />
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-sm">{currency.symbol}</span>
-                </div>
-              </div>
+            <div className="col-span-2">
+              <div className="field-label mb-2">Travel style</div>
+              <TierPicker
+                value={budgetTier}
+                onChange={(tier) => { setBudgetTier(tier); setCustomBudget(TIER_DEFAULT_BUDGET_USD[tier]); }}
+              />
             </div>
-
-            {/* Submit */}
-            <div className="md:col-span-12 mt-2">
-              <button type="submit" className="w-full btn-primary justify-center py-4 rounded-xl text-base font-bold shadow-lg">
-                <ArrowRight className="h-5 w-5" /> Plan My Trip
-              </button>
-            </div>
-          </form>
-        </div>
-
-        {/* Quick-pick destinations */}
-        <div className="mt-10 max-w-4xl mx-auto">
-          <p className="text-white/70 font-semibold text-xs uppercase tracking-widest mb-5">Popular Destinations</p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {featuredDestinations.map(dest => (
-              <button
-                type="button"
-                key={dest.id}
-                onClick={() => {
-                  setSearchQuery(dest.name);
-                  onSearch({ destination: dest, days, budgetTier, customBudget });
-                }}
-                className="group relative h-28 rounded-2xl overflow-hidden cursor-pointer border-2 border-white/20 hover:border-orange-400 transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1"
-              >
-                <img
-                  src={sizedImage(dest.image, 400)}
-                  alt=""
-                  className="absolute inset-0 h-full w-full object-cover group-hover:scale-110 transition-transform duration-500"
+            <label className="field-label col-span-2 block">
+              Budget per person
+              <span className="flex items-center gap-1.5 border-b border-line-strong text-xl font-semibold text-ink focus-within:border-ember">
+                <span aria-hidden="true">{currency.symbol}</span>
+                <input
+                  type="number" min="1" value={budgetDisplay} inputMode="numeric"
+                  onChange={(e) => setCustomBudget((parseInt(e.target.value, 10) || 0) / currency.rate)}
+                  aria-label={`Total budget per person in ${selectedCurrency}`}
+                  className="field border-b-0 text-xl"
+                  required
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex flex-col justify-end p-3 text-left">
-                  <span className="text-white font-extrabold text-sm font-heading drop-shadow">{dest.name}</span>
-                  <span className="text-white/75 text-[10px]">{dest.country}</span>
-                </div>
-              </button>
-            ))}
+              </span>
+            </label>
           </div>
-        </div>
+
+          <div className="ticket-stub flex flex-col justify-between gap-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 lg:block">
+              <div className="font-display text-[38px] leading-tight">{days} {days === 1 ? 'day' : 'days'}</div>
+              {fromOk && <div className="text-[15px] text-[#5a4a44]">{formatRange(from, days)}</div>}
+            </div>
+            <button type="submit" className="btn-primary min-h-[56px] w-full justify-center text-lg">
+              Plan my trip <ArrowRight className="h-5 w-5" />
+            </button>
+          </div>
+        </form>
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Share2, Printer, Heart, Minus, Plus, Check } from 'lucide-react';
+import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Share2, Printer, Heart, Check } from 'lucide-react';
 
 import SplashLoader        from './components/SplashLoader';
 import Navbar              from './components/Navbar';
@@ -8,40 +8,45 @@ import PlaceSelector       from './components/PlaceSelector';
 import ItineraryDisplay    from './components/ItineraryDisplay';
 import HotelSuggestions    from './components/HotelSuggestions';
 import TravelSuggestions   from './components/TravelSuggestions';
-import RecommendedCarousel from './components/RecommendedCarousel';
+import PopularDestinations from './components/PopularDestinations';
+import PlanFeatures        from './components/PlanFeatures';
 import DestinationGrid     from './components/DestinationGrid';
 import SettingsModal       from './components/SettingsModal';
 import SavedTripsModal     from './components/SavedTripsModal';
+import TripSummary         from './components/TripSummary';
+import ARErrorBoundary     from './components/ARErrorBoundary';
 
-import { allDestinations, findDestinationById } from './data';
+import { findDestinationById, findPlaceById } from './data';
 import { generateAIItinerary }       from './utils/aiPlanner';
 import { findOrGenerateDestination } from './utils/destinationGenerator';
 import { sizedImage }                from './utils/image';
+import { conversionRates }          from './utils/currency';
+import { formatRange }               from './utils/dates';
 import { useLocalStorage }           from './hooks/useLocalStorage';
-import { useTripUrl, buildTripUrl }  from './hooks/useTripUrl';
+import { useForecast }               from './hooks/useForecast';
+import { useTripUrl, buildTripUrl, buildArUrl } from './hooks/useTripUrl';
 
-const TIERS = [
-  { key: 'budget',   label: '$ Eco' },
-  { key: 'midRange', label: '$$ Mid' },
-  { key: 'luxury',   label: '$$$ Luxe' },
+// Loaded on demand so AR (and the QR library) stays out of the main bundle
+const ARViewPage    = lazy(() => import('./components/ARViewPage'));
+const ARViewerModal = lazy(() => import('./components/ARViewerModal'));
+
+const TRIP_SECTIONS = [
+  { id: 'plan',          label: 'Plan' },
+  { id: 'places',        label: 'Places' },
+  { id: 'stay',          label: 'Stay' },
+  { id: 'getting-there', label: 'Getting there' },
+  { id: 'tips',          label: 'Tips' },
 ];
 
-const FEATURES = [
-  { icon: '🗺️', color: 'bg-orange-50 border-orange-200', title: 'Day-by-Day Planning',
-    desc: 'A structured itinerary with morning, afternoon and evening activities — tailored to your budget and timeline.' },
-  { icon: '🏨', color: 'bg-sky-50 border-sky-200', title: 'Curated Accommodations',
-    desc: 'Hotel picks across budget, mid-range and luxury tiers with real pricing and top traveller-rated features.' },
-  { icon: '🧭', color: 'bg-emerald-50 border-emerald-200', title: 'Smart Travel Suggestions',
-    desc: 'Get the best transport options, local tips and travel hacks for every destination — fully customised for you.' },
-];
-
-const scrollToResults = () =>
-  setTimeout(() => document.getElementById('planner-results')?.scrollIntoView({ behavior: 'smooth' }), 80);
+const scrollToTop = () => window.scrollTo(0, 0);
+const scrollToSection = (id) => document.getElementById(id)?.scrollIntoView({
+  behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+});
 
 export default function App() {
   // Splash only on the first visit of a browser session, and never on a shared/deep link
   const [isLoading, setIsLoading] = useState(() =>
-    !sessionStorage.getItem('tt_splash_seen') && !window.location.search);
+    !sessionStorage.getItem('tt_splash_seen') && !window.location.search && window.location.pathname === '/');
   const finishSplash = useCallback(() => {
     sessionStorage.setItem('tt_splash_seen', '1');
     setIsLoading(false);
@@ -56,9 +61,9 @@ export default function App() {
   const [toast, setToast]                       = useState(null);
   const toastTimer = useRef(null);
 
-  /* ── Trip state lives in the URL (?dest=…&days=…&tier=…) ── */
-  const [trip, setTrip] = useTripUrl();
-  const { days, tier: budgetTier } = trip;
+  /* ── Trip state lives in the URL (?dest=…&from=…&days=…&tier=…) ── */
+  const [trip, setTrip, { openAR, closeAR }] = useTripUrl();
+  const { start, days, tier: budgetTier } = trip;
   const excludedKey = trip.excluded.join(',');
 
   const activeDestination = useMemo(() => {
@@ -74,15 +79,52 @@ export default function App() {
   }, [activeDestination, excludedKey]);
 
   const itinerary = useMemo(() => activeDestination
-    ? generateAIItinerary({ destination: activeDestination, days, budgetTier, selectedPlaceIds })
+    ? generateAIItinerary({ destination: activeDestination, startDate: start, days, budgetTier, selectedPlaceIds })
     : null,
-  [activeDestination, days, budgetTier, selectedPlaceIds]);
+  [activeDestination, start, days, budgetTier, selectedPlaceIds]);
+
+  const forecast = useForecast(activeDestination, start, days);
+
+  /* ── AR view (/ar/:placeId) ── */
+  const isAROpen = trip.arPlaceId !== null;
+  const arPlace = useMemo(() => isAROpen
+    ? activeDestination?.places.find(p => p.id === trip.arPlaceId) || findPlaceById(trip.arPlaceId)
+    : null,
+  [isAROpen, trip.arPlaceId, activeDestination]);
+  const [qrPlace, setQrPlace] = useState(null);
+
+  // Under the AR view the planner stays mounted, so closing it returns to the same day and
+  // scroll position. A direct /ar/ link skips the planner until it is needed.
+  const plannerShown = useRef(false);
+  if (!isAROpen) plannerShown.current = true;
 
   useEffect(() => {
+    if (isAROpen) setQrPlace(null);
+  }, [isAROpen]);
+
+  // The splash and the AR view cover the page, so it must not scroll or take focus behind them
+  const isCovered = isAROpen || isLoading;
+  useEffect(() => {
+    if (!isCovered) return undefined;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = ''; };
+  }, [isCovered]);
+
+  // Phones go straight to the camera; computers get a QR code to continue on a phone
+  const handleViewAR = (place) => {
+    if (window.matchMedia('(pointer: coarse)').matches) openAR(place.id);
+    else setQrPlace(place);
+  };
+
+  useEffect(() => {
+    if (isAROpen) {
+      document.title = `${arPlace ? `${arPlace.name} in AR` : 'AR view'} | TrippyToe`;
+      return;
+    }
     document.title = activeDestination
       ? `${days}-Day ${activeDestination.name} Trip Plan | TrippyToe`
       : 'TrippyToe - Smart Travel Planner & Day-by-Day Itineraries';
-  }, [activeDestination, days]);
+  }, [activeDestination, days, isAROpen, arPlace]);
 
   const showToast = (msg) => {
     clearTimeout(toastTimer.current);
@@ -94,10 +136,10 @@ export default function App() {
   const destParams = (destination) =>
     findDestinationById(destination.id) ? { dest: destination.id } : { q: destination.name };
 
-  const handleSearch = ({ destination, days, budgetTier, customBudget }) => {
+  const handleSearch = ({ destination, start = null, days, budgetTier, customBudget }) => {
     setBudgetUSD(customBudget ?? null);
-    setTrip({ ...destParams(destination), days, tier: budgetTier, excluded: [] });
-    scrollToResults();
+    setTrip({ ...destParams(destination), start, days, tier: budgetTier, excluded: [] });
+    scrollToTop();
   };
 
   const handleExploreById = (destId) => {
@@ -107,7 +149,7 @@ export default function App() {
 
   const goHome = () => {
     setTrip({});
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTop();
   };
 
   // Tweaks to the current trip replace the history entry instead of stacking up Back presses
@@ -128,14 +170,14 @@ export default function App() {
     const url = window.location.href;
     const title = `${days}-day ${activeDestination.name} trip plan`;
     if (navigator.share) {
-      try { await navigator.share({ title, text: `Check out my ${title} on TrippyToe`, url }); return; }
+      try { await navigator.share({ title, text: `Check out my ${title}${start ? ` (${formatRange(start, days)})` : ''} on TrippyToe`, url }); return; }
       catch (e) { if (e.name === 'AbortError') return; }
     }
     try {
       await navigator.clipboard.writeText(url);
-      showToast('Link copied — paste it anywhere to share this plan');
+      showToast('Link copied. Paste it anywhere to share this plan');
     } catch {
-      showToast('Could not copy automatically — copy the address bar link');
+      showToast('Could not copy it. Copy the link from the address bar instead');
     }
   };
 
@@ -158,177 +200,147 @@ export default function App() {
   const openSavedTrip = (saved) => {
     setIsSavedOpen(false);
     setTrip(saved.params);
-    scrollToResults();
+    scrollToTop();
   };
 
-  if (isLoading) return <SplashLoader onComplete={finishSplash} />;
+  const arView = isAROpen && (
+    <ARErrorBoundary>
+      <Suspense fallback={
+        <div role="status" className="fixed inset-0 z-50 flex items-center justify-center bg-black text-white text-sm font-semibold">
+          Opening AR view…
+        </div>
+      }>
+        <ARViewPage key={trip.arPlaceId} place={arPlace} onExit={closeAR} />
+      </Suspense>
+    </ARErrorBoundary>
+  );
+
+  if (!plannerShown.current) return arView;
 
   return (
-    <div className="min-h-screen bg-[#f8f5f0] text-[#1a1a2e] flex flex-col">
+    <>
+    {arView}
+    {isLoading && <SplashLoader onComplete={finishSplash} />}
+    {/* React 18 only passes `inert` through as a string */}
+    <div className="relative flex min-h-screen flex-col" inert={isCovered ? '' : undefined}>
 
       <Navbar
         onHome={goHome}
+        showNewTrip={Boolean(activeDestination)}
         onOpenSaved={() => setIsSavedOpen(true)}
         savedCount={savedTrips.length}
-        destinationCount={allDestinations.length}
         selectedCurrency={selectedCurrency}
+        currencySymbol={conversionRates[selectedCurrency]?.symbol}
         onOpenSettings={() => setIsSettingsOpen(true)}
       />
 
-      <SearchHero onSearch={handleSearch} selectedCurrency={selectedCurrency} />
-
-      {!activeDestination && (
-        <section className="bg-white border-y border-slate-200 py-14">
-          <div className="container">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-              {FEATURES.map((f) => (
-                <div key={f.title} className={`flex items-start gap-4 p-6 rounded-2xl border ${f.color} hover-card`}>
-                  <div className="text-3xl flex-shrink-0" aria-hidden="true">{f.icon}</div>
-                  <div>
-                    <h4 className="font-extrabold font-heading text-[#1a1a2e] text-base mb-1">{f.title}</h4>
-                    <p className="text-slate-500 text-sm leading-relaxed">{f.desc}</p>
-                  </div>
-                </div>
-              ))}
+      {activeDestination ? (
+        <main className="flex-1">
+          {/* ── Trip photo ── */}
+          <div className="relative bg-sea text-white print:bg-white print:text-ink">
+            <img
+              key={activeDestination.image}
+              src={sizedImage(activeDestination.image, 1800)}
+              srcSet={[900, 1800].map(w => `${sizedImage(activeDestination.image, w)} ${w}w`).join(', ')}
+              sizes="(max-width: 700px) 170vw, 100vw"
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover print:hidden"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-sea-dark/80 via-sea-dark/40 to-transparent print:hidden" />
+            <div className="absolute inset-0 bg-gradient-to-b from-sea-dark/60 via-transparent to-sea-dark/70 print:hidden" />
+            <div className="container relative pb-[104px] pt-[170px] sm:pt-[230px] print:py-4">
+              <h1 className="text-balance font-display text-[clamp(52px,8vw,104px)] leading-none">{activeDestination.name}</h1>
+              <p className="mt-4 max-w-[620px] text-lg leading-relaxed">{activeDestination.description}</p>
+              {start && <p className="mt-2 hidden font-bold print:block">{formatRange(start, days)}</p>}
             </div>
           </div>
-        </section>
-      )}
 
-      {!activeDestination && <RecommendedCarousel onExplore={handleExploreById} />}
+          <TripSummary
+            destination={activeDestination}
+            itinerary={itinerary}
+            trip={trip}
+            onChange={updateTrip}
+            selectedCurrency={selectedCurrency}
+            budgetUSD={budgetUSD}
+          />
 
-      <main id="planner-results" className="container py-12 flex-1 scroll-mt-16">
-        {activeDestination && itinerary ? (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* ── Section links: the page is one long column on phones ── */}
+          <nav aria-label="On this page" className="rail sticky top-0 z-20 mt-6 border-b border-line bg-white lg:hidden print:hidden">
+            <div className="flex w-max gap-1 px-2.5">
+              {TRIP_SECTIONS.map(s => (
+                <button key={s.id} onClick={() => scrollToSection(s.id)} className="min-h-[52px] px-2.5 font-bold hover:text-ember focus-visible:-outline-offset-4">
+                  {s.label}
+                </button>
+              ))}
+            </div>
+          </nav>
 
-            {/* ── Left Column ── */}
-            <div className="lg:col-span-5 flex flex-col gap-6">
-              <div className="relative h-56 rounded-2xl overflow-hidden border border-slate-200 shadow-md">
-                <img
-                  src={sizedImage(activeDestination.image, 900)}
-                  alt={activeDestination.name}
-                  className="absolute inset-0 h-full w-full object-cover brightness-[0.7] bg-slate-300"
-                />
-                <div className="absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-black/70 via-black/20 to-transparent">
-                  <span className="text-amber-300 text-xs font-bold uppercase tracking-widest mb-1">
-                    {activeDestination.bestTime && `Best time: ${activeDestination.bestTime}`}
-                  </span>
-                  <h2 className="text-2xl font-extrabold font-heading text-white mb-1">{activeDestination.name}</h2>
-                  <p className="text-white/80 text-xs line-clamp-2 leading-relaxed">{activeDestination.description}</p>
-                </div>
-              </div>
+          <div className="container grid gap-14 pb-20 pt-9 lg:grid-cols-[minmax(0,1fr)_350px] lg:pt-16">
+            <div id="plan" className="min-w-0 scroll-mt-20">
+              <ItineraryDisplay
+                itinerary={itinerary}
+                destination={activeDestination}
+                forecast={forecast}
+                arUrlFor={(place) => buildArUrl(place.id, trip)}
+                onViewAR={handleViewAR}
+                actions={
+                  <div className="flex gap-2 print:hidden">
+                    <button
+                      onClick={toggleSave}
+                      aria-pressed={isSaved}
+                      className={`btn-secondary px-5 ${isSaved ? '!bg-sea !text-white' : ''}`}
+                    >
+                      <Heart className={`h-5 w-5 ${isSaved ? 'fill-current' : ''}`} /> {isSaved ? 'Saved' : 'Save'}
+                    </button>
+                    <button onClick={handleShare} className="btn-secondary px-5">
+                      <Share2 className="h-5 w-5" /> Share
+                    </button>
+                    <button onClick={() => window.print()} className="btn-secondary !px-3.5" aria-label="Print or save as PDF" title="Print or save as PDF">
+                      <Printer className="h-5 w-5" />
+                    </button>
+                  </div>
+                }
+              />
+            </div>
 
+            <aside className="flex min-w-0 flex-col gap-12">
               <PlaceSelector
                 destination={activeDestination}
                 selectedIds={selectedPlaceIds}
                 onToggle={handleTogglePlace}
               />
-
               <HotelSuggestions
                 destination={activeDestination}
                 budgetTier={budgetTier}
                 selectedCurrency={selectedCurrency}
               />
-
               <TravelSuggestions destination={activeDestination} selectedCurrency={selectedCurrency} />
-
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-md p-6">
-                <h3 className="text-base font-extrabold font-heading text-[#1a1a2e] mb-4 flex items-center gap-2">
-                  💡 Travel Tips & Guidelines
-                </h3>
-                <ul className="flex flex-col gap-3">
-                  {activeDestination.tips.map((tip, i) => (
-                    <li key={i} className="text-xs text-slate-600 leading-relaxed flex items-start gap-2.5">
-                      <span className="text-orange-500 font-bold mt-0.5 flex-shrink-0">•</span>
-                      <span>{tip}</span>
-                    </li>
+              <section id="tips" className="scroll-mt-20">
+                <h2 className="title-aside mb-1">Good to know</h2>
+                <ul>
+                  {activeDestination.tips.map((tip) => (
+                    <li key={tip} className="border-b border-line py-4 leading-relaxed last:border-0">{tip}</li>
                   ))}
                 </ul>
-              </div>
-            </div>
-
-            {/* ── Right Column ── */}
-            <div className="lg:col-span-7 lg:sticky lg:top-20">
-              {/* Toolbar: adjust days & budget in place, share, save, print */}
-              <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 p-3 rounded-xl mb-4 shadow-sm print:hidden">
-                <div className="flex flex-wrap items-center gap-3">
-                  <div className="flex items-center rounded-lg border border-slate-200 bg-slate-50" aria-label="Trip length">
-                    <button
-                      onClick={() => updateTrip({ days: Math.max(1, days - 1) })}
-                      disabled={days <= 1}
-                      aria-label="One day fewer"
-                      className="p-2 text-slate-500 hover:text-orange-600 disabled:opacity-30"
-                    ><Minus className="h-3.5 w-3.5" /></button>
-                    <span className="text-xs font-bold text-slate-700 w-14 text-center">{days} {days === 1 ? 'day' : 'days'}</span>
-                    <button
-                      onClick={() => updateTrip({ days: Math.min(14, days + 1) })}
-                      disabled={days >= 14}
-                      aria-label="One day more"
-                      className="p-2 text-slate-500 hover:text-orange-600 disabled:opacity-30"
-                    ><Plus className="h-3.5 w-3.5" /></button>
-                  </div>
-                  <div className="grid grid-cols-3 bg-slate-100 rounded-lg p-0.5 border border-slate-200" role="radiogroup" aria-label="Budget tier">
-                    {TIERS.map(t => (
-                      <button
-                        key={t.key}
-                        role="radio"
-                        aria-checked={budgetTier === t.key}
-                        onClick={() => updateTrip({ tier: t.key })}
-                        className={`py-1.5 px-2.5 text-[11px] font-bold rounded-md transition-all ${
-                          budgetTier === t.key ? 'bg-orange-500 text-white shadow' : 'text-slate-500 hover:text-[#1a1a2e]'
-                        }`}
-                      >{t.label}</button>
-                    ))}
-                  </div>
-                </div>
-                <div className="flex gap-2">
-                  <button
-                    onClick={toggleSave}
-                    aria-pressed={isSaved}
-                    className={`p-2 rounded-lg border transition-all ${
-                      isSaved
-                        ? 'bg-rose-50 border-rose-300 text-rose-500'
-                        : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-500'
-                    }`}
-                    title={isSaved ? 'Saved — click to remove' : 'Save trip'}
-                  >
-                    <Heart className={`h-4 w-4 ${isSaved ? 'fill-rose-500' : ''}`} />
-                  </button>
-                  <button
-                    onClick={handleShare}
-                    className="p-2 rounded-lg bg-slate-50 border border-slate-200 hover:border-orange-300 hover:bg-orange-50 text-slate-500 hover:text-orange-600 transition-all"
-                    title="Share itinerary link"
-                  >
-                    <Share2 className="h-4 w-4" />
-                  </button>
-                  <button
-                    onClick={() => window.print()}
-                    className="p-2 rounded-lg bg-slate-50 border border-slate-200 hover:border-orange-300 hover:bg-orange-50 text-slate-500 hover:text-orange-600 transition-all"
-                    title="Print / save as PDF"
-                  >
-                    <Printer className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-
-              <ItineraryDisplay
-                itinerary={itinerary}
-                destination={activeDestination}
-                selectedCurrency={selectedCurrency}
-                budgetUSD={budgetUSD}
-                days={days}
-              />
-            </div>
+              </section>
+            </aside>
           </div>
-        ) : (
+        </main>
+      ) : (
+        <main className="flex-1">
+          <SearchHero onSearch={handleSearch} selectedCurrency={selectedCurrency} />
+          <PopularDestinations onExplore={handleExploreById} selectedCurrency={selectedCurrency} />
+          <PlanFeatures />
           <DestinationGrid onSelect={(dest) => handleSearch({ destination: dest, days: 4, budgetTier: 'midRange' })} />
-        )}
-      </main>
+        </main>
+      )}
 
-      <footer className="border-t border-slate-200 bg-white py-8 text-center text-slate-400 text-xs mt-10 print:hidden">
-        <div className="container flex flex-col sm:flex-row items-center justify-between gap-4">
-          <span>© {new Date().getFullYear()} TrippyToe. Made with 🧡 for explorers.</span>
+      <footer className="bg-sea-dark text-sea-pale print:hidden">
+        <div className="container flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-11">
+          <span className="font-display text-[30px] leading-none text-white">TrippyToe</span>
           <span>Prices are indicative estimates, not live fares.</span>
+          <span>© {new Date().getFullYear()} TrippyToe</span>
+          <a href="/photo-credits.html" className="inline-flex min-h-[44px] items-center underline hover:text-white focus-visible:outline-white">Photo credits</a>
         </div>
       </footer>
 
@@ -351,14 +363,28 @@ export default function App() {
         />
       )}
 
+      {qrPlace && (
+        <ARErrorBoundary>
+          <Suspense fallback={null}>
+            <ARViewerModal
+              place={qrPlace}
+              arUrl={window.location.origin + buildArUrl(qrPlace.id, trip)}
+              onClose={() => setQrPlace(null)}
+              onLaunchAR={openAR}
+            />
+          </Suspense>
+        </ARErrorBoundary>
+      )}
+
       {toast && (
         <div
           role="status"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 bg-[#1a1a2e] text-white text-sm font-semibold px-4 py-3 rounded-xl shadow-2xl animate-slide-up"
+          className="fixed bottom-6 left-1/2 z-50 flex w-max max-w-[calc(100vw-32px)] -translate-x-1/2 animate-fade-in items-center gap-2 rounded-full bg-sea-dark px-5 py-3 font-semibold text-white shadow-ticket print:hidden"
         >
-          <Check className="h-4 w-4 text-emerald-400" /> {toast}
+          <Check className="h-4 w-4 flex-none text-apricot" /> {toast}
         </div>
       )}
     </div>
+    </>
   );
 }

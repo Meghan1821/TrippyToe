@@ -3,6 +3,7 @@ export const destinations = [
     id: "taj-mahal",
     name: "Taj Mahal (Agra)",
     country: "India",
+    continent: "Asia",
     image: "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=80",
     description: "The iconic ivory-white marble mausoleum on the south bank of the Yamuna river in Agra, India, commissioned by Shah Jahan.",
     bestTime: "October to March",
@@ -111,6 +112,7 @@ export const destinations = [
     id: "goa",
     name: "Goa",
     country: "India",
+    continent: "Asia",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
     description: "India's coastal beach paradise, renowned for Portuguese heritage churches, golden sand beaches, and lush spice plantations.",
     bestTime: "November to February",
@@ -205,6 +207,7 @@ export const destinations = [
     id: "paris",
     name: "Paris",
     country: "France",
+    continent: "Europe",
     image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1200&q=80",
     description: "The City of Light, famous for its romance, world-class art, fashion, gastronomy, and architectural landmarks.",
     bestTime: "April to October",
@@ -214,7 +217,7 @@ export const destinations = [
       {
         id: "eiffel-tower",
         name: "Eiffel Tower",
-        image: "https://images.unsplash.com/photo-1543349689-9a4d426bbe8e?auto=format&fit=crop&w=600&q=80",
+        image: "https://images.unsplash.com/photo-1431274172761-fca41d930114?auto=format&fit=crop&w=600&q=80",
         description: "The iconic wrought-iron lattice tower on the Champ de Mars, named after engineer Gustave Eiffel.",
         category: "Landmark",
         duration: "2-3 Hours",
@@ -225,7 +228,7 @@ export const destinations = [
       {
         id: "louvre-museum",
         name: "Louvre Museum",
-        image: "https://images.unsplash.com/photo-1499856871958-5b9647a6409a?auto=format&fit=crop&w=600&q=80",
+        image: "https://images.unsplash.com/photo-1567942585146-33d62b775db0?auto=format&fit=crop&w=600&q=80",
         description: "The world's largest art museum, home to the Mona Lisa and Venus de Milo.",
         category: "Museum",
         duration: "4 Hours",
@@ -245,7 +248,7 @@ export const destinations = [
       {
         id: "arc-de-triomphe",
         name: "Arc de Triomphe",
-        image: "https://images.unsplash.com/photo-1509840141075-e5e324d5dd0f?auto=format&fit=crop&w=600&q=80",
+        image: "https://images.unsplash.com/photo-1509439581779-6298f75bf6e5?auto=format&fit=crop&w=600&q=80",
         description: "One of the most famous monuments in Paris, standing at the western end of the Champs-Élysées.",
         category: "Monument",
         duration: "1 Hour",
@@ -349,6 +352,7 @@ export const destinations = [
     id: "tokyo",
     name: "Tokyo",
     country: "Japan",
+    continent: "Asia",
     image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=80",
     description: "A neon-lit metropolis blending futuristic high-tech streets with historical Shinto temples and imperial gardens.",
     bestTime: "March to May & September to November",
@@ -358,7 +362,7 @@ export const destinations = [
       {
         id: "shibuya-crossing",
         name: "Shibuya Crossing",
-        image: "https://images.unsplash.com/photo-1540959733332-eab4deceeaf7?auto=format&fit=crop&w=600&q=80",
+        image: "https://images.unsplash.com/photo-1532236204992-f5e85c024202?auto=format&fit=crop&w=600&q=80",
         description: "The world's busiest pedestrian scramble intersection, surrounded by bright neon advertising.",
         category: "Crosswalk / Plaza",
         duration: "1 Hour",
@@ -474,6 +478,7 @@ export const destinations = [
     id: "bali",
     name: "Bali",
     country: "Indonesia",
+    continent: "Asia",
     image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=80",
     description: "An Indonesian paradise famed for its forested volcanic mountains, iconic rice paddies, beaches, and coral reefs.",
     bestTime: "April to October",
@@ -493,7 +498,7 @@ export const destinations = [
       {
         id: "uluwatu-temple",
         name: "Uluwatu Temple",
-        image: "https://images.unsplash.com/photo-1518548419070-ad8d3d7f5757?auto=format&fit=crop&w=600&q=80",
+        image: "/photos/uluwatu-temple.jpg",
         description: "A spectacular cliffside sea temple hosting dramatic fire dances at sunset.",
         category: "Sea Temple",
         duration: "3 Hours",
@@ -513,7 +518,7 @@ export const destinations = [
       {
         id: "tanah-lot",
         name: "Tanah Lot Temple",
-        image: "https://images.unsplash.com/photo-1552528766-23c52e850b69?auto=format&fit=crop&w=600&q=80",
+        image: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=600&q=80",
         description: "An offshore rock formation housing a historic Hindu pilgrimage temple surrounded by crashing waves.",
         category: "Sea Temple",
         duration: "2 Hours",
@@ -599,6 +604,7 @@ export const destinations = [
     id: "new-york",
     name: "New York City",
     country: "United States",
+    continent: "North America",
     image: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=1200&q=80",
     description: "The Big Apple, featuring spectacular skyscrapers, Broadway lights, Central Park green space, and iconic neighborhoods.",
     bestTime: "September to November & June to August",
@@ -608,7 +614,7 @@ export const destinations = [
       {
         id: "statue-of-liberty",
         name: "Statue of Liberty",
-        image: "https://images.unsplash.com/photo-1522083165195-34278a2965d3?auto=format&fit=crop&w=600&q=80",
+        image: "https://images.unsplash.com/photo-1605130284535-11dd9eedc58a?auto=format&fit=crop&w=600&q=80",
         description: "France's monumental copper gift to America, representing liberty and freedom on Liberty Island.",
         category: "Monument",
         duration: "3 Hours",
@@ -724,6 +730,7 @@ export const destinations = [
     id: "egypt",
     name: "Egypt",
     country: "Egypt",
+    continent: "Africa",
     image: "https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1200&q=80",
     description: "The land of the Pharaohs — home to ancient wonders like the Great Pyramids, Sphinx, Nile River cruises, and timeless desert landscapes.",
     bestTime: "October to April",
@@ -741,7 +748,7 @@ export const destinations = [
       {
         id: "sphinx",
         name: "The Great Sphinx",
-        image: "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=600&q=80",
+        image: "https://images.unsplash.com/photo-1562679299-266edbefd6d7?auto=format&fit=crop&w=600&q=80",
         description: "A massive limestone statue with the body of a lion and the head of a pharaoh, guarding the Giza Plateau.",
         category: "Ancient Monument",
         duration: "1.5 Hours"
@@ -757,7 +764,7 @@ export const destinations = [
       {
         id: "valley-of-kings",
         name: "Valley of the Kings",
-        image: "https://images.unsplash.com/photo-1551155375-5e0a2c5c0c7e?auto=format&fit=crop&w=600&q=80",
+        image: "/photos/valley-of-the-kings.jpg",
         description: "A royal necropolis where 63 tombs of pharaohs were carved into rock, including Tutankhamun's legendary burial chamber.",
         category: "Archaeological Site",
         duration: "3 Hours"
