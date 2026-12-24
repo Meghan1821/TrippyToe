@@ -19,6 +19,7 @@ Requires Node 18+.
 - **Day-by-day itinerary** with morning, afternoon and evening activities. It recalculates when you toggle attractions, change the number of days or switch budget tier.
 - **Budget check**: estimated trip total (stay + daily spend) against the budget you entered, in your currency.
 - **Shareable links**: every plan lives in the URL (`/?dest=paris&days=4&tier=midRange`). Share opens the native share sheet on phones and copies the link on desktop. Back and Forward work.
+- **AR view**: "View in AR" on itinerary attractions opens `/ar/<place>` on a phone, or shows a QR code on a computer.
 - **Saved trips**: heart a plan to keep it on this device.
 - **Currency & region preferences**: INR, USD, EUR, GBP and JPY, remembered between visits.
 - **Print / Save as PDF** with a clean print layout.
@@ -51,7 +52,7 @@ src/
     ├── Navbar, SearchHero, RecommendedCarousel, DestinationGrid
     ├── PlaceSelector, ItineraryDisplay, HotelSuggestions, TravelSuggestions
     ├── SettingsModal, SavedTripsModal, SplashLoader
-    └── ARViewPage, ARViewerModal   # not linked yet, see ROADMAP.md (Phase 5)
+    └── ARViewPage, ARViewerModal, ARErrorBoundary   # /ar/:placeId, loaded on demand
 ```
 
 ## Deploying (free) on Vercel

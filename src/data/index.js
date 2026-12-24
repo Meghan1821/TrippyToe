@@ -20,6 +20,9 @@ for (const d of allWorldDestinations) {
 
 export const findDestinationById = (id) => byId.get(id) || null;
 
+const placeById = new Map(allDestinations.flatMap(d => d.places).map(p => [p.id, p]));
+export const findPlaceById = (id) => placeById.get(id) || null;
+
 export const featuredDestinations = destinations.slice(0, 4);
 
 export const CONTINENTS = [

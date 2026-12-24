@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Camera, X, RefreshCw, Info, ScanLine, Sparkles, Check, Play } from 'lucide-react';
-import { destinations } from '../data/destinations';
+import { X, RefreshCw, Info, ScanLine, Sparkles, Check, Play } from 'lucide-react';
+import { sizedImage } from '../utils/image';
 
 // Helper to make a 3D box model face array
 function makeBox(centerX, centerY, centerZ, w, h, d, color) {
@@ -104,36 +104,42 @@ function generate3DModel(placeId) {
   return faces;
 }
 
-// 3D Point Rotation Helper
+// 3D Point Rotation Helper: turn the model on its own upright axis first, then tilt the
+// whole view, so it stays standing however far it has been turned
 function rotatePoint(pt, rot) {
-  // Rotate around X (pitch)
-  const radX = (rot.x * Math.PI) / 180;
-  const cosX = Math.cos(radX), sinX = Math.sin(radX);
-  let y1 = pt.y * cosX - pt.z * sinX;
-  let z1 = pt.y * sinX + pt.z * cosX;
-
   // Rotate around Y (yaw)
   const radY = (rot.y * Math.PI) / 180;
   const cosY = Math.cos(radY), sinY = Math.sin(radY);
-  let x2 = pt.x * cosY + z1 * sinY;
-  let z2 = -pt.x * sinY + z1 * cosY;
+  const x = pt.x * cosY + pt.z * sinY;
+  const z = -pt.x * sinY + pt.z * cosY;
 
-  return { x: x2, y: y1, z: z2 };
+  // Rotate around X (pitch); negative looks down from above
+  const radX = (rot.x * Math.PI) / 180;
+  const cosX = Math.cos(radX), sinX = Math.sin(radX);
+  return { x, y: pt.y * cosX - z * sinX, z: pt.y * sinX + z * cosX };
 }
 
-export default function ARViewPage({ placeId, onExit }) {
-  const [stream, setStream] = useState(null);
-  const [cameraError, setCameraError] = useState(false);
+const CAMERA_MESSAGES = {
+  denied: 'Camera access is blocked, so the model is shown without it. To use the camera, allow it in your browser settings and try again.',
+  unavailable: 'No camera could be opened, so the model is shown without it.',
+  unsupported: 'This browser can’t open the camera here, so the model is shown without it.',
+};
+
+// `place` is the attraction to show, or null when the link points at one we don't know
+export default function ARViewPage({ place, onExit }) {
+  const placeId = place?.id;
+  const [cameraError, setCameraError] = useState(null); // null or a CAMERA_MESSAGES key
+  const [cameraAttempt, setCameraAttempt] = useState(0);
   const [trackingState, setTrackingState] = useState('scanning'); // scanning -> locked -> active
   const [scanProgress, setScanProgress] = useState(0);
   const [showInfo, setShowInfo] = useState(true);
 
   // 3D object transformation state
-  const [rotation, setRotation] = useState({ x: 18, y: 45 });
+  const [rotation, setRotation] = useState({ x: -18, y: 35 });
   const [scale, setScale] = useState(1.1);
 
   // Device orientation / gyroscope state
-  const [gyroOffset, setGyroOffset] = useState({ alpha: 0, beta: 0, gamma: 0 });
+  const [hasTilt, setHasTilt] = useState(false); // some phones never report tilt
 
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
@@ -142,49 +148,63 @@ export default function ARViewPage({ placeId, onExit }) {
   const mouseStartRef = useRef({ x: 0, y: 0 });
   const animFrameIdRef = useRef(null);
 
-  // Find target place data
-  const place = destinations
-    .flatMap(d => d.places)
-    .find(p => p.id === placeId);
+  // Read by the render loop, which keeps running while these change many times a second
+  const gyroRef = useRef({ beta: 0, gamma: 0 });
+  const viewRef = useRef({ rotation, scale });
+  viewRef.current = { rotation, scale };
+
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && onExit();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onExit]);
 
   // Start phone camera feed
   useEffect(() => {
+    if (!placeId) return; // unknown place: don't ask for the camera
+    let stream = null;
+    let cancelled = false;
+
     async function startCamera() {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        setCameraError('unsupported');
+        return;
+      }
       try {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          throw new Error("Camera API not supported or blocked (requires HTTPS).");
-        }
-        const mediaStream = await navigator.mediaDevices.getUserMedia({ 
-          video: { facingMode: 'environment' } 
+        const mediaStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'environment' }
         });
-        setStream(mediaStream);
-        if (videoRef.current) {
-          videoRef.current.srcObject = mediaStream;
+        if (cancelled) { // closed while the permission prompt was still open
+          mediaStream.getTracks().forEach(track => track.stop());
+          return;
         }
+        stream = mediaStream;
+        if (videoRef.current) videoRef.current.srcObject = mediaStream;
       } catch (err) {
-        console.warn("Camera access denied or unavailable, falling back to simulated environment.", err);
-        setCameraError(true);
+        console.warn('Camera unavailable, showing the model without it.', err);
+        if (!cancelled) setCameraError(err.name === 'NotAllowedError' ? 'denied' : 'unavailable');
       }
     }
 
     startCamera();
 
     return () => {
-      if (stream) {
-        stream.getTracks().forEach(track => track.stop());
-      }
+      cancelled = true;
+      stream?.getTracks().forEach(track => track.stop());
     };
-  }, []);
+  }, [placeId, cameraAttempt]);
+
+  const retryCamera = () => {
+    setCameraError(null);
+    setCameraAttempt(n => n + 1);
+  };
 
   // Listen for phone device tilt (subtle gyroscope orientation mapping)
   useEffect(() => {
     const handleOrientation = (e) => {
       if (e.beta !== null && e.gamma !== null) {
-        setGyroOffset({
-          alpha: e.alpha || 0,
-          beta: e.beta || 0,
-          gamma: e.gamma || 0
-        });
+        gyroRef.current = { beta: e.beta, gamma: e.gamma };
+        setHasTilt(true);
       }
     };
     window.addEventListener('deviceorientation', handleOrientation);
@@ -242,6 +262,9 @@ export default function ARViewPage({ placeId, onExit }) {
     const tick = () => {
       if (!ctx || !canvas) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const { rotation, scale } = viewRef.current;
+      const gyroOffset = gyroRef.current;
 
       // Combine user manual swipe drag rotation + gyroscope tilt shifts
       // Centered at device beta=45deg tilt (standard viewing angle)
@@ -320,7 +343,7 @@ export default function ARViewPage({ placeId, onExit }) {
       cancelAnimationFrame(animFrameIdRef.current);
       window.removeEventListener('resize', resize);
     };
-  }, [trackingState, rotation, scale, placeId, gyroOffset]);
+  }, [trackingState, placeId]);
 
   // Touch Swipe Rotation and Pinch Zoom Handlers
   const handleTouchStart = (e) => {
@@ -391,15 +414,16 @@ export default function ARViewPage({ placeId, onExit }) {
   if (!place) {
     return (
       <div className="fixed inset-0 flex flex-col items-center justify-center bg-[#0a0f1d] text-white p-6 text-center">
-        <h2 className="text-xl font-bold font-heading mb-4">Attraction Not Found</h2>
-        <button onClick={onExit} className="btn-primary">Return to Dashboard</button>
+        <h2 className="text-xl text-white font-bold font-heading mb-4">Attraction Not Found</h2>
+        <p className="text-sm text-slate-300 max-w-sm mb-6">This AR link doesn’t match any attraction we know. You can open AR from any trip plan.</p>
+        <button onClick={onExit} className="btn-primary">Go to the trip planner</button>
       </div>
     );
   }
 
   return (
     <div 
-      className="fixed inset-0 z-50 bg-black overflow-hidden flex flex-col justify-between text-white font-body select-none"
+      className="fixed inset-0 z-50 bg-black overflow-hidden flex flex-col justify-between text-white font-body select-none touch-none"
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onMouseDown={handleMouseDown}
@@ -417,19 +441,14 @@ export default function ARViewPage({ placeId, onExit }) {
           className="absolute inset-0 h-full w-full object-cover z-0"
         />
       ) : (
-        /* Camera Feed Simulator */
+        /* No camera: show the model over a dimmed photo of the place */
         <div className="absolute inset-0 z-0 bg-[#0b101c] flex items-center justify-center">
           <div className="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:24px_24px]"></div>
           <img 
-            src={place.image} 
-            alt="Simulated View" 
+            src={sizedImage(place.image, 900)}
+            alt=""
             className="absolute inset-0 w-full h-full object-cover opacity-15 filter blur-xs"
           />
-          <div className="relative text-center p-6 max-w-sm z-10">
-            <Camera className="h-8 w-8 text-orange-500 mx-auto mb-2.5 animate-pulse" />
-            <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Camera Feed Simulator Active</span>
-            <p className="text-[9px] text-slate-500 mt-2 leading-relaxed font-semibold">Secure contexts (HTTPS) required for mobile camera hardware support. Solid 3D model activated below.</p>
-          </div>
         </div>
       )}
 
@@ -467,7 +486,7 @@ export default function ARViewPage({ placeId, onExit }) {
           <div className="absolute bottom-28 bg-slate-950/80 border border-white/10 px-4 py-1.5 rounded-full flex items-center gap-2 shadow-lg backdrop-blur-xs pointer-events-none">
             <Sparkles className="h-3.5 w-3.5 text-cyan-400 animate-pulse" />
             <span className="text-[9px] uppercase font-bold tracking-widest text-slate-300 font-heading">
-              Drag to Rotate • Pinch to Scale • Tilt Phone
+              Drag to Rotate • Pinch to Scale{hasTilt && ' • Tilt Phone'}
             </span>
           </div>
         )}
@@ -484,25 +503,36 @@ export default function ARViewPage({ placeId, onExit }) {
       <div className="relative z-20 w-full p-4 flex items-center justify-between bg-gradient-to-b from-black/80 to-transparent">
         <button
           onClick={onExit}
+          aria-label="Close AR view"
           className="flex h-10 w-10 items-center justify-center rounded-full bg-black/60 border border-white/10 text-white hover:bg-slate-900 transition-colors pointer-events-auto"
         >
           <X className="h-5 w-5" />
         </button>
 
         <div className="text-center">
-          <h2 className="text-xs font-extrabold font-heading tracking-wide uppercase">{place.name}</h2>
+          <h2 className="text-xs text-white font-extrabold font-heading tracking-wide uppercase">{place.name}</h2>
           <span className="text-[9px] text-cyan-400 font-bold uppercase tracking-widest block">
-            {trackingState === 'scanning' ? 'Calibrating Floor Mesh' : trackingState === 'locked' ? 'Placing Asset' : 'Realistic 3D Spatial View'}
+            {trackingState === 'scanning' ? 'Calibrating Floor Mesh' : trackingState === 'locked' ? 'Placing Asset' : '3D Model View'}
           </span>
         </div>
 
         <button
           onClick={handleRecalibrate}
+          aria-label="Restart AR scan"
           className="flex h-10 w-10 items-center justify-center rounded-full bg-black/60 border border-white/10 text-white hover:bg-slate-900 transition-colors pointer-events-auto"
         >
           <RefreshCw className="h-5 w-5" />
         </button>
       </div>
+
+      {cameraError && (
+        <div role="status" className="relative z-20 mx-4 mb-auto max-w-md self-center rounded-xl border border-white/10 bg-slate-950/85 p-3 text-center text-xs leading-relaxed text-slate-200">
+          {CAMERA_MESSAGES[cameraError]}
+          {cameraError !== 'unsupported' && (
+            <button onClick={retryCamera} className="ml-1.5 font-bold text-cyan-400 underline">Try again</button>
+          )}
+        </div>
+      )}
 
       {/* BOTTOM INFO DRAWER */}
       <div className="relative z-20 w-full p-4 bg-gradient-to-t from-black/95 via-black/80 to-transparent border-t border-white/5 pointer-events-auto">
@@ -518,7 +548,7 @@ export default function ARViewPage({ placeId, onExit }) {
                 {place.description}
               </p>
               <div className="text-[10px] text-slate-400 bg-slate-900/50 p-2.5 rounded border border-white/5 font-semibold">
-                💡 <span className="font-bold text-orange-400">Interaction:</span> Drag standard touch screen swiping gestures directly on the viewport to rotate, and pinch to zoom scaling. Tilt your phone to shift camera angle.
+                💡 <span className="font-bold text-orange-400">Interaction:</span> Drag to rotate the model and pinch to resize it.{hasTilt && ' Tilt your phone to shift the angle.'}
               </div>
             </div>
           )}
@@ -531,16 +561,7 @@ export default function ARViewPage({ placeId, onExit }) {
               <Info className="h-4 w-4" /> {showInfo ? 'Hide Details' : 'Show Details'}
             </button>
 
-            {trackingState === 'active' ? (
-              <button
-                onClick={() => {
-                  alert("Realistic 3D spatial snapshot saved to TrippyToe App Gallery!");
-                }}
-                className="flex-1 btn-ar justify-center py-3 text-xs font-bold"
-              >
-                <Camera className="h-4 w-4" /> Capture Photo
-              </button>
-            ) : (
+            {trackingState !== 'active' && (
               <button
                 onClick={() => setTrackingState('active')}
                 className="flex-1 btn-primary justify-center py-3 text-xs font-bold"

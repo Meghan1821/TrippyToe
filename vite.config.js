@@ -1,24 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import os from 'os'
-
-// Find the LAN IP of the host machine
-const networkInterfaces = os.networkInterfaces()
-let lanIp = 'localhost'
-for (const key of Object.keys(networkInterfaces)) {
-  for (const net of networkInterfaces[key]) {
-    if (net.family === 'IPv4' && !net.internal) {
-      lanIp = net.address
-      break
-    }
-  }
-}
 
 export default defineConfig({
   plugins: [react()],
-  define: {
-    __LAN_IP__: JSON.stringify(lanIp)
-  },
   build: {
     rollupOptions: {
       output: {

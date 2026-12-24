@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import {
   Sparkles, Calendar, MapPin, Coffee, Utensils,
-  Camera, GlassWater, ShoppingBag, Compass, Wallet
+  Camera, GlassWater, ShoppingBag, Compass, Wallet, Scan
 } from 'lucide-react';
 import { convertAndFormat } from '../utils/currency';
 import { sizedImage } from '../utils/image';
@@ -20,7 +20,7 @@ const IconMapper = ({ iconName, className }) => {
   return <IconComponent className={className} />;
 };
 
-export default function ItineraryDisplay({ itinerary, destination, selectedCurrency, budgetUSD, days }) {
+export default function ItineraryDisplay({ itinerary, destination, selectedCurrency, budgetUSD, days, arUrlFor, onViewAR }) {
   const [selectedDay, setSelectedDay] = useState(1);
 
   if (!itinerary) return null;
@@ -145,7 +145,20 @@ export default function ItineraryDisplay({ itinerary, destination, selectedCurre
                         <h5 className="text-sm font-extrabold text-[#1a1a2e] font-heading">{matchedPlace.name}</h5>
                         <p className="text-[11px] text-slate-500 line-clamp-2 mt-0.5 leading-relaxed">{matchedPlace.description}</p>
                       </div>
-
+                      {activity.hasAR && (
+                        <a
+                          href={arUrlFor(matchedPlace)}
+                          onClick={(e) => {
+                            if (e.ctrlKey || e.metaKey || e.shiftKey) return; // let the browser open a new tab
+                            e.preventDefault();
+                            onViewAR(matchedPlace);
+                          }}
+                          aria-label={`View ${matchedPlace.name} in AR`}
+                          className="flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-cyan-200 bg-cyan-50 px-3 py-2 text-xs font-bold text-cyan-700 hover:border-cyan-400 hover:bg-cyan-100 transition-all flex-shrink-0 print:hidden"
+                        >
+                          <Scan className="h-4 w-4" /> View in AR
+                        </a>
+                      )}
                     </div>
                   )}
                 </div>

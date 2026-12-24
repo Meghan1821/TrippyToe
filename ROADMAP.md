@@ -63,13 +63,12 @@ Effort: 🟢 small (≤1 day) · 🟡 medium (2–5 days) · 🔴 large (1–3 w
 
 ## Phase 5: Make the AR feature real
 
-The repo already has `ARViewPage.jsx` and `ARViewerModal.jsx`, but **nothing links to them**, so the AR feature is currently unreachable.
-On Vercel the site is HTTPS, so phone cameras will work. That removes the need for the ngrok tunnel input.
+Items 35 and 36 are done: itinerary attractions have a "View in AR" button that opens `/ar/:placeId`. The models are still simple built-in shapes, shared by most places.
 
 | # | Feature | Effort | Notes |
 |---|---------|--------|-------|
-| 35 | Re-add a `/ar/:placeId` route, lazy-loaded so it doesn't grow the main bundle | 🟢 | Use `React.lazy`. |
-| 36 | "View in AR" button on itinerary activities, with the QR built from `window.location.origin` | 🟢 | |
+| 35 | ✅ Done. Re-add a `/ar/:placeId` route, lazy-loaded so it doesn't grow the main bundle | 🟢 | Use `React.lazy`. |
+| 36 | ✅ Done. "View in AR" button on itinerary activities, with the QR built from `window.location.origin` | 🟢 | |
 | 37 | Real 3D landmark models via `<model-viewer>` (WebXR / Scene Viewer / Quick Look) | 🟡 | Free models from Sketchfab (check licences). |
 
 ---

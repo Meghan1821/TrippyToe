@@ -5,15 +5,26 @@ import { useCallback, useEffect, useState } from 'react';
  *   /?dest=france-paris&days=4&tier=midRange
  *   /?q=Hampi&days=3&tier=budget          (free-text / generated destination)
  * so trips survive refreshes, can be shared, and the Back button works.
+ *
+ * The AR view is a path in front of the same query string:
+ *   /ar/eiffel-tower?dest=france-paris&days=4&tier=midRange
+ * The query is optional for catalogue places, and lets the AR view close back to the trip.
  */
 const TIERS = ['budget', 'midRange', 'luxury'];
+
+function readArPlaceId() {
+  const match = window.location.pathname.match(/^\/ar\/([^/]+)\/?$/);
+  if (!match) return null;
+  try { return decodeURIComponent(match[1]); }
+  catch { return match[1]; }
+}
 
 function readUrl() {
   const p = new URLSearchParams(window.location.search);
   const days = Math.min(14, Math.max(1, parseInt(p.get('days'), 10) || 4));
   const tier = TIERS.includes(p.get('tier')) ? p.get('tier') : 'midRange';
   const excluded = (p.get('skip') || '').split(',').filter(Boolean);
-  return { dest: p.get('dest'), q: p.get('q'), days, tier, excluded };
+  return { dest: p.get('dest'), q: p.get('q'), days, tier, excluded, arPlaceId: readArPlaceId() };
 }
 
 export function buildTripUrl({ dest, q, days, tier, excluded = [] }) {
@@ -27,6 +38,10 @@ export function buildTripUrl({ dest, q, days, tier, excluded = [] }) {
   }
   const qs = p.toString();
   return qs ? `/?${qs}` : '/';
+}
+
+export function buildArUrl(placeId, trip) {
+  return `/ar/${encodeURIComponent(placeId)}${buildTripUrl(trip).slice(1)}`;
 }
 
 export function useTripUrl() {
@@ -47,5 +62,17 @@ export function useTripUrl() {
     setState(readUrl());
   }, []);
 
-  return [state, update];
+  const openAR = useCallback((placeId) => {
+    window.history.pushState({ arFromApp: true }, '', buildArUrl(placeId, readUrl()));
+    setState(readUrl());
+  }, []);
+
+  // Opened from the planner: step back to it. Opened from a link or QR code: there is
+  // no planner entry behind us, so swap this one for the trip instead of leaving the site.
+  const closeAR = useCallback(() => {
+    if (window.history.state?.arFromApp) window.history.back();
+    else update(readUrl(), { replace: true });
+  }, [update]);
+
+  return [state, update, { openAR, closeAR }];
 }
