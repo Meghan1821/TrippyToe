@@ -13,6 +13,7 @@ import PlanFeatures        from './components/PlanFeatures';
 import DestinationGrid     from './components/DestinationGrid';
 import SettingsModal       from './components/SettingsModal';
 import SavedTripsModal     from './components/SavedTripsModal';
+import AccountModal        from './components/AccountModal';
 import TripSummary         from './components/TripSummary';
 import ARErrorBoundary     from './components/ARErrorBoundary';
 
@@ -23,6 +24,8 @@ import { sizedImage }                from './utils/image';
 import { conversionRates }          from './utils/currency';
 import { formatRange }               from './utils/dates';
 import { useLocalStorage }           from './hooks/useLocalStorage';
+import { useAccount }                from './hooks/useAccount';
+import { useSavedTrips }             from './hooks/useSavedTrips';
 import { useForecast }               from './hooks/useForecast';
 import { useTripUrl, buildTripUrl, buildArUrl } from './hooks/useTripUrl';
 
@@ -54,7 +57,9 @@ export default function App() {
 
   const [selectedCurrency, setSelectedCurrency] = useLocalStorage('tt_currency', 'INR');
   const [selectedRegion, setSelectedRegion]     = useLocalStorage('tt_region', 'India');
-  const [savedTrips, setSavedTrips]             = useLocalStorage('tt_saved_trips', []);
+  const account = useAccount();
+  const { trips: savedTrips, add: addSavedTrip, remove: removeSavedTrip, synced } = useSavedTrips(account);
+  const [isAccountOpen, setIsAccountOpen]       = useState(false);
   const [isSettingsOpen, setIsSettingsOpen]     = useState(false);
   const [isSavedOpen, setIsSavedOpen]           = useState(false);
   const [budgetUSD, setBudgetUSD]               = useState(null); // only set when the user enters one
@@ -181,20 +186,29 @@ export default function App() {
     }
   };
 
+  const removeSaved = (url) =>
+    removeSavedTrip(url).catch(() => showToast('Could not remove it. Please try again'));
+
   const toggleSave = () => {
     if (isSaved) {
-      setSavedTrips(list => list.filter(t => t.url !== currentUrl));
+      removeSaved(currentUrl);
       showToast('Removed from saved trips');
     } else {
-      setSavedTrips(list => [{
+      addSavedTrip({
         url: currentUrl,
         name: activeDestination.name,
         image: activeDestination.image,
         params: { ...trip },
         savedAt: Date.now(),
-      }, ...list].slice(0, 50));
+      });
       showToast('Trip saved');
     }
+  };
+
+  const openAccount = () => {
+    account.load(); // starts now, so Google's window can open straight from the button press
+    setIsSavedOpen(false);
+    setIsAccountOpen(true);
   };
 
   const openSavedTrip = (saved) => {
@@ -232,6 +246,9 @@ export default function App() {
         selectedCurrency={selectedCurrency}
         currencySymbol={conversionRates[selectedCurrency]?.symbol}
         onOpenSettings={() => setIsSettingsOpen(true)}
+        showAccount={account.enabled}
+        accountEmail={account.user?.email}
+        onOpenAccount={openAccount}
       />
 
       {activeDestination ? (
@@ -357,9 +374,15 @@ export default function App() {
         <SavedTripsModal
           trips={savedTrips}
           onOpen={openSavedTrip}
-          onRemove={(url) => setSavedTrips(list => list.filter(t => t.url !== url))}
+          synced={synced}
+          onSignIn={account.enabled && !account.user ? openAccount : null}
+          onRemove={removeSaved}
           onClose={() => setIsSavedOpen(false)}
         />
+      )}
+
+      {isAccountOpen && (
+        <AccountModal account={account} onDone={showToast} onClose={() => setIsAccountOpen(false)} />
       )}
 
       {qrPlace && (

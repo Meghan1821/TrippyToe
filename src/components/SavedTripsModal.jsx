@@ -5,9 +5,9 @@ import { formatRange } from '../utils/dates';
 import { tierLabel } from '../utils/tiers';
 import Modal from './Modal';
 
-export default function SavedTripsModal({ trips, onOpen, onRemove, onClose }) {
+export default function SavedTripsModal({ trips, synced, onSignIn, onOpen, onRemove, onClose }) {
   return (
-    <Modal title="Saved trips" subtitle="Stored on this device" onClose={onClose}>
+    <Modal title="Saved trips" subtitle={synced ? 'Synced to your account' : 'Stored on this device'} onClose={onClose}>
       {trips.length === 0 ? (
         <p className="py-6 text-muted">
           No saved trips yet. Build a plan and tap <Heart className="inline h-5 w-5 text-ember" aria-hidden="true" /> Save to keep it here.
@@ -39,6 +39,12 @@ export default function SavedTripsModal({ trips, onOpen, onRemove, onClose }) {
             );
           })}
         </ul>
+      )}
+      {onSignIn && (
+        <div className="mt-5 rounded-2xl bg-blush p-5">
+          <p className="leading-relaxed">Sign in to see your saved trips on all your devices.</p>
+          <button onClick={onSignIn} className="btn-secondary mt-3">Sign in</button>
+        </div>
       )}
     </Modal>
   );

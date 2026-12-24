@@ -21,14 +21,15 @@ Requires Node 18+.
 - **Budget check**: estimated trip total (stay + daily spend) against the budget you entered, in your currency.
 - **Shareable links**: every plan lives in the URL (`/?dest=paris&from=2027-01-04&days=4&tier=midRange`; `from` is optional). Share opens the native share sheet on phones and copies the link on desktop. Back and Forward work.
 - **AR view**: "View in AR" on itinerary attractions opens `/ar/<place>` on a phone, or shows a QR code on a computer.
-- **Saved trips**: heart a plan to keep it on this device.
+- **Saved trips**: heart a plan to keep it on this device, or sign in to have it on all of them.
+- **Accounts (optional)**: Google, or email and password. Includes password reset, email confirmation and account deletion. Off until Firebase is set up, see below.
 - **Currency & region preferences**: INR, USD, EUR, GBP and JPY, remembered between visits.
 - **Print / Save as PDF** with a clean print layout.
 - Browse all destinations by continent, with paging and lazy-loaded images.
 
 ## Tech stack
 
-React 18 · Vite 5 · Tailwind CSS 3 · lucide-react icons. No backend: everything runs in the browser, and user data lives in `localStorage`. Forecasts and place lookup come from [Open-Meteo](https://open-meteo.com/) (no key; the free service is for non-commercial use).
+React 18 · Vite 5 · Tailwind CSS 3 · lucide-react icons. No server of our own: everything runs in the browser. Saved trips live in `localStorage`, or in Firebase for people who sign in. Forecasts and place lookup come from [Open-Meteo](https://open-meteo.com/) (no key; the free service is for non-commercial use).
 
 ## Project structure
 
@@ -37,6 +38,7 @@ src/
 ├── App.jsx                     # Page layout, trip state (derived from the URL), share/save
 ├── main.jsx                    # Entry + global broken-image fallback
 ├── index.css                   # Design tokens, buttons, animations, print styles
+├── account/                    # Firebase config, calls and error messages (loaded on demand)
 ├── data/
 │   ├── index.js                # Merged, de-duplicated catalogue + lookup helpers
 │   ├── coordinates.js          # Where to read the weather for each destination
@@ -45,6 +47,8 @@ src/
 ├── hooks/
 │   ├── useTripUrl.js           # Trip ⇄ URL query-string sync
 │   ├── useForecast.js          # Forecast for the open trip
+│   ├── useAccount.js           # Who is signed in
+│   ├── useSavedTrips.js        # Saved trips, on the device or in the account
 │   └── useLocalStorage.js      # Persisted state
 ├── utils/
 │   ├── aiPlanner.js            # Itinerary generator
@@ -59,7 +63,7 @@ src/
     ├── PopularDestinations, PlanFeatures, DestinationGrid
     ├── TripSummary, TripDates, TierPicker, DayWeather
     ├── PlaceSelector, ItineraryDisplay, HotelSuggestions, TravelSuggestions
-    ├── Modal, SettingsModal, SavedTripsModal
+    ├── Modal, SettingsModal, SavedTripsModal, AccountModal
     └── ARViewPage, ARViewerModal, ARErrorBoundary   # /ar/:placeId, loaded on demand
 ```
 
@@ -72,6 +76,22 @@ src/
 3. You get a URL like `https://trippytoe.vercel.app`. Every later `git push` redeploys automatically.
 
 Alternative without GitHub: `npx vercel` (first run asks you to log in), then `npx vercel --prod`.
+
+## Turning on accounts (free) with Firebase
+
+The free Spark plan covers this and needs no payment card. Don't turn on phone sign-in: text messages cost money.
+
+1. In the [Firebase console](https://console.firebase.google.com/), create a project and add a web app. Put its `firebaseConfig` object in `src/account/config.js`. The values are public by design.
+2. **Authentication > Sign-in method**: enable Google and Email/Password.
+3. **Authentication > Settings > Authorized domains**: add the site's domain, e.g. `trippy-toe.vercel.app`. Google sign-in only works on listed domains.
+4. **Firestore Database**: create a database in production mode, then paste [firestore.rules](firestore.rules) into its Rules tab and publish. These rules are what keep each person's trips private.
+
+To work on accounts without a real project, run the local emulators (they need Java 25 or later) and the app side by side:
+
+```bash
+npx firebase-tools emulators:start --project demo-trippytoe
+VITE_FIREBASE_EMULATORS=1 npm run dev
+```
 
 ## Roadmap
 
