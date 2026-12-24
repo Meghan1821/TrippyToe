@@ -45,7 +45,7 @@ Effort: 🟢 small (≤1 day) · 🟡 medium (2–5 days) · 🔴 large (1–3 w
 | 22 | **Live currency rates** | n/a | 🟢 | Frankfurter API (free, no key). Replaces the hard-coded rates in `currency.js`. |
 | 23 | **Real AI itineraries** | MMT "Myra" assistant | 🟡 | A Vercel serverless function calls an LLM API. The current planner is template-based. |
 | 24 | **AI trip chat assistant** | MMT Myra, Booking AI | 🟡 | "Make day 2 more relaxed" or "add a vegetarian dinner spot". |
-| 25 | **Real attraction photos & details** | Tripadvisor | 🟡 | Wikipedia / Wikimedia API (free). Fixes the dead Unsplash photos for good. |
+| 25 | **Real attraction photos & details** | Tripadvisor | 🟡 | Wikipedia / Wikimedia API (free). |
 | 26 | **Search any city worldwide** | All OTAs | 🟡 | Photon / Nominatim geocoding (free) for autocomplete beyond the built-in 59 destinations. |
 | 27 | **Visa requirement checker** | MMT "Visa" tab | 🟡 | "Indian passport → Thailand: visa on arrival". Start with a static dataset. |
 
@@ -75,7 +75,6 @@ Items 35 and 36 are done: itinerary attractions have a "View in AR" button that 
 
 ## Technical debt worth fixing along the way
 
-- **6 dead Unsplash photos** in `src/data` still need a replacement: Prague Old Town Square, Tango Milonga Show, Uluwatu Temple, Bergen's Bryggen, Valley of the Kings, and one shared by Chatuchak, Dubai Mall, Grand Bazaar and Sentosa. A placeholder is shown for now. Replace the URLs or move to #25.
 - **TypeScript**: migrate gradually (`.jsx` → `.tsx`). The destination data shape benefits most.
 - **Tests**: Vitest for `aiPlanner`, `useTripUrl` and `destinationGenerator`. Playwright for the search → plan → share flow.
 - **Analytics**: Vercel Web Analytics (free tier) to see which destinations people plan.

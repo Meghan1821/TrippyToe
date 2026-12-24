@@ -336,10 +336,11 @@ export default function App() {
       )}
 
       <footer className="bg-sea-dark text-sea-pale print:hidden">
-        <div className="container flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 py-11">
+        <div className="container flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-11">
           <span className="font-display text-[30px] leading-none text-white">TrippyToe</span>
           <span>Prices are indicative estimates, not live fares.</span>
           <span>© {new Date().getFullYear()} TrippyToe</span>
+          <a href="/photo-credits.html" className="inline-flex min-h-[44px] items-center underline hover:text-white focus-visible:outline-white">Photo credits</a>
         </div>
       </footer>
 

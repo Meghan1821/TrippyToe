@@ -53,7 +53,7 @@ src/
 │   ├── dates.js                # Calendar-day arithmetic + formatting
 │   ├── weather.js              # Open-Meteo client
 │   ├── currency.js             # Conversion + formatting
-│   └── image.js                # Resizes Unsplash URLs to the rendered size
+│   └── image.js                # Picks photo URLs at the rendered size
 └── components/
     ├── SplashLoader, Navbar, SearchHero
     ├── PopularDestinations, PlanFeatures, DestinationGrid
