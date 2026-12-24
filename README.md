@@ -22,7 +22,7 @@ Requires Node 18+.
 - **Shareable links**: every plan lives in the URL (`/?dest=paris&from=2027-01-04&days=4&tier=midRange`; `from` is optional). Share opens the native share sheet on phones and copies the link on desktop. Back and Forward work.
 - **AR view**: "View in AR" on itinerary attractions opens `/ar/<place>` on a phone, or shows a QR code on a computer.
 - **Saved trips**: heart a plan to keep it on this device, or sign in to have it on all of them.
-- **Accounts (optional)**: Google, or email and password. Includes password reset, email confirmation and account deletion. Off until Firebase is set up, see below.
+- **Accounts (optional)**: Google, or email and password. Includes password reset, email confirmation and account deletion. Firebase setup is below.
 - **Currency & region preferences**: INR, USD, EUR, GBP and JPY, remembered between visits.
 - **Print / Save as PDF** with a clean print layout.
 - Browse all destinations by continent, with paging and lazy-loaded images.
