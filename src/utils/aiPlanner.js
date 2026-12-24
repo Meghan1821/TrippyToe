@@ -25,6 +25,14 @@ const MEALS = {
 
 const DAILY_SPEND_USD = { budget: 60, midRange: 180, luxury: 450 };
 
+// Visiting times either side of lunch, by number of stops in the day. No destination lists
+// more than 5 places; add a row here before one does, or its last stops have no time to go in.
+const VISIT_TIMES = {
+  3: { morning: ['10:00 am'], afternoon: ['3:00 pm', '5:15 pm'] },
+  4: { morning: ['9:30 am', '11:15 am'], afternoon: ['3:00 pm', '5:15 pm'] },
+  5: { morning: ['9:30 am', '11:15 am'], afternoon: ['2:15 pm', '4:00 pm', '5:45 pm'] },
+};
+
 const visit = (time, place, extra = {}) => ({
   time,
   title: place.name,
@@ -47,23 +55,46 @@ export function generateAIItinerary({ destination, startDate = null, days, budge
   const itineraryDays = [];
 
   for (let d = 1; d <= days; d++) {
-    const [morning, afternoon] = targetPlaces.slice((d - 1) * placesPerDay, d * placesPerDay);
+    const stops = targetPlaces.slice((d - 1) * placesPerDay, d * placesPerDay);
+    const date = startDate ? addDays(startDate, d - 1) : null;
+    const breakfast = { time: '8:30 am', title: 'Breakfast at a local café', description: meals.breakfast };
+    const lunch = { time: '1:00 pm', title: 'Lunch', description: meals.lunch };
+    const dinner = { time: '7:30 pm', title: 'Sunset dinner and evening lights', description: meals.dinner };
+
+    // Short trips: more than two stops in a day, so every chosen place still gets a visit
+    if (stops.length > 2) {
+      const { morning, afternoon } = VISIT_TIMES[stops.length];
+      itineraryDays.push({
+        dayNumber: d,
+        date,
+        activities: [
+          breakfast,
+          ...morning.map((time, i) => visit(time, stops[i])),
+          lunch,
+          ...afternoon.map((time, i) => visit(time, stops[morning.length + i])),
+          dinner,
+        ],
+      });
+      continue;
+    }
+
+    const [morning, afternoon] = stops;
     // Quiet afternoons suggest another chosen place, never the one from that morning
     const others = targetPlaces.filter(p => p !== morning);
     const bonus = others[d % others.length];
 
     itineraryDays.push({
       dayNumber: d,
-      date: startDate ? addDays(startDate, d - 1) : null,
+      date,
       activities: [
-        { time: '8:30 am', title: 'Breakfast at a local café', description: meals.breakfast },
+        breakfast,
         morning
           ? visit('10:00 am', morning)
           : {
               time: '10:00 am', title: 'Scenic wanderings',
               description: 'Stroll through the historic quarters and discover hidden alleys and beautiful architecture off the beaten path.',
             },
-        { time: '1:00 pm', title: 'Lunch', description: meals.lunch },
+        lunch,
         afternoon
           ? visit('3:00 pm', afternoon)
           : bonus
@@ -72,7 +103,7 @@ export function generateAIItinerary({ destination, startDate = null, days, budge
                 time: '3:30 pm', title: 'Artisan market shopping',
                 description: 'Browse local designer boutiques, craft stands and souvenir shops in the artisan district.',
               },
-        { time: '7:30 pm', title: 'Sunset dinner and evening lights', description: meals.dinner },
+        dinner,
       ],
     });
   }
