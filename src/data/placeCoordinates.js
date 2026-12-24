@@ -202,7 +202,7 @@ export const placeCoordinates = {
   'milford-sound-nz': [-44.6716, 167.9256],
   'queenstown-adventure': [-45.0312, 168.6626, 'Queenstown'],
   'rotorua-geothermal': [-38.3566, 176.3694, 'Wai-O-Tapu'],
-  'yasawa-islands': [-16.9, 177.35],
+  'yasawa-islands': [-16.8929, 177.4268, 'Nacula Island'],
   'denarau-resort': [-17.7722, 177.3806],
-  'coral-coast': [-18.1417, 177.4256, 'Sigatoka'],
+  'coral-coast': [-18.1381, 177.5078, 'Sigatoka'],
 };
