@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Share2, Printer, Heart, Minus, Plus, Check } from 'lucide-react';
 
 import SplashLoader        from './components/SplashLoader';
@@ -13,15 +13,20 @@ import DestinationGrid     from './components/DestinationGrid';
 import SettingsModal       from './components/SettingsModal';
 import SavedTripsModal     from './components/SavedTripsModal';
 import TripDates           from './components/TripDates';
+import ARErrorBoundary     from './components/ARErrorBoundary';
 
-import { allDestinations, findDestinationById } from './data';
+import { allDestinations, findDestinationById, findPlaceById } from './data';
 import { generateAIItinerary }       from './utils/aiPlanner';
 import { findOrGenerateDestination } from './utils/destinationGenerator';
 import { sizedImage }                from './utils/image';
 import { MIN_DAYS, MAX_DAYS, clampDays, formatRange } from './utils/dates';
 import { useLocalStorage }           from './hooks/useLocalStorage';
 import { useForecast }               from './hooks/useForecast';
-import { useTripUrl, buildTripUrl }  from './hooks/useTripUrl';
+import { useTripUrl, buildTripUrl, buildArUrl } from './hooks/useTripUrl';
+
+// Loaded on demand so AR (and the QR library) stays out of the main bundle
+const ARViewPage    = lazy(() => import('./components/ARViewPage'));
+const ARViewerModal = lazy(() => import('./components/ARViewerModal'));
 
 const TIERS = [
   { key: 'budget',   label: '$ Eco' },
@@ -44,7 +49,7 @@ const scrollToResults = () =>
 export default function App() {
   // Splash only on the first visit of a browser session, and never on a shared/deep link
   const [isLoading, setIsLoading] = useState(() =>
-    !sessionStorage.getItem('tt_splash_seen') && !window.location.search);
+    !sessionStorage.getItem('tt_splash_seen') && !window.location.search && window.location.pathname === '/');
   const finishSplash = useCallback(() => {
     sessionStorage.setItem('tt_splash_seen', '1');
     setIsLoading(false);
@@ -60,7 +65,7 @@ export default function App() {
   const toastTimer = useRef(null);
 
   /* ── Trip state lives in the URL (?dest=…&from=…&days=…&tier=…) ── */
-  const [trip, setTrip] = useTripUrl();
+  const [trip, setTrip, { openAR, closeAR }] = useTripUrl();
   const { start, days, tier: budgetTier } = trip;
   const excludedKey = trip.excluded.join(',');
 
@@ -83,11 +88,41 @@ export default function App() {
 
   const forecast = useForecast(activeDestination, start, days);
 
+  /* ── AR view (/ar/:placeId) ── */
+  const isAROpen = trip.arPlaceId !== null;
+  const arPlace = useMemo(() => isAROpen
+    ? activeDestination?.places.find(p => p.id === trip.arPlaceId) || findPlaceById(trip.arPlaceId)
+    : null,
+  [isAROpen, trip.arPlaceId, activeDestination]);
+  const [qrPlace, setQrPlace] = useState(null);
+
+  // Under the AR view the planner stays mounted, so closing it returns to the same day and
+  // scroll position. A direct /ar/ link skips the planner until it is needed.
+  const plannerShown = useRef(false);
+  if (!isAROpen) plannerShown.current = true;
+
   useEffect(() => {
+    if (!isAROpen) return;
+    setQrPlace(null);
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = ''; };
+  }, [isAROpen]);
+
+  // Phones go straight to the camera; computers get a QR code to continue on a phone
+  const handleViewAR = (place) => {
+    if (window.matchMedia('(pointer: coarse)').matches) openAR(place.id);
+    else setQrPlace(place);
+  };
+
+  useEffect(() => {
+    if (isAROpen) {
+      document.title = `${arPlace ? `${arPlace.name} in AR` : 'AR view'} | TrippyToe`;
+      return;
+    }
     document.title = activeDestination
       ? `${days}-Day ${activeDestination.name} Trip Plan | TrippyToe`
       : 'TrippyToe - Smart Travel Planner & Day-by-Day Itineraries';
-  }, [activeDestination, days]);
+  }, [activeDestination, days, isAROpen, arPlace]);
 
   const showToast = (msg) => {
     clearTimeout(toastTimer.current);
@@ -168,8 +203,25 @@ export default function App() {
 
   if (isLoading) return <SplashLoader onComplete={finishSplash} />;
 
+  const arView = isAROpen && (
+    <ARErrorBoundary>
+      <Suspense fallback={
+        <div role="status" className="fixed inset-0 z-50 flex items-center justify-center bg-black text-white text-sm font-semibold">
+          Opening AR view…
+        </div>
+      }>
+        <ARViewPage key={trip.arPlaceId} place={arPlace} onExit={closeAR} />
+      </Suspense>
+    </ARErrorBoundary>
+  );
+
+  if (!plannerShown.current) return arView;
+
   return (
-    <div className="min-h-screen bg-[#f8f5f0] text-[#1a1a2e] flex flex-col">
+    <>
+    {arView}
+    {/* React 18 only passes `inert` through as a string */}
+    <div className="min-h-screen bg-[#f8f5f0] text-[#1a1a2e] flex flex-col" inert={isAROpen ? '' : undefined}>
 
       <Navbar
         onHome={goHome}
@@ -324,6 +376,8 @@ export default function App() {
                 budgetUSD={budgetUSD}
                 days={days}
                 forecast={forecast}
+                arUrlFor={(place) => buildArUrl(place.id, trip)}
+                onViewAR={handleViewAR}
               />
             </div>
           </div>
@@ -358,6 +412,19 @@ export default function App() {
         />
       )}
 
+      {qrPlace && (
+        <ARErrorBoundary>
+          <Suspense fallback={null}>
+            <ARViewerModal
+              place={qrPlace}
+              arUrl={window.location.origin + buildArUrl(qrPlace.id, trip)}
+              onClose={() => setQrPlace(null)}
+              onLaunchAR={openAR}
+            />
+          </Suspense>
+        </ARErrorBoundary>
+      )}
+
       {toast && (
         <div
           role="status"
@@ -367,5 +434,6 @@ export default function App() {
         </div>
       )}
     </div>
+    </>
   );
 }

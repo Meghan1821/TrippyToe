@@ -20,6 +20,7 @@ Requires Node 18+.
 - **Trip dates & weather**: pick from and to dates (1 to 14 days). Each day shows its weekday, date and forecast. Days more than about two weeks away show the destination's best season instead.
 - **Budget check**: estimated trip total (stay + daily spend) against the budget you entered, in your currency.
 - **Shareable links**: every plan lives in the URL (`/?dest=paris&from=2027-01-04&days=4&tier=midRange`; `from` is optional). Share opens the native share sheet on phones and copies the link on desktop. Back and Forward work.
+- **AR view**: "View in AR" on itinerary attractions opens `/ar/<place>` on a phone, or shows a QR code on a computer.
 - **Saved trips**: heart a plan to keep it on this device.
 - **Currency & region preferences**: INR, USD, EUR, GBP and JPY, remembered between visits.
 - **Print / Save as PDF** with a clean print layout.
@@ -57,7 +58,7 @@ src/
     ├── TripDates, DayWeather
     ├── PlaceSelector, ItineraryDisplay, HotelSuggestions, TravelSuggestions
     ├── SettingsModal, SavedTripsModal, SplashLoader
-    └── ARViewPage, ARViewerModal   # not linked yet, see ROADMAP.md (Phase 5)
+    └── ARViewPage, ARViewerModal, ARErrorBoundary   # /ar/:placeId, loaded on demand
 ```
 
 ## Deploying (free) on Vercel
