@@ -5,16 +5,17 @@ import { findOrGenerateDestination } from '../utils/destinationGenerator';
 import { conversionRates } from '../utils/currency';
 import { sizedImage } from '../utils/image';
 import { MAX_DAYS, addDays, daysBetween, formatRange, isValidISODate, todayISO } from '../utils/dates';
+import HeroGlobe from './HeroGlobe';
 import TierPicker from './TierPicker';
 
-const HERO_PHOTO = 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&q=72';
+const HERO_PHOTO = 'https://images.unsplash.com/photo-1501630834273-4b5604d2ee31?auto=format&fit=crop&q=72';
 
 const MAX_SUGGESTIONS = 8;
 const DEFAULT_DAYS = 4;
 const DEFAULT_LEAD_DAYS = 7; // the form opens on a trip starting a week from today
 const TIER_DEFAULT_BUDGET_USD = { budget: 700, midRange: 1800, luxury: 4000 };
 
-export default function SearchHero({ onSearch, selectedCurrency = 'USD' }) {
+export default function SearchHero({ onSearch, selectedCurrency = 'USD', paused }) {
   const [searchQuery, setSearchQuery] = useState('');
   const today = todayISO();
   const [from, setFrom] = useState(() => addDays(today, DEFAULT_LEAD_DAYS));
@@ -26,6 +27,9 @@ export default function SearchHero({ onSearch, selectedCurrency = 'USD' }) {
   // Budget is stored in USD internally and shown in the user's chosen currency
   const [customBudget, setCustomBudget] = useState(TIER_DEFAULT_BUDGET_USD.midRange);
   const [showDropdown, setShowDropdown] = useState(false);
+  const [flying, setFlying] = useState(false);
+  const globe = useRef(null);
+  const globeSlot = useRef(null);
 
   const currency = conversionRates[selectedCurrency] || conversionRates.USD;
   const budgetDisplay = Math.round(customBudget * currency.rate);
@@ -61,11 +65,19 @@ export default function SearchHero({ onSearch, selectedCurrency = 'USD' }) {
     setShowDropdown(false);
   };
 
+  // The globe turns to the place and moves in, then its trip opens
+  const openTrip = async (destination) => {
+    if (flying) return;
+    setFlying(true);
+    await globe.current?.flyTo(destination.id);
+    onSearch({ destination, start: fromOk ? from : today, days, budgetTier, customBudget });
+    setFlying(false);
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     setShowDropdown(false);
-    const matched = findOrGenerateDestination(searchQuery);
-    onSearch({ destination: matched, start: from, days, budgetTier, customBudget });
+    openTrip(findOrGenerateDestination(searchQuery));
   };
 
   const dateFields = [
@@ -79,31 +91,35 @@ export default function SearchHero({ onSearch, selectedCurrency = 'USD' }) {
 
   return (
     <section>
-      <div className="relative bg-sea text-white">
+      <div data-stage className="relative overflow-hidden bg-sea text-white">
         <img
           src={`${HERO_PHOTO}&w=1800`}
           srcSet={[800, 1200, 1800, 2400].map(w => `${HERO_PHOTO}&w=${w} ${w}w`).join(', ')}
           sizes="(max-width: 700px) 200vw, 100vw"
           fetchpriority="high"
           alt=""
-          className="absolute inset-0 h-full w-full object-cover object-[60%_60%]"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_70%]"
         />
         {/* Darkens the left for the headline and the top for the menu */}
-        <div className="absolute inset-0 bg-gradient-to-r from-sea-dark/90 via-sea-dark/60 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-b from-sea-dark/60 to-transparent to-45%" />
+        <div className="absolute inset-0 bg-gradient-to-r from-sea-dark/90 via-sea-dark/60 to-sea-dark/20" />
+        <div className="absolute inset-0 bg-gradient-to-b from-sea-dark/75 to-transparent to-60%" />
+        <HeroGlobe ref={globe} slot={globeSlot} paused={paused} onPick={openTrip} />
 
-        <div className="container relative pb-[150px] pt-[140px] sm:pb-[210px] sm:pt-[190px]">
-          <h1 className="max-w-[820px] text-balance font-display text-[clamp(46px,7vw,88px)] leading-[1.02]">
+        <div className="pointer-events-none container relative pb-[112px] pt-[112px] lg:pb-[190px] lg:pt-[165px]">
+          <div className={`transition-opacity duration-300 lg:max-w-[600px] ${flying ? 'opacity-0' : ''}`}>
+          <h1 className="max-w-[820px] text-balance font-display text-[clamp(44px,6.2vw,78px)] leading-[1.02]">
             Your perfect journey, every step planned
           </h1>
           <p className="mt-5 max-w-[540px] text-lg leading-relaxed sm:text-[19px]">
             Pick a place and your dates. Get a day-by-day itinerary with hotels, transport and local tips.
           </p>
+          </div>
+          <div ref={globeSlot} className="pointer-events-auto mt-2 h-[215px] cursor-grab touch-pan-y active:cursor-grabbing sm:h-[300px] lg:absolute lg:bottom-[80px] lg:right-0 lg:top-[30px] lg:mt-0 lg:h-auto lg:w-[52%]" />
         </div>
       </div>
 
       <div className="container relative z-10 -mt-[112px]">
-        <form onSubmit={handleSubmit} className="ticket">
+        <form data-ticket onSubmit={handleSubmit} className="ticket">
           <div className="grid min-w-0 flex-1 grid-cols-2 gap-x-6 gap-y-5 p-6 sm:p-7 md:grid-cols-4">
 
             {/* Destination */}
@@ -193,7 +209,7 @@ export default function SearchHero({ onSearch, selectedCurrency = 'USD' }) {
               <div className="font-display text-[38px] leading-tight">{days} {days === 1 ? 'day' : 'days'}</div>
               {fromOk && <div className="text-[15px] text-[#5a4a44]">{formatRange(from, days)}</div>}
             </div>
-            <button type="submit" className="btn-primary min-h-[56px] w-full justify-center text-lg">
+            <button type="submit" disabled={flying} className="btn-primary min-h-[56px] w-full justify-center text-lg">
               Plan my trip <ArrowRight className="h-5 w-5" />
             </button>
           </div>

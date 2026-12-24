@@ -7,7 +7,7 @@ export default function Navbar({ onHome, showNewTrip, onOpenSaved, savedCount, s
   const item = 'inline-flex min-h-[44px] items-center gap-2 rounded-full font-semibold transition-colors hover:bg-white/15 focus-visible:outline-white';
 
   return (
-    <header className="absolute inset-x-0 top-0 z-30 text-white print:hidden">
+    <header data-nav-bar className="absolute inset-x-0 top-0 z-30 text-white print:hidden">
       <nav className="container flex min-h-[80px] items-center justify-between gap-2 sm:gap-3" aria-label="Main">
         <a href="/" onClick={home} className="font-display inline-flex min-h-[44px] items-center text-[30px] leading-none max-[359px]:text-[25px] focus-visible:outline-white">TrippyToe</a>
 
