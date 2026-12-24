@@ -23,7 +23,7 @@ export const destinations = [
       {
         id: "agra-fort",
         name: "Agra Fort",
-        image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=600&q=80",
+        image: "/photos/agra-fort.jpg",
         description: "A historical fort in the city of Agra, also known as the Red Fort of Agra, representing Mughal fortress design.",
         category: "Fortress",
         duration: "2 Hours",
@@ -113,7 +113,7 @@ export const destinations = [
     name: "Goa",
     country: "India",
     continent: "Asia",
-    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1587922546307-776227941871?auto=format&fit=crop&w=1200&q=80",
     description: "India's coastal beach paradise, renowned for Portuguese heritage churches, golden sand beaches, and lush spice plantations.",
     bestTime: "November to February",
     currency: "INR (₹)",
@@ -122,7 +122,7 @@ export const destinations = [
       {
         id: "calangute-beach",
         name: "Calangute Beach",
-        image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80",
+        image: "/photos/calangute-beach.jpg",
         description: "The largest beach in North Goa, offering parasailing, water sports, and beach shacks.",
         category: "Beach",
         duration: "3 Hours",
@@ -132,7 +132,7 @@ export const destinations = [
       {
         id: "bom-jesus-basilica",
         name: "Basilica of Bom Jesus",
-        image: "https://images.unsplash.com/photo-1478147427282-58a87a120781?auto=format&fit=crop&w=600&q=80",
+        image: "/photos/bom-jesus-basilica.jpg",
         description: "A UNESCO World Heritage site holding the mortal remains of St. Francis Xavier, Portuguese Baroque design.",
         category: "Church / Heritage",
         duration: "1.5 Hours",
@@ -142,7 +142,7 @@ export const destinations = [
       {
         id: "dudhsagar-waterfalls",
         name: "Dudhsagar Waterfalls",
-        image: "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=600&q=80",
+        image: "/photos/dudhsagar-waterfalls.jpg",
         description: "A four-tiered waterfall on the Mandovi River, surrounded by tropical deciduous forests.",
         category: "Waterfall",
         duration: "4 Hours",
@@ -238,7 +238,7 @@ export const destinations = [
       {
         id: "notre-dame",
         name: "Notre-Dame Cathedral",
-        image: "https://images.unsplash.com/photo-1478147427282-58a87a120781?auto=format&fit=crop&w=600&q=80",
+        image: "https://images.unsplash.com/photo-1478391679764-b2d8b3cd1e94?auto=format&fit=crop&w=600&q=80",
         description: "A masterpiece of French Gothic architecture, renowned for its stained glass and sculptures.",
         category: "Cathedral",
         duration: "1.5 Hours",
@@ -258,7 +258,7 @@ export const destinations = [
       {
         id: "champs-elysees",
         name: "Champs-Élysées",
-        image: "https://images.unsplash.com/photo-1508873699372-7aeab60b44ab?auto=format&fit=crop&w=600&q=80",
+        image: "/photos/champs-elysees.jpg",
         description: "A prestigious avenue filled with luxury shops, theatres, cafes, and beautiful gardens.",
         category: "Walkway",
         duration: "2 Hours",
@@ -372,7 +372,7 @@ export const destinations = [
       {
         id: "sensoji-temple",
         name: "Senso-ji Temple",
-        image: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=600&q=80",
+        image: "/photos/sensoji-temple.jpg",
         description: "Tokyo's oldest and most significant Buddhist temple, located in the historic Asakusa district.",
         category: "Temple",
         duration: "2 Hours",
@@ -382,7 +382,7 @@ export const destinations = [
       {
         id: "tokyo-skytree",
         name: "Tokyo Skytree",
-        image: "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=600&q=80",
+        image: "/photos/tokyo-skytree.jpg",
         description: "The tallest structure in Japan, offering panoramic views of Mount Fuji and the city skyline.",
         category: "Tower",
         duration: "2-3 Hours",
@@ -392,7 +392,7 @@ export const destinations = [
       {
         id: "harajuku-takeshita",
         name: "Takeshita Street (Harajuku)",
-        image: "https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?auto=format&fit=crop&w=600&q=80",
+        image: "/photos/harajuku-takeshita.jpg",
         description: "The center of Japan's extreme teenage cultures and fashion styles, lined with quirky boutiques.",
         category: "Shopping Street",
         duration: "2 Hours",
@@ -624,7 +624,7 @@ export const destinations = [
       {
         id: "times-square",
         name: "Times Square",
-        image: "https://images.unsplash.com/photo-1534430480872-3498386e7856?auto=format&fit=crop&w=600&q=80",
+        image: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=600&q=80",
         description: "The high-voltage commercial center displaying endless digital screens and Broadway theatres.",
         category: "Square / Street",
         duration: "1 Hour",
@@ -634,7 +634,7 @@ export const destinations = [
       {
         id: "central-park",
         name: "Central Park",
-        image: "https://images.unsplash.com/photo-1507608869274-d3177c8bb4c7?auto=format&fit=crop&w=600&q=80",
+        image: "https://images.unsplash.com/photo-1568515387631-8b650bbcdb90?auto=format&fit=crop&w=600&q=80",
         description: "An expansive 843-acre urban oasis in the heart of Manhattan featuring lakes, woodlands, and zoo.",
         category: "Park",
         duration: "3 Hours",
