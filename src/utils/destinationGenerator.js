@@ -71,32 +71,32 @@ export function findOrGenerateDestination(query) {
 
   const placeTemplates = {
     city: [
-      { name: "Downtown Skydeck & City Plaza", category: "Viewpoint", duration: "2 Hours", icon: "compass", arModel: "Holographic Landmark Tower" },
-      { name: "Historic Old Town & Markets", category: "Walkway", duration: "3 Hours", icon: "shopping-bag", arModel: "Old Town Archway" },
-      { name: "Metropolitan Art Museum", category: "Museum", duration: "3 Hours", icon: "camera", arModel: "Classical Sculpture" },
-      { name: "Central Botanic Gardens & Lake", category: "Park", duration: "2 Hours", icon: "coffee", arModel: "Grand Gazebo" },
-      { name: "Culinary District Food Tour", category: "Dining", duration: "2.5 Hours", icon: "utensils", arModel: "Local Cuisine Showcase" }
+      { name: "Downtown Skydeck & City Plaza", category: "Viewpoint", duration: "2 Hours", icon: "compass" },
+      { name: "Historic Old Town & Markets", category: "Walkway", duration: "3 Hours", icon: "shopping-bag" },
+      { name: "Metropolitan Art Museum", category: "Museum", duration: "3 Hours", icon: "camera" },
+      { name: "Central Botanic Gardens & Lake", category: "Park", duration: "2 Hours", icon: "coffee" },
+      { name: "Culinary District Food Tour", category: "Dining", duration: "2.5 Hours", icon: "utensils" }
     ],
     nature: [
-      { name: "Scenic Mountain Ridge Lookout", category: "Nature Trail", duration: "3 Hours", icon: "compass", arModel: "Mountain Peak Outline" },
-      { name: "Forest Canopy Walk & Waterfall", category: "Waterfall", duration: "2.5 Hours", icon: "camera", arModel: "Waterfall Cascade" },
-      { name: "Eco-Reserve Visitor Center", category: "Exhibit", duration: "2 Hours", icon: "coffee", arModel: "Flora & Fauna Globe" },
-      { name: "Sunset Valley Campsite Walk", category: "Nature Park", duration: "2 Hours", icon: "map-pin", arModel: "Campfire Projection" },
-      { name: "Starlit Lake Lookout Pier", category: "Lake", duration: "2 Hours", icon: "glass-water", arModel: "Holographic Constellation" }
+      { name: "Scenic Mountain Ridge Lookout", category: "Nature Trail", duration: "3 Hours", icon: "compass" },
+      { name: "Forest Canopy Walk & Waterfall", category: "Waterfall", duration: "2.5 Hours", icon: "camera" },
+      { name: "Eco-Reserve Visitor Center", category: "Exhibit", duration: "2 Hours", icon: "coffee" },
+      { name: "Sunset Valley Campsite Walk", category: "Nature Park", duration: "2 Hours", icon: "map-pin" },
+      { name: "Starlit Lake Lookout Pier", category: "Lake", duration: "2 Hours", icon: "glass-water" }
     ],
     beach: [
-      { name: "Golden Sand Coastal Beach Walk", category: "Beach", duration: "2 Hours", icon: "compass", arModel: "Seashell Landmark" },
-      { name: "Snorkeling Coral Reef Bay", category: "Marine Reserve", duration: "3 Hours", icon: "camera", arModel: "Coral Reef Wireframe" },
-      { name: "Seaside Boardwalk Shops", category: "Walkway", duration: "2 Hours", icon: "shopping-bag", arModel: "Coastal Lantern" },
-      { name: "Sunset Cliff Pagoda Lookout", category: "Landmark", duration: "2.5 Hours", icon: "map-pin", arModel: "Sunset Pagoda Spire" },
-      { name: "Catch of the Day Seafood Dining", category: "Dining", duration: "2 Hours", icon: "utensils", arModel: "Marine Delicacy" }
+      { name: "Golden Sand Coastal Beach Walk", category: "Beach", duration: "2 Hours", icon: "compass" },
+      { name: "Snorkeling Coral Reef Bay", category: "Marine Reserve", duration: "3 Hours", icon: "camera" },
+      { name: "Seaside Boardwalk Shops", category: "Walkway", duration: "2 Hours", icon: "shopping-bag" },
+      { name: "Sunset Cliff Pagoda Lookout", category: "Landmark", duration: "2.5 Hours", icon: "map-pin" },
+      { name: "Catch of the Day Seafood Dining", category: "Dining", duration: "2 Hours", icon: "utensils" }
     ],
     culture: [
-      { name: "Ancient Heritage Ruins Site", category: "Archaeological", duration: "3 Hours", icon: "compass", arModel: "Ancient Pillar Column" },
-      { name: "Grand Cathedral / Landmark Shrine", category: "Cathedral", duration: "2 Hours", icon: "camera", arModel: "Gothic Spire Gate" },
-      { name: "Local Folk History Museum", category: "Museum", duration: "2.5 Hours", icon: "shopping-bag", arModel: "Heritage Vessel" },
-      { name: "Artisans Craft Workshop Hub", category: "Cultural Craft", duration: "2 Hours", icon: "coffee", arModel: "Pottery Wheel" },
-      { name: "Traditional Performing Arts Square", category: "Square", duration: "2.5 Hours", icon: "glass-water", arModel: "Holographic Fire Stage" }
+      { name: "Ancient Heritage Ruins Site", category: "Archaeological", duration: "3 Hours", icon: "compass" },
+      { name: "Grand Cathedral / Landmark Shrine", category: "Cathedral", duration: "2 Hours", icon: "camera" },
+      { name: "Local Folk History Museum", category: "Museum", duration: "2.5 Hours", icon: "shopping-bag" },
+      { name: "Artisans Craft Workshop Hub", category: "Cultural Craft", duration: "2 Hours", icon: "coffee" },
+      { name: "Traditional Performing Arts Square", category: "Square", duration: "2.5 Hours", icon: "glass-water" }
     ]
   };
 
@@ -107,9 +107,7 @@ export function findOrGenerateDestination(query) {
     image: getRandomImage(destType),
     description: `Experience the finest selection of sights and events at ${name}. This site represents the signature local history and beauty of the region.`,
     category: t.category,
-    duration: t.duration,
-    arModel: t.arModel,
-    arScale: "1 1 1"
+    duration: t.duration
   }));
 
   return {

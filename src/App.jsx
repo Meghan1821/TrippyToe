@@ -217,7 +217,7 @@ export default function App() {
   const arView = isAROpen && (
     <ARErrorBoundary>
       <Suspense fallback={
-        <div role="status" className="fixed inset-0 z-50 flex items-center justify-center bg-black text-white text-sm font-semibold">
+        <div role="status" className="fixed inset-0 z-50 flex items-center justify-center bg-sea-pale text-ink font-bold">
           Opening AR view…
         </div>
       }>
@@ -354,7 +354,7 @@ export default function App() {
           <span className="font-display text-[30px] leading-none text-white">TrippyToe</span>
           <span>Prices are indicative estimates, not live fares.</span>
           <span>© {new Date().getFullYear()} TrippyToe</span>
-          <a href="/photo-credits.html" className="inline-flex min-h-[44px] items-center underline hover:text-white focus-visible:outline-white">Photo credits</a>
+          <a href="/photo-credits.html" className="inline-flex min-h-[44px] items-center underline hover:text-white focus-visible:outline-white">Credits</a>
         </div>
       </footer>
 

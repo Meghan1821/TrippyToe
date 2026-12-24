@@ -30,7 +30,6 @@ const visit = (time, place, extra = {}) => ({
   title: place.name,
   description: place.description,
   placeId: place.id,
-  hasAR: true,
   ...extra,
 });
 

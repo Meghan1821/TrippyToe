@@ -20,7 +20,7 @@ Requires Node 18+.
 - **Trip dates & weather**: pick from and to dates (1 to 14 days). Each day shows its weekday, date and forecast. Days more than about two weeks away show the destination's best season instead.
 - **Budget check**: estimated trip total (stay + daily spend) against the budget you entered, in your currency.
 - **Shareable links**: every plan lives in the URL (`/?dest=paris&from=2027-01-04&days=4&tier=midRange`; `from` is optional). Share opens the native share sheet on phones and copies the link on desktop. Back and Forward work.
-- **AR view**: "View in AR" on itinerary attractions opens `/ar/<place>` on a phone, or shows a QR code on a computer.
+- **AR view**: "View in AR" on 14 famous landmarks opens `/ar/<place>` on a phone, or shows a QR code on a computer. Phones with ARCore or Quick Look can stand the 3D model on a real surface. Models are listed in `src/data/arModels.js`, with files in `public/models`.
 - **Saved trips**: heart a plan to keep it on this device, or sign in to have it on all of them.
 - **Accounts (optional)**: Google, or email and password. Includes password reset, email confirmation and account deletion. Firebase setup is below.
 - **Currency & region preferences**: INR, USD, EUR, GBP and JPY, remembered between visits.
