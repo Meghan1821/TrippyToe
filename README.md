@@ -49,15 +49,17 @@ src/
 ├── utils/
 │   ├── aiPlanner.js            # Itinerary generator
 │   ├── destinationGenerator.js # Plans for places not in the catalogue
+│   ├── tiers.js                # Eco, Mid and Luxe travel styles
 │   ├── dates.js                # Calendar-day arithmetic + formatting
 │   ├── weather.js              # Open-Meteo client
 │   ├── currency.js             # Conversion + formatting
 │   └── image.js                # Resizes Unsplash URLs to the rendered size
 └── components/
-    ├── Navbar, SearchHero, RecommendedCarousel, DestinationGrid
-    ├── TripDates, DayWeather
+    ├── SplashLoader, Navbar, SearchHero
+    ├── PopularDestinations, PlanFeatures, DestinationGrid
+    ├── TripSummary, TripDates, TierPicker, DayWeather
     ├── PlaceSelector, ItineraryDisplay, HotelSuggestions, TravelSuggestions
-    ├── SettingsModal, SavedTripsModal, SplashLoader
+    ├── Modal, SettingsModal, SavedTripsModal
     └── ARViewPage, ARViewerModal, ARErrorBoundary   # /ar/:placeId, loaded on demand
 ```
 

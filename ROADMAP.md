@@ -59,7 +59,7 @@ Effort: 🟢 small (≤1 day) · 🟡 medium (2–5 days) · 🔴 large (1–3 w
 | 31 | **Holiday packages** | MMT/Goibibo "Holidays" | 🔴 | Curated bundles (stay + transfers + tours) with day-wise plans. TrippyToe already generates these. |
 | 32 | **Cab & airport transfers** | Goibibo cabs | 🟡 | Affiliate (e.g. Savaari, Uber deep-links). |
 | 33 | **Travel insurance add-on** | MMT, Cleartrip | 🟡 | Affiliate (Acko, Digit). |
-| 34 | **Offers & coupon strip** | MMT/Goibibo home banners | 🟢 | Rotating deals carousel. The carousel component can be reused. |
+| 34 | **Offers & coupon strip** | MMT/Goibibo home banners | 🟢 | Rotating deals carousel. The `PopularDestinations` row can be reused. |
 
 ## Phase 5: Make the AR feature real
 
