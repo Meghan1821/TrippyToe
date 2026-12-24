@@ -3,6 +3,7 @@ import { Box } from 'lucide-react';
 import { sizedImage } from '../utils/image';
 import { formatDay } from '../utils/dates';
 import DayWeather from './DayWeather';
+import TripMap from './TripMap';
 import { findArModel } from '../data/arModels';
 
 export default function ItineraryDisplay({ itinerary, destination, forecast, arUrlFor, onViewAR, actions }) {
@@ -42,6 +43,8 @@ export default function ItineraryDisplay({ itinerary, destination, forecast, arU
           </button>
         ))}
       </div>
+
+      <TripMap key={destination.id} destination={destination} days={itinerary.days} activeDay={activeDay} />
 
       <div key={activeDay} className={turn}>
       <div className="hidden pt-4 text-xl font-bold print:block">Day {activeDay}</div>

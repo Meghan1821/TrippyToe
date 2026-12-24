@@ -83,6 +83,25 @@
     .group:hover .tilt-shine { opacity: 1; }
   }
 
+  /* ─── Trip map (Leaflet), toned down to sit with the rest of the page ─── */
+  .trip-map.leaflet-container { @apply bg-sea-pale font-body text-[15px]; }
+  .trip-map .leaflet-tile-pane { filter: saturate(0.6) brightness(1.04); }
+  .trip-map .trip-route { stroke: #0d3b52; stroke-width: 3; stroke-dasharray: 2 9; }
+  .trip-map .leaflet-bar.leaflet-control-zoom { @apply overflow-hidden rounded-full border-0 shadow-lg; }
+  .trip-map .leaflet-bar.leaflet-control-zoom a { @apply h-11 w-11 text-ink hover:text-ember; line-height: 44px; }
+  .trip-map .leaflet-control-attribution { @apply text-[12px]; }
+  .trip-map .leaflet-popup-content-wrapper { @apply rounded-xl text-ink shadow-ticket; }
+  .trip-map .leaflet-popup-content { @apply mx-4 my-3 text-[15px] leading-snug; }
+  .trip-map .leaflet-popup-content strong { @apply block text-base; }
+  .trip-pin { @apply flex items-end justify-center; }
+  .trip-pin span {
+    @apply relative mb-2 flex h-9 min-w-[36px] flex-none items-center justify-center whitespace-nowrap rounded-full border-2 border-white bg-ember px-2.5 text-base font-bold text-white shadow-lg;
+  }
+  .trip-pin span::after {
+    content: '';
+    @apply absolute left-1/2 top-full -ml-1.5 border-x-[6px] border-t-[8px] border-x-transparent border-t-ember;
+  }
+
   /* ─── Sideways-scrolling rows ─── */
   .rail { overflow-x: auto; scrollbar-width: none; }
   .rail::-webkit-scrollbar { display: none; }
