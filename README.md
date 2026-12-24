@@ -46,7 +46,7 @@ src/
 │   ├── aiPlanner.js            # Itinerary generator
 │   ├── destinationGenerator.js # Plans for places not in the catalogue
 │   ├── currency.js             # Conversion + formatting
-│   └── image.js                # Resizes Unsplash URLs to the rendered size
+│   └── image.js                # Picks photo URLs at the rendered size
 └── components/
     ├── Navbar, SearchHero, RecommendedCarousel, DestinationGrid
     ├── PlaceSelector, ItineraryDisplay, HotelSuggestions, TravelSuggestions

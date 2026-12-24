@@ -493,7 +493,7 @@ export const destinations = [
       {
         id: "uluwatu-temple",
         name: "Uluwatu Temple",
-        image: "https://images.unsplash.com/photo-1518548419070-ad8d3d7f5757?auto=format&fit=crop&w=600&q=80",
+        image: "/photos/uluwatu-temple.jpg",
         description: "A spectacular cliffside sea temple hosting dramatic fire dances at sunset.",
         category: "Sea Temple",
         duration: "3 Hours",
@@ -757,7 +757,7 @@ export const destinations = [
       {
         id: "valley-of-kings",
         name: "Valley of the Kings",
-        image: "https://images.unsplash.com/photo-1551155375-5e0a2c5c0c7e?auto=format&fit=crop&w=600&q=80",
+        image: "/photos/valley-of-the-kings.jpg",
         description: "A royal necropolis where 63 tombs of pharaohs were carved into rock, including Tutankhamun's legendary burial chamber.",
         category: "Archaeological Site",
         duration: "3 Hours"

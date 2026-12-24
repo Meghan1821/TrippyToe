@@ -329,6 +329,7 @@ export default function App() {
         <div className="container flex flex-col sm:flex-row items-center justify-between gap-4">
           <span>© {new Date().getFullYear()} TrippyToe. Made with 🧡 for explorers.</span>
           <span>Prices are indicative estimates, not live fares.</span>
+          <a href="/photo-credits.html" className="underline hover:text-slate-600">Photo credits</a>
         </div>
       </footer>
 
