@@ -16,9 +16,7 @@ export const destinations = [
         image: "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=600&q=80",
         description: "The main marble dome structure and surrounding gardens, a symbol of eternal romance.",
         category: "Landmark",
-        duration: "3 Hours",
-        arModel: "Taj Mahal Dome Hologram",
-        arScale: "1.1 1.1 1.1"
+        duration: "3 Hours"
       },
       {
         id: "agra-fort",
@@ -26,9 +24,7 @@ export const destinations = [
         image: "/photos/agra-fort.jpg",
         description: "A historical fort in the city of Agra, also known as the Red Fort of Agra, representing Mughal fortress design.",
         category: "Fortress",
-        duration: "2 Hours",
-        arModel: "Jahangir Palace Hologram",
-        arScale: "1.0 1.0 1.0"
+        duration: "2 Hours"
       },
       {
         id: "mehtab-bagh",
@@ -36,9 +32,7 @@ export const destinations = [
         image: "https://images.unsplash.com/photo-1585135497273-1a86b09fe70e?auto=format&fit=crop&w=600&q=80",
         description: "A charbagh garden complex located north of the Taj Mahal complex, across the Yamuna River, providing scenic views.",
         category: "Garden",
-        duration: "1.5 Hours",
-        arModel: "River View Gateway",
-        arScale: "0.9 0.9 0.9"
+        duration: "1.5 Hours"
       }
     ],
     hotels: {
@@ -125,9 +119,7 @@ export const destinations = [
         image: "/photos/calangute-beach.jpg",
         description: "The largest beach in North Goa, offering parasailing, water sports, and beach shacks.",
         category: "Beach",
-        duration: "3 Hours",
-        arModel: "Surf Wave Hologram",
-        arScale: "1.0 1.0 1.0"
+        duration: "3 Hours"
       },
       {
         id: "bom-jesus-basilica",
@@ -135,9 +127,7 @@ export const destinations = [
         image: "/photos/bom-jesus-basilica.jpg",
         description: "A UNESCO World Heritage site holding the mortal remains of St. Francis Xavier, Portuguese Baroque design.",
         category: "Church / Heritage",
-        duration: "1.5 Hours",
-        arModel: "Basilica Archway Hologram",
-        arScale: "1.1 1.1 1.1"
+        duration: "1.5 Hours"
       },
       {
         id: "dudhsagar-waterfalls",
@@ -145,9 +135,7 @@ export const destinations = [
         image: "/photos/dudhsagar-waterfalls.jpg",
         description: "A four-tiered waterfall on the Mandovi River, surrounded by tropical deciduous forests.",
         category: "Waterfall",
-        duration: "4 Hours",
-        arModel: "Milky Waterfall Dome",
-        arScale: "1.2 1.2 1.2"
+        duration: "4 Hours"
       }
     ],
     hotels: {
@@ -220,10 +208,7 @@ export const destinations = [
         image: "https://images.unsplash.com/photo-1431274172761-fca41d930114?auto=format&fit=crop&w=600&q=80",
         description: "The iconic wrought-iron lattice tower on the Champ de Mars, named after engineer Gustave Eiffel.",
         category: "Landmark",
-        duration: "2-3 Hours",
-        arModel: "Eiffel Tower Hologram",
-        arScale: "1 1 1",
-        arModelUrl: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/EiffelTower/glTF/EiffelTower.gltf"
+        duration: "2-3 Hours"
       },
       {
         id: "louvre-museum",
@@ -231,9 +216,7 @@ export const destinations = [
         image: "https://images.unsplash.com/photo-1567942585146-33d62b775db0?auto=format&fit=crop&w=600&q=80",
         description: "The world's largest art museum, home to the Mona Lisa and Venus de Milo.",
         category: "Museum",
-        duration: "4 Hours",
-        arModel: "Winged Victory Hologram",
-        arScale: "0.8 0.8 0.8"
+        duration: "4 Hours"
       },
       {
         id: "notre-dame",
@@ -241,9 +224,7 @@ export const destinations = [
         image: "https://images.unsplash.com/photo-1478391679764-b2d8b3cd1e94?auto=format&fit=crop&w=600&q=80",
         description: "A masterpiece of French Gothic architecture, renowned for its stained glass and sculptures.",
         category: "Cathedral",
-        duration: "1.5 Hours",
-        arModel: "Gothic Spire Hologram",
-        arScale: "1.2 1.2 1.2"
+        duration: "1.5 Hours"
       },
       {
         id: "arc-de-triomphe",
@@ -251,9 +232,7 @@ export const destinations = [
         image: "https://images.unsplash.com/photo-1509439581779-6298f75bf6e5?auto=format&fit=crop&w=600&q=80",
         description: "One of the most famous monuments in Paris, standing at the western end of the Champs-Élysées.",
         category: "Monument",
-        duration: "1 Hour",
-        arModel: "Triumph Arch Hologram",
-        arScale: "0.9 0.9 0.9"
+        duration: "1 Hour"
       },
       {
         id: "champs-elysees",
@@ -261,9 +240,7 @@ export const destinations = [
         image: "/photos/champs-elysees.jpg",
         description: "A prestigious avenue filled with luxury shops, theatres, cafes, and beautiful gardens.",
         category: "Walkway",
-        duration: "2 Hours",
-        arModel: "Parisian Lantern Hologram",
-        arScale: "1 1 1"
+        duration: "2 Hours"
       }
     ],
     hotels: {
@@ -365,9 +342,7 @@ export const destinations = [
         image: "https://images.unsplash.com/photo-1532236204992-f5e85c024202?auto=format&fit=crop&w=600&q=80",
         description: "The world's busiest pedestrian scramble intersection, surrounded by bright neon advertising.",
         category: "Crosswalk / Plaza",
-        duration: "1 Hour",
-        arModel: "Neon Crosswalk Hologram",
-        arScale: "1.3 1.3 1.3"
+        duration: "1 Hour"
       },
       {
         id: "sensoji-temple",
@@ -375,9 +350,7 @@ export const destinations = [
         image: "/photos/sensoji-temple.jpg",
         description: "Tokyo's oldest and most significant Buddhist temple, located in the historic Asakusa district.",
         category: "Temple",
-        duration: "2 Hours",
-        arModel: "Kaminarimon Gate Hologram",
-        arScale: "1.1 1.1 1.1"
+        duration: "2 Hours"
       },
       {
         id: "tokyo-skytree",
@@ -385,9 +358,7 @@ export const destinations = [
         image: "/photos/tokyo-skytree.jpg",
         description: "The tallest structure in Japan, offering panoramic views of Mount Fuji and the city skyline.",
         category: "Tower",
-        duration: "2-3 Hours",
-        arModel: "Skytree Tower Hologram",
-        arScale: "1.5 1.5 1.5"
+        duration: "2-3 Hours"
       },
       {
         id: "harajuku-takeshita",
@@ -395,9 +366,7 @@ export const destinations = [
         image: "/photos/harajuku-takeshita.jpg",
         description: "The center of Japan's extreme teenage cultures and fashion styles, lined with quirky boutiques.",
         category: "Shopping Street",
-        duration: "2 Hours",
-        arModel: "Kawaii Crepe Hologram",
-        arScale: "1 1 1"
+        duration: "2 Hours"
       }
     ],
     hotels: {
@@ -491,9 +460,7 @@ export const destinations = [
         image: "/photos/ubud-monkey-forest.jpg",
         description: "A sanctuary for long-tailed macaques nestled inside ancient, moss-covered temple ruins.",
         category: "Nature / Sanctuary",
-        duration: "2 Hours",
-        arModel: "Macaque Statue Hologram",
-        arScale: "1 1 1"
+        duration: "2 Hours"
       },
       {
         id: "uluwatu-temple",
@@ -501,9 +468,7 @@ export const destinations = [
         image: "/photos/uluwatu-temple.jpg",
         description: "A spectacular cliffside sea temple hosting dramatic fire dances at sunset.",
         category: "Sea Temple",
-        duration: "3 Hours",
-        arModel: "Sunset Cliff Pagoda Hologram",
-        arScale: "1.2 1.2 1.2"
+        duration: "3 Hours"
       },
       {
         id: "tegallalang-rice",
@@ -511,9 +476,7 @@ export const destinations = [
         image: "https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=600&q=80",
         description: "Iconic green rice paddies structured along cliffs, offering giant swings and stunning valleys.",
         category: "Nature",
-        duration: "2 Hours",
-        arModel: "Rice Terrace Pagoda Hologram",
-        arScale: "1.1 1.1 1.1"
+        duration: "2 Hours"
       },
       {
         id: "tanah-lot",
@@ -521,9 +484,7 @@ export const destinations = [
         image: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=600&q=80",
         description: "An offshore rock formation housing a historic Hindu pilgrimage temple surrounded by crashing waves.",
         category: "Sea Temple",
-        duration: "2 Hours",
-        arModel: "Tanah Lot Rock Hologram",
-        arScale: "1.2 1.2 1.2"
+        duration: "2 Hours"
       }
     ],
     hotels: {
@@ -617,9 +578,7 @@ export const destinations = [
         image: "https://images.unsplash.com/photo-1605130284535-11dd9eedc58a?auto=format&fit=crop&w=600&q=80",
         description: "France's monumental copper gift to America, representing liberty and freedom on Liberty Island.",
         category: "Monument",
-        duration: "3 Hours",
-        arModel: "Liberty Torch Hologram",
-        arScale: "1.2 1.2 1.2"
+        duration: "3 Hours"
       },
       {
         id: "times-square",
@@ -627,9 +586,7 @@ export const destinations = [
         image: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=600&q=80",
         description: "The high-voltage commercial center displaying endless digital screens and Broadway theatres.",
         category: "Square / Street",
-        duration: "1 Hour",
-        arModel: "Broadway Billboard Hologram",
-        arScale: "1 1 1"
+        duration: "1 Hour"
       },
       {
         id: "central-park",
@@ -637,9 +594,7 @@ export const destinations = [
         image: "https://images.unsplash.com/photo-1568515387631-8b650bbcdb90?auto=format&fit=crop&w=600&q=80",
         description: "An expansive 843-acre urban oasis in the heart of Manhattan featuring lakes, woodlands, and zoo.",
         category: "Park",
-        duration: "3 Hours",
-        arModel: "Bow Bridge Hologram",
-        arScale: "1.1 1.1 1.1"
+        duration: "3 Hours"
       },
       {
         id: "empire-state",
@@ -647,9 +602,7 @@ export const destinations = [
         image: "https://images.unsplash.com/photo-1502104034360-73176bb1e92e?auto=format&fit=crop&w=600&q=80",
         description: "The historic 102-story Art Deco skyscraper providing breathtaking lookouts of Manhattan.",
         category: "Tower",
-        duration: "2 Hours",
-        arModel: "Empire Spire Hologram",
-        arScale: "1.4 1.4 1.4"
+        duration: "2 Hours"
       }
     ],
     hotels: {

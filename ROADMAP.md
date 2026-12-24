@@ -63,13 +63,13 @@ Effort: 🟢 small (≤1 day) · 🟡 medium (2–5 days) · 🔴 large (1–3 w
 
 ## Phase 5: Make the AR feature real
 
-Items 35 and 36 are done: itinerary attractions have a "View in AR" button that opens `/ar/:placeId`. The models are still simple built-in shapes, shared by most places.
+Items 35 and 36 are done: itinerary attractions have a "View in AR" button that opens `/ar/:placeId`. Item 37 is done for 14 famous landmarks; other places have no AR button.
 
 | # | Feature | Effort | Notes |
 |---|---------|--------|-------|
 | 35 | ✅ Done. Re-add a `/ar/:placeId` route, lazy-loaded so it doesn't grow the main bundle | 🟢 | Use `React.lazy`. |
 | 36 | ✅ Done. "View in AR" button on itinerary activities, with the QR built from `window.location.origin` | 🟢 | |
-| 37 | Real 3D landmark models via `<model-viewer>` (WebXR / Scene Viewer / Quick Look) | 🟡 | Free models from Sketchfab (check licences). |
+| 37 | ✅ Done for 14 landmarks. Real 3D landmark models via `<model-viewer>` (WebXR / Scene Viewer / Quick Look) | 🟡 | Free models from Sketchfab (check licences). |
 
 ---
 

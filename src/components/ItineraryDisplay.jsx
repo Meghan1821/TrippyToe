@@ -3,6 +3,7 @@ import { Box } from 'lucide-react';
 import { sizedImage } from '../utils/image';
 import { formatDay } from '../utils/dates';
 import DayWeather from './DayWeather';
+import { findArModel } from '../data/arModels';
 
 export default function ItineraryDisplay({ itinerary, destination, forecast, arUrlFor, onViewAR, actions }) {
   const [selectedDay, setSelectedDay] = useState(1);
@@ -73,7 +74,7 @@ export default function ItineraryDisplay({ itinerary, destination, forecast, arU
                       decoding="async"
                       className="absolute inset-0 h-full w-full object-cover"
                     />
-                    {activity.hasAR && (
+                    {findArModel(place.id) && (
                       <a
                         href={arUrlFor(place)}
                         onClick={(e) => {
