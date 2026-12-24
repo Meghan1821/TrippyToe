@@ -93,7 +93,7 @@
   .trip-map .leaflet-popup-content-wrapper { @apply rounded-xl text-ink shadow-ticket; }
   .trip-map .leaflet-popup-content { @apply mx-4 my-3 text-[15px] leading-snug; }
   .trip-map .leaflet-popup-content strong { @apply block text-base; }
-  .trip-pin { @apply flex items-end justify-center; }
+  .trip-map .trip-pin { @apply flex items-end justify-center; }
   .trip-pin span {
     @apply relative mb-2 flex h-9 min-w-[36px] flex-none items-center justify-center whitespace-nowrap rounded-full border-2 border-white bg-ember px-2.5 text-base font-bold text-white shadow-lg;
   }
