@@ -40,7 +40,8 @@ async function getJSON(base, params) {
   }
 }
 
-async function locate({ id, name, country }) {
+/** Where a destination is: { latitude, longitude, label } */
+export async function locate({ id, name, country }) {
   const known = destinationCoordinates[id];
   if (known) return { latitude: known[0], longitude: known[1], label: known[2] };
 

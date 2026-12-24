@@ -40,7 +40,7 @@ Effort: 🟢 small (≤1 day) · 🟡 medium (2–5 days) · 🔴 large (1–3 w
 
 | # | Feature | Reference | Effort | Free source |
 |---|---------|-----------|--------|-------------|
-| 20 | **Interactive map of the itinerary** | Google Trips, Wanderlog | 🟡 | Leaflet + OpenStreetMap (free, no key). Pins per day, route lines. |
+| 20 | **Interactive map of the itinerary** | Google Trips, Wanderlog | ✅ done | Leaflet + OpenStreetMap (free, no key). Pins per day, route lines. |
 | 21 | **Weather forecast for trip dates** | MMT "weather at destination" | ✅ done | Open-Meteo API (free, no key). |
 | 22 | **Live currency rates** | n/a | 🟢 | Frankfurter API (free, no key). Replaces the hard-coded rates in `currency.js`. |
 | 23 | **Real AI itineraries** | MMT "Myra" assistant | 🟡 | A Vercel serverless function calls an LLM API. The current planner is template-based. |
