@@ -353,7 +353,7 @@ export const destinations = [
     name: "Tokyo",
     country: "Japan",
     continent: "Asia",
-    image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=1200&q=80",
     description: "A neon-lit metropolis blending futuristic high-tech streets with historical Shinto temples and imperial gardens.",
     bestTime: "March to May & September to November",
     currency: "JPY (¥)",
@@ -488,7 +488,7 @@ export const destinations = [
       {
         id: "ubud-monkey-forest",
         name: "Ubud Sacred Monkey Forest",
-        image: "https://images.unsplash.com/photo-1550950158-d0d960dff51b?auto=format&fit=crop&w=600&q=80",
+        image: "/photos/ubud-monkey-forest.jpg",
         description: "A sanctuary for long-tailed macaques nestled inside ancient, moss-covered temple ruins.",
         category: "Nature / Sanctuary",
         duration: "2 Hours",
@@ -508,7 +508,7 @@ export const destinations = [
       {
         id: "tegallalang-rice",
         name: "Tegallalang Rice Terraces",
-        image: "https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&w=600&q=80",
+        image: "https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=600&q=80",
         description: "Iconic green rice paddies structured along cliffs, offering giant swings and stunning valleys.",
         category: "Nature",
         duration: "2 Hours",
@@ -756,7 +756,7 @@ export const destinations = [
       {
         id: "karnak-temple",
         name: "Karnak Temple Complex",
-        image: "https://images.unsplash.com/photo-1553913861-c0fddf2619ee?auto=format&fit=crop&w=600&q=80",
+        image: "/photos/karnak-columns.jpg",
         description: "The largest ancient religious complex in the world, dedicated to Amun-Ra and spanning over 2,000 years of construction.",
         category: "Temple",
         duration: "3 Hours"

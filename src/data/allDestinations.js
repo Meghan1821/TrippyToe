@@ -25,12 +25,12 @@ export const africa = [
   },
   {
     id: "egypt-luxor", name: "Luxor", country: "Egypt", continent: "Africa",
-    image: "https://images.unsplash.com/photo-1553913861-c0fddf2619ee?auto=format&fit=crop&w=1200&q=80",
+    image: "/photos/karnak-columns.jpg",
     description: "The world's greatest open-air museum, home to the Valley of the Kings, Karnak Temple, and Luxor Temple.",
     bestTime: "October to April", currency: "EGP (£E)", tagline: "Walk Among Pharaohs and Ancient Temples",
     places: [
       { id: "valley-of-kings-lux", name: "Valley of the Kings", image: "/photos/valley-of-the-kings.jpg", description: "Royal necropolis with 63 carved tombs including Tutankhamun's.", category: "Archaeological Site", duration: "3 Hours" },
-      { id: "karnak-temple-lux", name: "Karnak Temple Complex", image: "https://images.unsplash.com/photo-1553913861-c0fddf2619ee?auto=format&fit=crop&w=600&q=80", description: "The world's largest ancient religious complex.", category: "Temple", duration: "3 Hours" },
+      { id: "karnak-temple-lux", name: "Karnak Temple Complex", image: "/photos/karnak-columns.jpg", description: "The world's largest ancient religious complex.", category: "Temple", duration: "3 Hours" },
       { id: "luxor-temple-lux", name: "Luxor Temple", image: "https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=600&q=80", description: "Magnificent Nile-side temple dedicated to Amun, Mut and Khonsu.", category: "Temple", duration: "2 Hours" },
     ],
     hotels: { budget: [{ name: "Nile Valley Hotel", rating: "3.9", pricePerNight: 22, image: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=400&q=80", features: ["Nile Views", "Rooftop Cafe", "Free Breakfast"] }], midRange: [{ name: "Sofitel Winter Palace Luxor", rating: "4.6", pricePerNight: 110, image: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=400&q=80", features: ["Historic Palace Hotel", "Nile Views", "Vintage Gardens"] }], luxury: [{ name: "Al Moudira Hotel", rating: "4.8", pricePerNight: 260, image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=400&q=80", features: ["Domed Architecture", "Private Pool", "Lush Gardens"] }] },
@@ -96,11 +96,11 @@ export const africa = [
   },
   {
     id: "mauritius", name: "Mauritius", country: "Mauritius", continent: "Africa",
-    image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1513415277900-a62401e19be4?auto=format&fit=crop&w=1200&q=80",
     description: "A tropical island paradise with lagoon beaches, coral reefs, lush sugar cane fields, and the seven-colored earths of Chamarel.",
     bestTime: "May to December", currency: "MUR (Rs)", tagline: "A Pearl in the Indian Ocean",
     places: [
-      { id: "le-morne", name: "Le Morne Brabant", image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=600&q=80", description: "UNESCO World Heritage mountain surrounded by turquoise lagoon.", category: "Mountain & Beach", duration: "Half Day" },
+      { id: "le-morne", name: "Le Morne Brabant", image: "https://images.unsplash.com/photo-1513415277900-a62401e19be4?auto=format&fit=crop&w=600&q=80", description: "UNESCO World Heritage mountain surrounded by turquoise lagoon.", category: "Mountain & Beach", duration: "Half Day" },
       { id: "chamarel-earth", name: "Seven Coloured Earth Chamarel", image: "https://images.unsplash.com/photo-1501426026826-31c667bdf23d?auto=format&fit=crop&w=600&q=80", description: "Natural geological phenomenon with soil in seven distinct colors.", category: "Nature", duration: "2 Hours" },
       { id: "grand-baie", name: "Grand Baie Beach", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80", description: "Lively beach resort town with water sports, shopping and ocean views.", category: "Beach", duration: "Half Day" },
     ],
@@ -124,11 +124,11 @@ export const africa = [
   },
   {
     id: "namibia", name: "Namibia", country: "Namibia", continent: "Africa",
-    image: "https://images.unsplash.com/photo-1516912481808-3406841bd33c?auto=format&fit=crop&w=1200&q=80",
+    image: "/photos/deadvlei-trees.jpg",
     description: "Africa's most extraordinary desert landscape — Sossusvlei's towering red dunes, Etosha's wildlife, and the Skeleton Coast's dramatic Atlantic shore.",
     bestTime: "May to October", currency: "NAD (N$)", tagline: "Africa's Desert Kingdom",
     places: [
-      { id: "sossusvlei-dunes", name: "Sossusvlei & Deadvlei", image: "https://images.unsplash.com/photo-1516912481808-3406841bd33c?auto=format&fit=crop&w=600&q=80", description: "The world's highest sand dunes rising 300m above the white clay pan.", category: "Desert", duration: "Full Day" },
+      { id: "sossusvlei-dunes", name: "Sossusvlei & Deadvlei", image: "/photos/deadvlei-trees.jpg", description: "The world's highest sand dunes rising 300m above the white clay pan.", category: "Desert", duration: "Full Day" },
       { id: "etosha-np", name: "Etosha National Park", image: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=600&q=80", description: "Self-drive safari park centered around a massive salt pan.", category: "Safari", duration: "2 Days" },
       { id: "fish-river-canyon", name: "Fish River Canyon", image: "https://images.unsplash.com/photo-1474044159687-1ee9f3a51722?auto=format&fit=crop&w=600&q=80", description: "Africa's largest canyon and the world's second largest after the Grand Canyon.", category: "Natural Wonder", duration: "Half Day" },
     ],
@@ -149,9 +149,9 @@ export const asia = [
     bestTime: "October to March", currency: "INR (₹)", tagline: "From Ancient Mughals to Modern India",
     places: [
       { id: "red-fort-delhi", name: "Red Fort", image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=600&q=80", description: "Magnificent Mughal fort — symbol of India's independence, a UNESCO World Heritage Site.", category: "Fort", duration: "2 Hours" },
-      { id: "india-gate", name: "India Gate", image: "https://images.unsplash.com/photo-1597040663342-45b6af3d91a5?auto=format&fit=crop&w=600&q=80", description: "War memorial arch on Rajpath, illuminated magnificently at night.", category: "Monument", duration: "1 Hour" },
+      { id: "india-gate", name: "India Gate", image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=600&q=80", description: "War memorial arch on Rajpath, illuminated magnificently at night.", category: "Monument", duration: "1 Hour" },
       { id: "qutub-minar", name: "Qutub Minar", image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=600&q=80", description: "The world's tallest brick minaret built in the 12th century.", category: "UNESCO Heritage", duration: "1.5 Hours" },
-      { id: "humayuns-tomb", name: "Humayun's Tomb", image: "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=600&q=80", description: "Architectural precursor to the Taj Mahal — Mughal tomb in Persian gardens.", category: "UNESCO Heritage", duration: "2 Hours" },
+      { id: "humayuns-tomb", name: "Humayun's Tomb", image: "https://images.unsplash.com/photo-1597040663342-45b6af3d91a5?auto=format&fit=crop&w=600&q=80", description: "Architectural precursor to the Taj Mahal — Mughal tomb in Persian gardens.", category: "UNESCO Heritage", duration: "2 Hours" },
     ],
     hotels: { budget: [{ name: "Bloomrooms New Delhi", rating: "4.2", pricePerNight: 25, image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=400&q=80", features: ["Karol Bagh", "Modern Design", "Free Wi-Fi"] }], midRange: [{ name: "The Lalit New Delhi", rating: "4.5", pricePerNight: 85, image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80", features: ["Connaught Place", "Pool & Spa", "Multiple Restaurants"] }], luxury: [{ name: "The Oberoi New Delhi", rating: "4.9", pricePerNight: 380, image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=400&q=80", features: ["Iconic Location", "Award Winning Spa", "Rooftop Pool"] }] },
     travelModes: [{ type: "Flight to IGI Airport", price: 0, duration: "Hub city", frequency: "500+ Daily Flights", rating: "4.7/5", features: ["India's main hub", "Metro to city"] }],
@@ -164,7 +164,7 @@ export const asia = [
     bestTime: "October to March", currency: "INR (₹)", tagline: "Walk Through India's Most Regal Pink City",
     places: [
       { id: "amber-fort-jai", name: "Amber Fort", image: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=600&q=80", description: "Majestic hilltop fort with intricate mirror work and panoramic views.", category: "Fort", duration: "3 Hours" },
-      { id: "hawa-mahal", name: "Hawa Mahal", image: "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=600&q=80", description: "Palace of Winds — iconic five-storey honeycomb facade with 953 small windows.", category: "Palace", duration: "1 Hour" },
+      { id: "hawa-mahal", name: "Hawa Mahal", image: "https://images.unsplash.com/photo-1602643163983-ed0babc39797?auto=format&fit=crop&w=600&q=80", description: "Palace of Winds — iconic five-storey honeycomb facade with 953 small windows.", category: "Palace", duration: "1 Hour" },
       { id: "city-palace-jaipur", name: "City Palace Jaipur", image: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=600&q=80", description: "Royal complex blending Rajput, Mughal and European styles.", category: "Palace", duration: "2 Hours" },
       { id: "jantar-mantar-jai", name: "Jantar Mantar", image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=600&q=80", description: "UNESCO listed 18th century astronomical observatory.", category: "UNESCO Heritage", duration: "1 Hour" },
     ],
@@ -216,11 +216,11 @@ export const asia = [
   },
   {
     id: "india-ladakh", name: "Ladakh", country: "India", continent: "Asia",
-    image: "https://images.unsplash.com/photo-1516912481808-3406841bd33c?auto=format&fit=crop&w=1200&q=80",
+    image: "/photos/pangong-lake.jpg",
     description: "The Land of High Passes — surreal moonscapes, turquoise Pangong Lake, ancient Buddhist monasteries, and Khardung La.",
     bestTime: "June to September", currency: "INR (₹)", tagline: "The Roof of the World Awaits",
     places: [
-      { id: "pangong-lake-lad", name: "Pangong Lake", image: "https://images.unsplash.com/photo-1516912481808-3406841bd33c?auto=format&fit=crop&w=600&q=80", description: "Breathtaking high-altitude lake at 4,350m spanning India and China.", category: "Lake", duration: "Full Day" },
+      { id: "pangong-lake-lad", name: "Pangong Lake", image: "/photos/pangong-lake.jpg", description: "Breathtaking high-altitude lake at 4,350m spanning India and China.", category: "Lake", duration: "Full Day" },
       { id: "thiksey-monastery", name: "Thiksey Monastery", image: "https://images.unsplash.com/photo-1542202229-7d93c33f5d07?auto=format&fit=crop&w=600&q=80", description: "12-storey monastery resembling Potala Palace with Himalayan views.", category: "Monastery", duration: "2 Hours" },
       { id: "nubra-valley", name: "Nubra Valley", image: "https://images.unsplash.com/photo-1516912481808-3406841bd33c?auto=format&fit=crop&w=600&q=80", description: "Cold desert valley with double-humped Bactrian camels.", category: "Valley", duration: "2 Days" },
     ],
@@ -235,7 +235,7 @@ export const asia = [
     bestTime: "September to March", currency: "INR (₹)", tagline: "The Most Romantic City in India",
     places: [
       { id: "city-palace-udaipur", name: "City Palace Udaipur", image: "https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=600&q=80", description: "Rajasthan's largest palace complex overlooking Lake Pichola.", category: "Palace", duration: "3 Hours" },
-      { id: "lake-pichola-udaipur", name: "Lake Pichola Boat Ride", image: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=600&q=80", description: "Sunset boat ride with views of the Lake Palace and Jag Mandir island.", category: "Lake", duration: "1.5 Hours" },
+      { id: "lake-pichola-udaipur", name: "Lake Pichola Boat Ride", image: "https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=600&q=80", description: "Sunset boat ride with views of the Lake Palace and Jag Mandir island.", category: "Lake", duration: "1.5 Hours" },
       { id: "sajjangarh-udaipur", name: "Sajjangarh (Monsoon Palace)", image: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=600&q=80", description: "Hilltop palace with panoramic views of the Aravalli hills at sunset.", category: "Palace", duration: "2 Hours" },
     ],
     hotels: { budget: [{ name: "Zostel Udaipur", rating: "4.4", pricePerNight: 10, image: "https://images.unsplash.com/photo-1529290130-4ca3753253ae?auto=format&fit=crop&w=400&q=80", features: ["Lake Views", "Rooftop Cafe", "Social Events"] }], midRange: [{ name: "Fateh Prakash Palace Hotel", rating: "4.6", pricePerNight: 135, image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80", features: ["Lake Pichola Views", "Heritage Palace", "Crystal Gallery"] }], luxury: [{ name: "Taj Lake Palace", rating: "5.0", pricePerNight: 750, image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=400&q=80", features: ["Floating Island Palace", "Lake Views 360", "Multiple Restaurants"] }] },
@@ -272,11 +272,11 @@ export const asia = [
   },
   {
     id: "thailand-phuket", name: "Phuket & Krabi", country: "Thailand", continent: "Asia",
-    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1200&q=80",
     description: "Thailand's most stunning islands — Phuket's Patong nightlife, Krabi's Railay Beach limestone cliffs, and Phi Phi's famous Maya Bay.",
     bestTime: "November to April", currency: "THB (฿)", tagline: "Thailand's Island Paradise",
     places: [
-      { id: "railay-beach", name: "Railay Beach Krabi", image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=600&q=80", description: "Dramatic limestone cliffs accessible only by boat — one of Thailand's most beautiful beaches.", category: "Beach", duration: "Full Day" },
+      { id: "railay-beach", name: "Railay Beach Krabi", image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=600&q=80", description: "Dramatic limestone cliffs accessible only by boat — one of Thailand's most beautiful beaches.", category: "Beach", duration: "Full Day" },
       { id: "maya-bay", name: "Maya Bay Phi Phi", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80", description: "Famous beach from The Beach film — now protected with limited daily visitors.", category: "Beach", duration: "Half Day" },
       { id: "old-phuket-town", name: "Old Phuket Town", image: "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=600&q=80", description: "Charming Sino-Portuguese old town with colourful shophouses and vibrant street art.", category: "Heritage Town", duration: "Half Day" },
     ],
@@ -377,8 +377,8 @@ export const asia = [
     description: "The Lion City — futuristic Marina Bay supertrees meet ancient Chinatown temples and world-class hawker centre food.",
     bestTime: "February to April", currency: "SGD (S$)", tagline: "Asia's Cleanest, Greenest City-State",
     places: [
-      { id: "gardens-by-bay", name: "Gardens by the Bay", image: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=600&q=80", description: "Stunning supertree grove and glass domes — Cloud Forest and Flower Dome.", category: "Gardens", duration: "3 Hours" },
-      { id: "marina-bay-sands", name: "Marina Bay Sands", image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=600&q=80", description: "Iconic boat-shaped infinity pool resort with views of the entire skyline.", category: "Landmark", duration: "2 Hours" },
+      { id: "gardens-by-bay", name: "Gardens by the Bay", image: "https://images.unsplash.com/photo-1508964942454-1a56651d54ac?auto=format&fit=crop&w=600&q=80", description: "Stunning supertree grove and glass domes — Cloud Forest and Flower Dome.", category: "Gardens", duration: "3 Hours" },
+      { id: "marina-bay-sands", name: "Marina Bay Sands", image: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=600&q=80", description: "Iconic boat-shaped infinity pool resort with views of the entire skyline.", category: "Landmark", duration: "2 Hours" },
       { id: "sentosa", name: "Sentosa Island", image: "/photos/sentosa-siloso-beach.jpg", description: "Resort island with Universal Studios, S.E.A. Aquarium, and beaches.", category: "Entertainment", duration: "Full Day" },
     ],
     hotels: { budget: [{ name: "Inn Crowd Hostel Singapore", rating: "4.4", pricePerNight: 28, image: "https://images.unsplash.com/photo-1529290130-4ca3753253ae?auto=format&fit=crop&w=400&q=80", features: ["Little India", "Social Common Area", "Free Breakfast"] }], midRange: [{ name: "Hotel Boss Singapore", rating: "4.3", pricePerNight: 95, image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80", features: ["City View", "Pool", "MRT Access"] }], luxury: [{ name: "Marina Bay Sands Hotel", rating: "4.9", pricePerNight: 550, image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=400&q=80", features: ["Infinity Pool Skypark", "Casino", "Michelin Restaurants"] }] },
@@ -427,8 +427,8 @@ export const europe = [
     bestTime: "April to June & September to October", currency: "EUR (€)", tagline: "All Roads Lead to Rome",
     places: [
       { id: "colosseum-rome", name: "Colosseum", image: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=600&q=80", description: "The world's greatest amphitheatre hosting gladiatorial combat for 50,000 spectators.", category: "UNESCO Heritage", duration: "3 Hours" },
-      { id: "vatican-sistine", name: "Vatican Museums & Sistine Chapel", image: "https://images.unsplash.com/photo-1541963463532-d68292c34b19?auto=format&fit=crop&w=600&q=80", description: "Michelangelo's breathtaking Sistine Chapel ceiling inside the world's most visited museum.", category: "Museum & Art", duration: "4 Hours" },
-      { id: "trevi-fountain", name: "Trevi Fountain", image: "https://images.unsplash.com/photo-1555992336-03a23c7b20ee?auto=format&fit=crop&w=600&q=80", description: "Rome's most spectacular baroque fountain — toss a coin to return to Rome.", category: "Landmark", duration: "30 Mins" },
+      { id: "vatican-sistine", name: "Vatican Museums & Sistine Chapel", image: "https://images.unsplash.com/photo-1531572753322-ad063cecc140?auto=format&fit=crop&w=600&q=80", description: "Michelangelo's breathtaking Sistine Chapel ceiling inside the world's most visited museum.", category: "Museum & Art", duration: "4 Hours" },
+      { id: "trevi-fountain", name: "Trevi Fountain", image: "https://images.unsplash.com/photo-1525874684015-58379d421a52?auto=format&fit=crop&w=600&q=80", description: "Rome's most spectacular baroque fountain — toss a coin to return to Rome.", category: "Landmark", duration: "30 Mins" },
       { id: "pantheon-rome", name: "Pantheon", image: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=600&q=80", description: "The best preserved ancient Roman building with a perfect dome oculus.", category: "Ancient Monument", duration: "1 Hour" },
     ],
     hotels: { budget: [{ name: "The Beehive Rome", rating: "4.3", pricePerNight: 28, image: "https://images.unsplash.com/photo-1529290130-4ca3753253ae?auto=format&fit=crop&w=400&q=80", features: ["Termini Location", "Garden", "Organic Cafe"] }], midRange: [{ name: "Hotel Raphael Rome", rating: "4.6", pricePerNight: 260, image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80", features: ["Piazza Navona", "Rooftop Views", "Ivy-Covered Facade"] }], luxury: [{ name: "Hotel de Russie Rome", rating: "4.9", pricePerNight: 850, image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=400&q=80", features: ["Terraced Garden", "Spanish Steps Access", "Spa"] }] },
@@ -485,7 +485,7 @@ export const europe = [
     places: [
       { id: "oia-sunset", name: "Oia Village & Sunset", image: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=600&q=80", description: "The world's most photographed sunset over the caldera from Oia's windmills.", category: "Village & View", duration: "3 Hours" },
       { id: "fira-caldera", name: "Fira Caldera Walk", image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=600&q=80", description: "Spectacular clifftop path from Fira to Oia above the ancient volcanic caldera.", category: "Hiking", duration: "4 Hours" },
-      { id: "akrotiri-san", name: "Akrotiri Archaeological Site", image: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=600&q=80", description: "The Minoan Pompeii — Bronze Age city buried under volcanic ash 3,500 years ago.", category: "Archaeological Site", duration: "2 Hours" },
+      { id: "akrotiri-san", name: "Akrotiri Archaeological Site", image: "/photos/akrotiri-excavations.jpg", description: "The Minoan Pompeii — Bronze Age city buried under volcanic ash 3,500 years ago.", category: "Archaeological Site", duration: "2 Hours" },
     ],
     hotels: { budget: [{ name: "Youth Hostel Anna Santorini", rating: "3.9", pricePerNight: 25, image: "https://images.unsplash.com/photo-1529290130-4ca3753253ae?auto=format&fit=crop&w=400&q=80", features: ["Fira Location", "Social Events", "Pool"] }], midRange: [{ name: "Canaves Oia Boutique Hotel", rating: "4.7", pricePerNight: 380, image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80", features: ["Caldera Views", "Infinity Pool", "Breakfast Included"] }], luxury: [{ name: "Grace Hotel Santorini", rating: "4.9", pricePerNight: 900, image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=400&q=80", features: ["Champagne Pool", "Private Plunge Pools", "Caldera Suite Views"] }] },
     travelModes: [{ type: "Flight to Santorini Thira Airport", price: 380, duration: "5 Hours", frequency: "Multiple Daily (summer)", rating: "4.5/5", features: ["Ferry from Athens also popular", "Seasonal schedules"] }],
@@ -493,12 +493,12 @@ export const europe = [
   },
   {
     id: "portugal-lisbon", name: "Lisbon", country: "Portugal", continent: "Europe",
-    image: "https://images.unsplash.com/photo-1513735492246-483525079686?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1585208798174-6cedd86e019a?auto=format&fit=crop&w=1200&q=80",
     description: "Europe's oldest capital — Belem's Tower, Alfama fado district, yellow trams up steep hills, and the world's best pastel de nata.",
     bestTime: "March to May & September to October", currency: "EUR (€)", tagline: "Seven Hills, Fado Music, and Pastel de Nata",
     places: [
       { id: "belem-tower-lis", name: "Belem Tower", image: "https://images.unsplash.com/photo-1513735492246-483525079686?auto=format&fit=crop&w=600&q=80", description: "16th century Manueline fortress — starting point of Portugal's Age of Discovery.", category: "UNESCO Monument", duration: "1.5 Hours" },
-      { id: "alfama-fado", name: "Alfama & Fado Night", image: "https://images.unsplash.com/photo-1555992336-03a23c7b20ee?auto=format&fit=crop&w=600&q=80", description: "Lisbon's oldest Moorish quarter with castle views and soulful fado music.", category: "Cultural District", duration: "Evening" },
+      { id: "alfama-fado", name: "Alfama & Fado Night", image: "https://images.unsplash.com/photo-1501927023255-9063be98970c?auto=format&fit=crop&w=600&q=80", description: "Lisbon's oldest Moorish quarter with castle views and soulful fado music.", category: "Cultural District", duration: "Evening" },
       { id: "jeronimos", name: "Jeronimos Monastery", image: "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=600&q=80", description: "UNESCO Manueline masterpiece where Vasco da Gama is buried.", category: "UNESCO Heritage", duration: "2 Hours" },
     ],
     hotels: { budget: [{ name: "Yes! Lisbon Hostel", rating: "4.5", pricePerNight: 20, image: "https://images.unsplash.com/photo-1529290130-4ca3753253ae?auto=format&fit=crop&w=400&q=80", features: ["Marques de Pombal", "Rooftop Bar", "Social Events"] }], midRange: [{ name: "Bairro Alto Hotel", rating: "4.7", pricePerNight: 280, image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80", features: ["Rooftop Bar", "City Views", "Boutique Design"] }], luxury: [{ name: "Bela Vista Hotel", rating: "4.9", pricePerNight: 680, image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=400&q=80", features: ["Historic Mansion", "Michelin Restaurant", "Sea Views"] }] },
@@ -522,11 +522,11 @@ export const europe = [
   },
   {
     id: "norway-fjords", name: "Norwegian Fjords", country: "Norway", continent: "Europe",
-    image: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1601439678777-b2b3c56fa627?auto=format&fit=crop&w=1200&q=80",
     description: "Norway's majestic fjords, Bergen's colourful Bryggen wharf, Tromso's Northern Lights, and Lofoten's dramatic fishing villages.",
     bestTime: "June to August & October to March", currency: "NOK (kr)", tagline: "Dramatic Fjords and the Arctic Circle",
     places: [
-      { id: "geirangerfjord", name: "Geirangerfjord", image: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80", description: "UNESCO World Heritage fjord — 15km of emerald-green water flanked by waterfalls.", category: "Natural Wonder", duration: "Full Day" },
+      { id: "geirangerfjord", name: "Geirangerfjord", image: "https://images.unsplash.com/photo-1601439678777-b2b3c56fa627?auto=format&fit=crop&w=600&q=80", description: "UNESCO World Heritage fjord — 15km of emerald-green water flanked by waterfalls.", category: "Natural Wonder", duration: "Full Day" },
       { id: "bergen-bryggen", name: "Bergen & Bryggen Wharf", image: "/photos/bergen-bryggen.jpg", description: "Colourful wooden Hanseatic merchant buildings along Bergen's historic wharf.", category: "UNESCO Heritage", duration: "Half Day" },
       { id: "lofoten-islands", name: "Lofoten Islands", image: "https://images.unsplash.com/photo-1516912481808-3406841bd33c?auto=format&fit=crop&w=600&q=80", description: "Dramatic Arctic islands with red fishing huts, midnight sun and volcanic peaks.", category: "Islands", duration: "3 Days" },
     ],
@@ -541,7 +541,7 @@ export const europe = [
     bestTime: "April to May & September to October", currency: "CZK (Kc)", tagline: "The Most Beautiful Medieval City in Europe",
     places: [
       { id: "charles-bridge", name: "Charles Bridge", image: "https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=600&q=80", description: "14th century Gothic bridge decorated with 30 baroque statues spanning the Vltava.", category: "UNESCO Heritage", duration: "1 Hour" },
-      { id: "prague-castle", name: "Prague Castle", image: "https://images.unsplash.com/photo-1541532713592-79a0317b6b77?auto=format&fit=crop&w=600&q=80", description: "The world's largest ancient castle — home to St Vitus Cathedral.", category: "Castle", duration: "3 Hours" },
+      { id: "prague-castle", name: "Prague Castle", image: "https://images.unsplash.com/photo-1600623471616-8c1966c91ff6?auto=format&fit=crop&w=600&q=80", description: "The world's largest ancient castle — home to St Vitus Cathedral.", category: "Castle", duration: "3 Hours" },
       { id: "old-town-prague", name: "Old Town Square & Astronomical Clock", image: "/photos/prague-old-town-clock.jpg", description: "Stunning Gothic square with the medieval Astronomical Clock performing every hour.", category: "Square", duration: "2 Hours" },
     ],
     hotels: { budget: [{ name: "Sophie's Hostel Prague", rating: "4.5", pricePerNight: 15, image: "https://images.unsplash.com/photo-1529290130-4ca3753253ae?auto=format&fit=crop&w=400&q=80", features: ["Old Town Access", "Social Bar", "Free Breakfast"] }], midRange: [{ name: "Hotel Josef Prague", rating: "4.5", pricePerNight: 145, image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80", features: ["Josefov Jewish Quarter", "Design Hotel", "Garden"] }], luxury: [{ name: "Four Seasons Prague", rating: "4.9", pricePerNight: 680, image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=400&q=80", features: ["Vltava River Views", "Historic Building", "Spa"] }] },
@@ -555,7 +555,7 @@ export const europe = [
     bestTime: "April to June & September to October", currency: "HUF (Ft)", tagline: "Thermal Baths and Gothic Grandeur on the Danube",
     places: [
       { id: "hungarian-parliament", name: "Hungarian Parliament", image: "https://images.unsplash.com/photo-1616432902940-b7a1acbc60b3?auto=format&fit=crop&w=600&q=80", description: "Europe's third largest parliament — neo-Gothic masterpiece illuminated on the Danube.", category: "Landmark", duration: "2 Hours" },
-      { id: "fishermans-bastion", name: "Fisherman's Bastion", image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=600&q=80", description: "Neo-Romanesque terrace with the best panoramic views over Budapest.", category: "Viewpoint", duration: "1.5 Hours" },
+      { id: "fishermans-bastion", name: "Fisherman's Bastion", image: "https://images.unsplash.com/photo-1549877452-9c387954fbc2?auto=format&fit=crop&w=600&q=80", description: "Neo-Romanesque terrace with the best panoramic views over Budapest.", category: "Viewpoint", duration: "1.5 Hours" },
       { id: "szechenyi-baths", name: "Szechenyi Thermal Baths", image: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=600&q=80", description: "Europe's largest medicinal thermal bath complex — outdoor pools open year-round.", category: "Thermal Bath", duration: "3 Hours" },
     ],
     hotels: { budget: [{ name: "Retox Party Hostel Budapest", rating: "4.2", pricePerNight: 12, image: "https://images.unsplash.com/photo-1529290130-4ca3753253ae?auto=format&fit=crop&w=400&q=80", features: ["Party Atmosphere", "Bar", "City Centre"] }], midRange: [{ name: "Hotel Rum Budapest", rating: "4.5", pricePerNight: 110, image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80", features: ["Rooftop Bar", "Design Hotel", "City Views"] }], luxury: [{ name: "Four Seasons Gresham Palace", rating: "4.9", pricePerNight: 620, image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=400&q=80", features: ["Art Nouveau Palace", "Chain Bridge Views", "Spa"] }] },
@@ -564,11 +564,11 @@ export const europe = [
   },
   {
     id: "croatia-dubrovnik", name: "Dubrovnik & Croatia", country: "Croatia", continent: "Europe",
-    image: "https://images.unsplash.com/photo-1534113414509-0eec2bfb493f?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1555990793-da11153b2473?auto=format&fit=crop&w=1200&q=80",
     description: "The Pearl of the Adriatic — Game of Thrones' King's Landing, walled old city, crystal-clear seas, and the spectacular Plitvice Lakes.",
     bestTime: "May to June & September to October", currency: "EUR (€)", tagline: "The Pearl of the Adriatic",
     places: [
-      { id: "dubrovnik-old-town", name: "Dubrovnik Old Town Walls", image: "https://images.unsplash.com/photo-1571536802807-30451e3955d8?auto=format&fit=crop&w=600&q=80", description: "UNESCO World Heritage walled city — walk the 2km city walls for epic Adriatic views.", category: "UNESCO Heritage", duration: "3 Hours" },
+      { id: "dubrovnik-old-town", name: "Dubrovnik Old Town Walls", image: "https://images.unsplash.com/photo-1555990793-da11153b2473?auto=format&fit=crop&w=600&q=80", description: "UNESCO World Heritage walled city — walk the 2km city walls for epic Adriatic views.", category: "UNESCO Heritage", duration: "3 Hours" },
       { id: "plitvice-lakes", name: "Plitvice Lakes National Park", image: "https://images.unsplash.com/photo-1501426026826-31c667bdf23d?auto=format&fit=crop&w=600&q=80", description: "Turquoise cascading lakes and waterfalls in one of Europe's most beautiful parks.", category: "National Park", duration: "Full Day" },
       { id: "hvar-island", name: "Hvar Island", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80", description: "Croatia's sunniest island — medieval old town, lavender fields and crystal-clear bays.", category: "Island", duration: "2 Days" },
     ],
@@ -599,7 +599,7 @@ export const northAmerica = [
   },
   {
     id: "usa-los-angeles", name: "Los Angeles", country: "United States", continent: "North America",
-    image: "https://images.unsplash.com/photo-1534430480872-3498386e7856?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1580655653885-65763b2597d0?auto=format&fit=crop&w=1200&q=80",
     description: "The City of Angels — Hollywood glamour, Santa Monica beaches, Griffith Observatory views, and world-class museums.",
     bestTime: "March to May & September to November", currency: "USD ($)", tagline: "Hollywood Dreams and Pacific Sunsets",
     places: [
@@ -627,11 +627,11 @@ export const northAmerica = [
   },
   {
     id: "canada-banff", name: "Banff & Canadian Rockies", country: "Canada", continent: "North America",
-    image: "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1503614472-8c93d56e92ce?auto=format&fit=crop&w=1200&q=80",
     description: "Canada's crown jewel — turquoise Lake Louise, Moraine Lake, the Icefields Parkway, and wilderness stretching to the horizon.",
     bestTime: "June to October & December to March", currency: "CAD (C$)", tagline: "Turquoise Lakes and Rocky Mountain Majesty",
     places: [
-      { id: "lake-louise", name: "Lake Louise", image: "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=600&q=80", description: "Glacier-fed turquoise lake with the iconic Fairmont Chateau on its shore.", category: "Lake", duration: "Half Day" },
+      { id: "lake-louise", name: "Lake Louise", image: "https://images.unsplash.com/photo-1439853949127-fa647821eba0?auto=format&fit=crop&w=600&q=80", description: "Glacier-fed turquoise lake with the iconic Fairmont Chateau on its shore.", category: "Lake", duration: "Half Day" },
       { id: "moraine-lake", name: "Moraine Lake", image: "https://images.unsplash.com/photo-1561134643-668f9057cce4?auto=format&fit=crop&w=600&q=80", description: "Valley of Ten Peaks lake on the Canadian $20 bill — possibly the most beautiful lake on earth.", category: "Lake", duration: "Half Day" },
       { id: "icefields-parkway", name: "Icefields Parkway", image: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80", description: "World's most scenic highway — 230km through glaciers, waterfalls and alpine meadows.", category: "Scenic Drive", duration: "Full Day" },
     ],
@@ -655,11 +655,11 @@ export const northAmerica = [
   },
   {
     id: "caribbean-cuba", name: "Havana & Cuba", country: "Cuba", continent: "North America",
-    image: "https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1500759285222-a95626b934cb?auto=format&fit=crop&w=1200&q=80",
     description: "Frozen in time — 1950s American muscle cars rolling through colonial Havana, mojitos at legendary bars, and the pristine Valle de Vinales.",
     bestTime: "November to April", currency: "CUP (peso)", tagline: "The Last Great Living Museum City",
     places: [
-      { id: "old-havana", name: "Old Havana Historic Centre", image: "https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=600&q=80", description: "UNESCO World Heritage old town — magnificent Spanish colonial architecture and classic cars.", category: "UNESCO Heritage", duration: "Full Day" },
+      { id: "old-havana", name: "Old Havana Historic Centre", image: "https://images.unsplash.com/photo-1570299437488-d430e1e677c7?auto=format&fit=crop&w=600&q=80", description: "UNESCO World Heritage old town — magnificent Spanish colonial architecture and classic cars.", category: "UNESCO Heritage", duration: "Full Day" },
       { id: "malecon-havana", name: "Malecon Seawall", image: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=600&q=80", description: "Havana's famous 8km seafront boulevard — watch the sunset with locals and musicians.", category: "Promenade", duration: "Evening" },
       { id: "vinales-valley", name: "Valle de Vinales", image: "https://images.unsplash.com/photo-1501426026826-31c667bdf23d?auto=format&fit=crop&w=600&q=80", description: "Lush UNESCO valley with mogote rock formations and tobacco farms.", category: "Valley", duration: "Full Day" },
     ],
@@ -679,7 +679,7 @@ export const southAmerica = [
     description: "The Marvelous City — Christ the Redeemer over Sugarloaf, Copacabana and Ipanema beaches, and the world's greatest carnival.",
     bestTime: "December to March (Carnival) & June to September", currency: "BRL (R$)", tagline: "The Marvelous City Where Jungle Meets the Sea",
     places: [
-      { id: "christ-redeemer", name: "Christ the Redeemer", image: "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=600&q=80", description: "One of the New Seven Wonders — the 38m Art Deco Christ statue overlooking all of Rio.", category: "UNESCO Landmark", duration: "2 Hours" },
+      { id: "christ-redeemer", name: "Christ the Redeemer", image: "https://images.unsplash.com/photo-1516306580123-e6e52b1b7b5f?auto=format&fit=crop&w=600&q=80", description: "One of the New Seven Wonders — the 38m Art Deco Christ statue overlooking all of Rio.", category: "UNESCO Landmark", duration: "2 Hours" },
       { id: "sugarloaf", name: "Sugarloaf Mountain", image: "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=600&q=80", description: "Cable car ascent to the iconic granite peak with 360 degree panoramas.", category: "Viewpoint", duration: "2.5 Hours" },
       { id: "copacabana-beach", name: "Copacabana Beach", image: "https://images.unsplash.com/photo-1516912481808-3406841bd33c?auto=format&fit=crop&w=600&q=80", description: "Rio's most famous 4km arc of sand — beach volleyball, samba and ocean swimming.", category: "Beach", duration: "Half Day" },
     ],
@@ -717,11 +717,11 @@ export const southAmerica = [
   },
   {
     id: "chile-patagonia", name: "Patagonia & Torres del Paine", country: "Chile", continent: "South America",
-    image: "https://images.unsplash.com/photo-1501426026826-31c667bdf23d?auto=format&fit=crop&w=1200&q=80",
+    image: "/photos/torres-del-paine.jpg",
     description: "South America's end of the world — Torres del Paine's granite towers, the Atacama's moonscapes, and Easter Island's moai statues.",
     bestTime: "November to March", currency: "CLP ($)", tagline: "The End of the World's Most Dramatic Landscapes",
     places: [
-      { id: "torres-del-paine", name: "Torres del Paine", image: "https://images.unsplash.com/photo-1501426026826-31c667bdf23d?auto=format&fit=crop&w=600&q=80", description: "Patagonia's crown — granite towers, glaciers, and the famous W Trek.", category: "National Park", duration: "3-8 Days" },
+      { id: "torres-del-paine", name: "Torres del Paine", image: "/photos/torres-del-paine.jpg", description: "Patagonia's crown — granite towers, glaciers, and the famous W Trek.", category: "National Park", duration: "3-8 Days" },
       { id: "atacama-desert", name: "Atacama Desert", image: "https://images.unsplash.com/photo-1516912481808-3406841bd33c?auto=format&fit=crop&w=600&q=80", description: "Earth's driest non-polar desert — geysers, salt flats, flamingos and world's best stargazing.", category: "Desert", duration: "3 Days" },
       { id: "easter-island", name: "Easter Island", image: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=600&q=80", description: "Remote Pacific island with 900 mysterious moai statues of the ancient Rapa Nui people.", category: "UNESCO Heritage", duration: "3 Days" },
     ],
@@ -731,11 +731,11 @@ export const southAmerica = [
   },
   {
     id: "colombia-cartagena", name: "Cartagena & Colombia", country: "Colombia", continent: "South America",
-    image: "https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1536308037887-165852797016?auto=format&fit=crop&w=1200&q=80",
     description: "Colombia's colonial jewel — Cartagena's Walled City, Medellin's cable cars over barrios, and the Coffee Region's stunning valleys.",
     bestTime: "December to March", currency: "COP ($)", tagline: "Colombia's Walled City and Coffee Country",
     places: [
-      { id: "walled-city-cartagena", name: "Cartagena Walled City", image: "https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=600&q=80", description: "UNESCO colonial walled city with colourful buildings, horse carriages and Caribbean charm.", category: "UNESCO Heritage", duration: "Full Day" },
+      { id: "walled-city-cartagena", name: "Cartagena Walled City", image: "https://images.unsplash.com/photo-1534943441045-1009d7cb0bb9?auto=format&fit=crop&w=600&q=80", description: "UNESCO colonial walled city with colourful buildings, horse carriages and Caribbean charm.", category: "UNESCO Heritage", duration: "Full Day" },
       { id: "medellin-cable", name: "Medellin Cable Cars", image: "https://images.unsplash.com/photo-1534430480872-3498386e7856?auto=format&fit=crop&w=600&q=80", description: "Urban cable cars connecting hillside comunas to the city — incredible urban renewal story.", category: "City Experience", duration: "Half Day" },
       { id: "cocora-valley", name: "Cocora Valley", image: "https://images.unsplash.com/photo-1501426026826-31c667bdf23d?auto=format&fit=crop&w=600&q=80", description: "Misty cloud forest valley with Colombia's national tree — the towering wax palm.", category: "Nature", duration: "Full Day" },
     ],
@@ -745,11 +745,11 @@ export const southAmerica = [
   },
   {
     id: "bolivia-uyuni", name: "Salar de Uyuni & Bolivia", country: "Bolivia", continent: "South America",
-    image: "https://images.unsplash.com/photo-1501426026826-31c667bdf23d?auto=format&fit=crop&w=1200&q=80",
+    image: "/photos/salar-de-uyuni.jpg",
     description: "Earth's largest salt flat — a mirror to the sky, pink flamingo lagoons, and La Paz's dramatic cable car system over the rooftops.",
     bestTime: "November to March (wet season for reflections)", currency: "BOB (Bs)", tagline: "Walking on the Mirror of the Sky",
     places: [
-      { id: "salar-de-uyuni", name: "Salar de Uyuni", image: "https://images.unsplash.com/photo-1501426026826-31c667bdf23d?auto=format&fit=crop&w=600&q=80", description: "The world's largest salt flat — 10,000 sq km of white crust that reflects the sky perfectly.", category: "Natural Wonder", duration: "2 Days" },
+      { id: "salar-de-uyuni", name: "Salar de Uyuni", image: "/photos/salar-de-uyuni.jpg", description: "The world's largest salt flat — 10,000 sq km of white crust that reflects the sky perfectly.", category: "Natural Wonder", duration: "2 Days" },
       { id: "moon-valley-lapaz", name: "Moon Valley La Paz", image: "https://images.unsplash.com/photo-1516912481808-3406841bd33c?auto=format&fit=crop&w=600&q=80", description: "Otherworldly clay spires and canyons just outside of La Paz.", category: "Nature", duration: "Half Day" },
       { id: "lapaz-cable-cars", name: "La Paz Mi Teleferico", image: "https://images.unsplash.com/photo-1534430480872-3498386e7856?auto=format&fit=crop&w=600&q=80", description: "World's longest urban cable car network linking La Paz and El Alto.", category: "City Experience", duration: "2 Hours" },
     ],
@@ -779,11 +779,11 @@ export const oceania = [
   },
   {
     id: "australia-uluru", name: "Uluru & Outback Australia", country: "Australia", continent: "Oceania",
-    image: "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1529108190281-9a4f620bc2d8?auto=format&fit=crop&w=1200&q=80",
     description: "The spiritual heart of Australia — the sacred Uluru monolith at sunrise, the Great Barrier Reef's coral gardens, and the Red Centre.",
     bestTime: "May to September (Outback) & June to October (Reef)", currency: "AUD (A$)", tagline: "Australia's Sacred Red Heart and the Great Barrier Reef",
     places: [
-      { id: "uluru-monolith", name: "Uluru Sunrise", image: "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=600&q=80", description: "Watch Uluru change colour from purple to orange to blazing red at sunrise — sacred Anangu site.", category: "UNESCO World Heritage", duration: "Morning" },
+      { id: "uluru-monolith", name: "Uluru Sunrise", image: "https://images.unsplash.com/photo-1529108190281-9a4f620bc2d8?auto=format&fit=crop&w=600&q=80", description: "Watch Uluru change colour from purple to orange to blazing red at sunrise — sacred Anangu site.", category: "UNESCO World Heritage", duration: "Morning" },
       { id: "great-barrier-reef", name: "Great Barrier Reef", image: "https://images.unsplash.com/photo-1583212292454-1fe6229603b7?auto=format&fit=crop&w=600&q=80", description: "The world's largest coral reef — UNESCO World Heritage site with 1,500 species of fish.", category: "Marine & UNESCO", duration: "Full Day" },
       { id: "kata-tjuta", name: "Kata Tjuta (The Olgas)", image: "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=600&q=80", description: "36 mysterious domed rock formations — equally spectacular to Uluru and far less visited.", category: "Nature", duration: "3 Hours" },
     ],
@@ -807,7 +807,7 @@ export const oceania = [
   },
   {
     id: "fiji", name: "Fiji", country: "Fiji", continent: "Oceania",
-    image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1200&q=80",
+    image: "/photos/monuriki-island.jpg",
     description: "333 islands of tropical paradise — coral reefs, remote beaches, village life, and the most genuinely welcoming people on earth.",
     bestTime: "May to October", currency: "FJD (FJ$)", tagline: "The Soft Coral Capital of the World",
     places: [
