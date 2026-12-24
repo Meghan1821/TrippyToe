@@ -154,7 +154,7 @@ export default function ItineraryDisplay({ itinerary, destination, selectedCurre
                             onViewAR(matchedPlace);
                           }}
                           aria-label={`View ${matchedPlace.name} in AR`}
-                          className="flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-cyan-200 bg-cyan-50 px-3 py-2 text-xs font-bold text-cyan-700 hover:border-cyan-400 hover:bg-cyan-100 transition-all flex-shrink-0 print:hidden"
+                          className="flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-cyan-200 bg-cyan-50 px-4 text-sm font-bold text-cyan-700 hover:border-cyan-400 hover:bg-cyan-100 transition-all flex-shrink-0 print:hidden"
                         >
                           <Scan className="h-4 w-4" /> View in AR
                         </a>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { X, RefreshCw, Info, ScanLine, Sparkles, Check, Play } from 'lucide-react';
+import { X, RefreshCw, Smartphone, Info, ScanLine, Sparkles, Check, Play } from 'lucide-react';
 import { sizedImage } from '../utils/image';
 
 // Helper to make a 3D box model face array
@@ -119,6 +119,28 @@ function rotatePoint(pt, rot) {
   return { x, y: pt.y * cosX - z * sinX, z: pt.y * sinX + z * cosX };
 }
 
+// How the phone is held, from the direction gravity pulls across the screen. The raw
+// beta/gamma angles jump around when a phone is upright, which is how AR is used.
+//   pitch: 0 lying flat, 90 upright · lean: tipped to the left (-) or right (+)
+function readTilt({ beta, gamma }) {
+  const rad = Math.PI / 180;
+  const b = beta * rad, g = gamma * rad;
+  const x = Math.cos(b) * Math.sin(g), y = -Math.sin(b), z = -Math.cos(b) * Math.cos(g);
+  const angle = (window.screen.orientation?.angle ?? window.orientation ?? 0) * rad;
+  const right = x * Math.cos(angle) - y * Math.sin(angle);
+  const up = x * Math.sin(angle) + y * Math.cos(angle);
+  return {
+    pitch: Math.atan2(-up, -z) / rad,
+    lean: Math.asin(Math.max(-1, Math.min(1, right))) / rad
+  };
+}
+
+// iPhones and iPads only report tilt after the user allows it from a tap. Chrome has the
+// same function but may report tilt without asking, so also check that none has arrived.
+const canAskForTilt = () =>
+  typeof window.DeviceOrientationEvent?.requestPermission === 'function' &&
+  window.matchMedia('(pointer: coarse)').matches;
+
 const CAMERA_MESSAGES = {
   denied: 'Camera access is blocked, so the model is shown without it. To use the camera, allow it in your browser settings and try again.',
   unavailable: 'No camera could be opened, so the model is shown without it.',
@@ -129,10 +151,12 @@ const CAMERA_MESSAGES = {
 export default function ARViewPage({ place, onExit }) {
   const placeId = place?.id;
   const [cameraError, setCameraError] = useState(null); // null or a CAMERA_MESSAGES key
+  const [showCameraNotice, setShowCameraNotice] = useState(true);
   const [cameraAttempt, setCameraAttempt] = useState(0);
   const [trackingState, setTrackingState] = useState('scanning'); // scanning -> locked -> active
   const [scanProgress, setScanProgress] = useState(0);
-  const [showInfo, setShowInfo] = useState(true);
+  // Phones start with the details closed, leaving the screen to the model
+  const [showInfo, setShowInfo] = useState(() => Math.min(window.innerWidth, window.innerHeight) >= 640);
 
   // 3D object transformation state
   const [rotation, setRotation] = useState({ x: -18, y: 35 });
@@ -140,6 +164,7 @@ export default function ARViewPage({ place, onExit }) {
 
   // Device orientation / gyroscope state
   const [hasTilt, setHasTilt] = useState(false); // some phones never report tilt
+  const [tiltAccess, setTiltAccess] = useState(() => canAskForTilt() ? 'ask' : 'granted'); // ask | granted | denied
 
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
@@ -149,7 +174,7 @@ export default function ARViewPage({ place, onExit }) {
   const animFrameIdRef = useRef(null);
 
   // Read by the render loop, which keeps running while these change many times a second
-  const gyroRef = useRef({ beta: 0, gamma: 0 });
+  const gyroRef = useRef(null);
   const viewRef = useRef({ rotation, scale });
   viewRef.current = { rotation, scale };
 
@@ -196,6 +221,7 @@ export default function ARViewPage({ place, onExit }) {
 
   const retryCamera = () => {
     setCameraError(null);
+    setShowCameraNotice(true);
     setCameraAttempt(n => n + 1);
   };
 
@@ -203,13 +229,22 @@ export default function ARViewPage({ place, onExit }) {
   useEffect(() => {
     const handleOrientation = (e) => {
       if (e.beta !== null && e.gamma !== null) {
-        gyroRef.current = { beta: e.beta, gamma: e.gamma };
+        gyroRef.current = readTilt(e);
         setHasTilt(true);
       }
     };
     window.addEventListener('deviceorientation', handleOrientation);
     return () => window.removeEventListener('deviceorientation', handleOrientation);
-  }, []);
+  }, [tiltAccess]); // listen again once access is granted
+
+  const askForTilt = async () => {
+    try {
+      const answer = await window.DeviceOrientationEvent.requestPermission();
+      setTiltAccess(answer === 'granted' ? 'granted' : 'denied');
+    } catch {
+      setTiltAccess('denied');
+    }
+  };
 
   // Scan progress simulator
   useEffect(() => {
@@ -244,9 +279,15 @@ export default function ARViewPage({ place, onExit }) {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
 
+    let width = 0, height = 0; // in CSS pixels
     const resize = () => {
-      canvas.width = canvas.parentElement.clientWidth;
-      canvas.height = canvas.parentElement.clientHeight;
+      width = canvas.parentElement.clientWidth;
+      height = canvas.parentElement.clientHeight;
+      // Draw at the screen's real resolution so edges stay sharp on phones
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
     window.addEventListener('resize', resize);
@@ -261,16 +302,15 @@ export default function ARViewPage({ place, onExit }) {
 
     const tick = () => {
       if (!ctx || !canvas) return;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.clearRect(0, 0, width, height);
 
       const { rotation, scale } = viewRef.current;
-      const gyroOffset = gyroRef.current;
+      const tilt = gyroRef.current;
 
-      // Combine user manual swipe drag rotation + gyroscope tilt shifts
-      // Centered at device beta=45deg tilt (standard viewing angle)
-      const betaOffset = gyroOffset.beta ? (gyroOffset.beta - 45) * 0.25 : 0;
-      const gammaOffset = gyroOffset.gamma ? gyroOffset.gamma * 0.25 : 0;
-      
+      // Combine the user's drag rotation with the phone's tilt, centred on holding it at 45°
+      const betaOffset = tilt ? (tilt.pitch - 45) * 0.25 : 0;
+      const gammaOffset = tilt ? tilt.lean * 0.25 : 0;
+
       const currentRotation = {
         x: rotation.x + Math.max(-25, Math.min(25, betaOffset)),
         y: rotation.y + Math.max(-25, Math.min(25, gammaOffset))
@@ -299,11 +339,11 @@ export default function ARViewPage({ place, onExit }) {
         const dist = 2.8 + avgZ; // Distance from camera perspective plane
         if (dist <= 0.1) return; // Clip behind camera
 
-        const fov = 420 * scale; // Zoom scaling factor
+        const fov = 420 * scale * Math.min(1, width / 390, height / 740); // Zoom, shrunk to fit small or sideways screens
         const screenPoints = rotatedPoints.map(pt => {
-          const screenX = (pt.x * fov) / dist + canvas.width / 2;
+          const screenX = (pt.x * fov) / dist + width / 2;
           // Invert Y coordinate for 2D canvas origin structure
-          const screenY = (pt.y * -fov) / dist + canvas.height / 2;
+          const screenY = (pt.y * -fov) / dist + height * 0.53; // most of a model is above its centre, so sit it a little low
           return { x: screenX, y: screenY };
         });
 
@@ -468,8 +508,8 @@ export default function ARViewPage({ place, onExit }) {
 
             <div className="text-center p-4">
               <ScanLine className="h-6 w-6 text-cyan-400 mx-auto mb-2 animate-bounce" />
-              <span className="text-[9px] font-bold tracking-widest text-cyan-400 uppercase block">Calibrating Floor Mesh</span>
-              <div className="text-[10px] text-slate-350 mt-1 font-semibold">{Math.min(scanProgress, 100)}%</div>
+              <span className="text-[11px] font-bold tracking-widest text-cyan-400 uppercase block">Calibrating Floor Mesh</span>
+              <div className="text-xs text-slate-200 mt-1 font-semibold">{Math.min(scanProgress, 100)}%</div>
             </div>
           </div>
         )}
@@ -478,16 +518,6 @@ export default function ARViewPage({ place, onExit }) {
         {trackingState === 'locked' && (
           <div className="bg-cyan-500/90 text-black px-6 py-2.5 rounded-full font-bold font-heading text-xs flex items-center gap-2 animate-pulse shadow-2xl">
             <Check className="h-3.5 w-3.5 stroke-[3px]" /> SURFACE LOCKED. PLACING HOLOGRAM...
-          </div>
-        )}
-
-        {/* Dynamic spatial 3D indicator helper */}
-        {trackingState === 'active' && (
-          <div className="absolute bottom-28 bg-slate-950/80 border border-white/10 px-4 py-1.5 rounded-full flex items-center gap-2 shadow-lg backdrop-blur-xs pointer-events-none">
-            <Sparkles className="h-3.5 w-3.5 text-cyan-400 animate-pulse" />
-            <span className="text-[9px] uppercase font-bold tracking-widest text-slate-300 font-heading">
-              Drag to Rotate • Pinch to Scale{hasTilt && ' • Tilt Phone'}
-            </span>
           </div>
         )}
       </div>
@@ -504,14 +534,14 @@ export default function ARViewPage({ place, onExit }) {
         <button
           onClick={onExit}
           aria-label="Close AR view"
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-black/60 border border-white/10 text-white hover:bg-slate-900 transition-colors pointer-events-auto"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-black/60 border border-white/10 text-white hover:bg-slate-900 transition-colors pointer-events-auto"
         >
           <X className="h-5 w-5" />
         </button>
 
         <div className="text-center">
           <h2 className="text-xs text-white font-extrabold font-heading tracking-wide uppercase">{place.name}</h2>
-          <span className="text-[9px] text-cyan-400 font-bold uppercase tracking-widest block">
+          <span className="text-[11px] text-cyan-400 font-bold uppercase tracking-widest block">
             {trackingState === 'scanning' ? 'Calibrating Floor Mesh' : trackingState === 'locked' ? 'Placing Asset' : '3D Model View'}
           </span>
         </div>
@@ -519,18 +549,21 @@ export default function ARViewPage({ place, onExit }) {
         <button
           onClick={handleRecalibrate}
           aria-label="Restart AR scan"
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-black/60 border border-white/10 text-white hover:bg-slate-900 transition-colors pointer-events-auto"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-black/60 border border-white/10 text-white hover:bg-slate-900 transition-colors pointer-events-auto"
         >
           <RefreshCw className="h-5 w-5" />
         </button>
       </div>
 
-      {cameraError && (
-        <div role="status" className="relative z-20 mx-4 mb-auto max-w-md self-center rounded-xl border border-white/10 bg-slate-950/85 p-3 text-center text-xs leading-relaxed text-slate-200">
+      {cameraError && showCameraNotice && (
+        <div role="status" className="relative z-20 mx-4 mb-auto max-w-md self-center rounded-xl border border-white/10 bg-slate-950/85 px-3 pt-3 pb-1 text-center text-xs leading-relaxed text-slate-200">
           {CAMERA_MESSAGES[cameraError]}
-          {cameraError !== 'unsupported' && (
-            <button onClick={retryCamera} className="ml-1.5 font-bold text-cyan-400 underline">Try again</button>
-          )}
+          <div className="flex justify-center gap-2 text-sm font-bold text-cyan-400">
+            {cameraError !== 'unsupported' && (
+              <button onClick={retryCamera} className="min-h-[44px] px-3 underline">Try again</button>
+            )}
+            <button onClick={() => setShowCameraNotice(false)} className="min-h-[44px] px-3 underline">Continue without camera</button>
+          </div>
         </div>
       )}
 
@@ -538,33 +571,58 @@ export default function ARViewPage({ place, onExit }) {
       <div className="relative z-20 w-full p-4 bg-gradient-to-t from-black/95 via-black/80 to-transparent border-t border-white/5 pointer-events-auto">
         <div className="max-w-md mx-auto">
           {showInfo && (
-            <div className="bg-slate-950/85 backdrop-blur-md border border-white/5 p-4 rounded-xl mb-3.5 animate-slide-up">
+            <div
+              className="max-h-[calc(100dvh-170px)] overflow-y-auto touch-pan-y bg-slate-950/85 backdrop-blur-md border border-white/5 p-4 rounded-xl mb-3.5 animate-slide-up"
+              onTouchMove={(e) => e.stopPropagation()} // scrolling the text shouldn't turn the model
+            >
               <div className="flex items-center justify-between mb-2">
-                <span className="badge-ar font-bold text-[9px]">Solid 3D Model</span>
-                <span className="text-[10px] text-slate-500">Scale factor: {scale.toFixed(1)}x</span>
+                <span className="badge-ar font-bold text-[11px]">Solid 3D Model</span>
+                <span className="text-[11px] text-slate-400">Scale factor: {scale.toFixed(1)}x</span>
               </div>
               <h3 className="text-sm font-extrabold text-white mb-1 font-heading">{place.name}</h3>
-              <p className="text-xs text-slate-350 leading-relaxed mb-2.5 font-medium">
+              <p className="text-sm text-slate-200 leading-relaxed mb-2.5 font-medium">
                 {place.description}
               </p>
-              <div className="text-[10px] text-slate-400 bg-slate-900/50 p-2.5 rounded border border-white/5 font-semibold">
+              <div className="text-xs text-slate-300 bg-slate-900/50 p-2.5 rounded border border-white/5 font-semibold">
                 💡 <span className="font-bold text-orange-400">Interaction:</span> Drag to rotate the model and pinch to resize it.{hasTilt && ' Tilt your phone to shift the angle.'}
               </div>
             </div>
           )}
 
+          {trackingState === 'active' && !showInfo && (
+            <p className="mx-auto mb-3 flex w-fit items-center gap-2 rounded-full border border-white/10 bg-slate-950/80 px-4 py-1.5 text-xs font-semibold text-slate-200">
+              <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
+              Drag to rotate • Pinch to resize{hasTilt && ' • Tilt phone'}
+            </p>
+          )}
+
+          {tiltAccess === 'denied' && !hasTilt && (
+            <p role="status" className="mb-3 text-center text-xs text-slate-300">
+              Tilt is off because motion access wasn’t allowed. Dragging still works.
+            </p>
+          )}
+
           <div className="flex gap-3">
             <button
               onClick={() => setShowInfo(!showInfo)}
-              className="flex-1 btn-secondary justify-center py-3 text-xs"
+              className="flex-1 btn-secondary justify-center min-h-[44px] !px-3 whitespace-nowrap text-sm"
             >
               <Info className="h-4 w-4" /> {showInfo ? 'Hide Details' : 'Show Details'}
             </button>
 
+            {trackingState === 'active' && tiltAccess === 'ask' && !hasTilt && (
+              <button
+                onClick={askForTilt}
+                className="flex-1 btn-primary justify-center min-h-[44px] !px-3 whitespace-nowrap text-sm font-bold"
+              >
+                <Smartphone className="h-4 w-4" /> Turn on tilt
+              </button>
+            )}
+
             {trackingState !== 'active' && (
               <button
                 onClick={() => setTrackingState('active')}
-                className="flex-1 btn-primary justify-center py-3 text-xs font-bold"
+                className="flex-1 btn-primary justify-center min-h-[44px] !px-3 whitespace-nowrap text-sm font-bold"
               >
                 <Play className="h-4 w-4 animate-pulse" /> Skip Calibration
               </button>
