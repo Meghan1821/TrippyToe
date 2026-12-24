@@ -20,6 +20,7 @@ import ARErrorBoundary     from './components/ARErrorBoundary';
 import { findDestinationById, findPlaceById } from './data';
 import { generateAIItinerary }       from './utils/aiPlanner';
 import { findOrGenerateDestination } from './utils/destinationGenerator';
+import { prefersCalm }               from './utils/screenTransition';
 import { sizedImage }                from './utils/image';
 import { conversionRates }          from './utils/currency';
 import { formatRange }               from './utils/dates';
@@ -41,9 +42,8 @@ const TRIP_SECTIONS = [
   { id: 'tips',          label: 'Tips' },
 ];
 
-const scrollToTop = () => window.scrollTo(0, 0);
 const scrollToSection = (id) => document.getElementById(id)?.scrollIntoView({
-  behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+  behavior: prefersCalm() ? 'auto' : 'smooth',
 });
 
 export default function App() {
@@ -143,8 +143,7 @@ export default function App() {
 
   const handleSearch = ({ destination, start = null, days, budgetTier, customBudget }) => {
     setBudgetUSD(customBudget ?? null);
-    setTrip({ ...destParams(destination), start, days, tier: budgetTier, excluded: [] });
-    scrollToTop();
+    setTrip({ ...destParams(destination), start, days, tier: budgetTier, excluded: [] }, { toTop: true });
   };
 
   const handleExploreById = (destId) => {
@@ -153,8 +152,7 @@ export default function App() {
   };
 
   const goHome = () => {
-    setTrip({});
-    scrollToTop();
+    setTrip({}, { toTop: true });
   };
 
   // Tweaks to the current trip replace the history entry instead of stacking up Back presses
@@ -213,8 +211,7 @@ export default function App() {
 
   const openSavedTrip = (saved) => {
     setIsSavedOpen(false);
-    setTrip(saved.params);
-    scrollToTop();
+    setTrip(saved.params, { toTop: true });
   };
 
   const arView = isAROpen && (
@@ -254,14 +251,14 @@ export default function App() {
       {activeDestination ? (
         <main className="flex-1">
           {/* ── Trip photo ── */}
-          <div className="relative bg-sea text-white print:bg-white print:text-ink">
+          <div data-stage className="relative overflow-hidden bg-sea text-white print:bg-white print:text-ink">
             <img
               key={activeDestination.image}
               src={sizedImage(activeDestination.image, 1800)}
               srcSet={[900, 1800].map(w => `${sizedImage(activeDestination.image, w)} ${w}w`).join(', ')}
               sizes="(max-width: 700px) 170vw, 100vw"
               alt=""
-              className="absolute inset-0 h-full w-full object-cover print:hidden"
+              className="sink absolute inset-0 h-full w-full object-cover print:hidden"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-sea-dark/80 via-sea-dark/40 to-transparent print:hidden" />
             <div className="absolute inset-0 bg-gradient-to-b from-sea-dark/60 via-transparent to-sea-dark/70 print:hidden" />
@@ -345,7 +342,7 @@ export default function App() {
         </main>
       ) : (
         <main className="flex-1">
-          <SearchHero onSearch={handleSearch} selectedCurrency={selectedCurrency} />
+          <SearchHero onSearch={handleSearch} selectedCurrency={selectedCurrency} paused={isCovered} />
           <PopularDestinations onExplore={handleExploreById} selectedCurrency={selectedCurrency} />
           <PlanFeatures />
           <DestinationGrid onSelect={(dest) => handleSearch({ destination: dest, days: 4, budgetTier: 'midRange' })} />

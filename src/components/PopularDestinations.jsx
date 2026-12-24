@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { convertAndFormat } from '../utils/currency';
 import { sizedImage } from '../utils/image';
+import { tilt } from '../utils/tilt';
 
 /* ── Hand-picked world-famous destinations ── */
 const POPULAR = [
@@ -27,7 +28,7 @@ export default function PopularDestinations({ onExplore, selectedCurrency }) {
 
   return (
     <section className="container pt-16 sm:pt-24">
-      <div className="mb-6 flex items-end justify-between gap-4">
+      <div className="mb-2 flex items-end justify-between gap-4">
         <h2 className="title-section">Popular right now</h2>
         <div className="hidden gap-2 sm:flex">
           <button onClick={() => scroll(-1)} aria-label="Show previous destinations" className="btn-icon border border-line-strong hover:bg-sea hover:text-white">
@@ -39,13 +40,17 @@ export default function PopularDestinations({ onExplore, selectedCurrency }) {
         </div>
       </div>
 
-      <div ref={rail} className="rail -mx-5 flex snap-x scroll-pl-5 gap-[18px] px-5 py-1 lg:mx-0 lg:scroll-pl-0 lg:px-0">
+      <div ref={rail} className="rail -mx-5 flex snap-x scroll-pl-5 gap-[18px] px-5 py-5 lg:mx-0 lg:scroll-pl-0 lg:px-0">
         {POPULAR.map(dest => (
           <button
             key={dest.id}
             onClick={() => onExplore(dest.id)}
-            className="group relative h-[400px] w-[270px] flex-none snap-start lg:w-[calc((100%-54px)/4)] overflow-hidden rounded-[18px] bg-sea text-left text-white"
+            data-card
+            {...tilt}
+            className="coverflow group h-[400px] w-[270px] flex-none snap-center text-left text-white lg:w-[calc((100%-54px)/4)] lg:snap-start"
           >
+            <span className="tilt relative block h-full rounded-[18px]">
+            <span data-card-photo className="absolute inset-0 overflow-hidden rounded-[18px] bg-sea">
             <img
               src={sizedImage(dest.image, 700)}
               alt=""
@@ -54,12 +59,15 @@ export default function PopularDestinations({ onExplore, selectedCurrency }) {
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <span className="absolute inset-0 bg-gradient-to-b from-transparent from-35% to-sea-dark/95" />
-            <span className="absolute inset-x-5 bottom-5 block">
+            <span className="tilt-shine" />
+            </span>
+            <span className="tilt-front absolute inset-x-5 bottom-5 block">
               <span className="block font-display text-[34px] leading-tight">{dest.name}</span>
               <span className="mt-1 block">{dest.tagline}</span>
               <span className="mt-3.5 block border-t border-white/40 pt-3 font-semibold">
                 From {convertAndFormat(dest.priceUSD, selectedCurrency)} a person
               </span>
+            </span>
             </span>
           </button>
         ))}

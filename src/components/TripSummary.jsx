@@ -20,7 +20,7 @@ export default function TripSummary({ destination, itinerary, trip, onChange, se
 
   return (
     <section className="container relative z-10 -mt-16 print:mt-6" aria-label="Trip summary">
-      <div className="ticket">
+      <div data-ticket className="ticket ticket-opens">
         <div className="grid min-w-0 flex-1 grid-cols-1 content-center gap-x-8 gap-y-5 p-6 sm:grid-cols-2 sm:p-7 print:hidden">
           <div className="sm:col-span-2">
             <TripDates start={start} days={days} onChange={(next) => onChange({ start: next })} />

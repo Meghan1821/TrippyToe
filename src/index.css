@@ -52,6 +52,37 @@
     @apply inline-flex items-center rounded-full bg-white px-3 py-1 text-sea;
   }
 
+  /* ─── Flat photo labels that follow the globe's landmarks ─── */
+  .globe-label { @apply pointer-events-none absolute left-0 top-0; }
+  .globe-label button {
+    @apply absolute bottom-2.5 left-0 flex min-h-[48px] items-center gap-2 whitespace-nowrap rounded-full bg-white py-1 pl-1.5 pr-4 font-bold text-ink shadow-ticket hover:text-ember;
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px) scale(0.7);
+    transform-origin: 50% 100%;
+    transition: opacity 0.3s, transform 0.4s cubic-bezier(0.34,1.4,0.64,1), color 0.15s;
+  }
+  .globe-label button::after {
+    content: '';
+    @apply absolute left-1/2 top-full -ml-1.5 border-x-[6px] border-t-[7px] border-x-transparent border-t-white;
+  }
+  .globe-label[data-on='true'] button { @apply pointer-events-auto; opacity: 1; transform: translateX(-50%); }
+
+  /* ─── Cards that lean towards the mouse, with their text floating in front ─── */
+  .tilt {
+    transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transform-style: preserve-3d;
+    transition: transform 0.35s ease-out, box-shadow 0.35s;
+  }
+  .tilt-front { transform: translateZ(46px) scale(0.95); transform-origin: 0 100%; }
+  .tilt-shine {
+    @apply pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: radial-gradient(circle at var(--shine-x, 50%) var(--shine-y, 50%), rgba(255,255,255,0.32), transparent 55%);
+  }
+  @media (hover: hover) {
+    .group:hover > .tilt { box-shadow: 0 26px 44px rgba(9,40,58,0.28); }
+    .group:hover .tilt-shine { opacity: 1; }
+  }
+
   /* ─── Sideways-scrolling rows ─── */
   .rail { overflow-x: auto; scrollbar-width: none; }
   .rail::-webkit-scrollbar { display: none; }
@@ -61,10 +92,27 @@
 @media print {
   .ticket { box-shadow: none; border: 1px solid #b9c9d0; }
   .ticket-stub { border: 0; border-radius: 22px; }
+  *, *::before, *::after { animation: none !important; }
   article { break-inside: avoid; }
 }
 
 /* ─── Animations ─── */
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes card-in {
+  from { transform: perspective(1100px) translateY(70px) rotateX(-24deg) scale(0.92); opacity: 0; }
+}
+@keyframes card-out {
+  to { transform: perspective(1100px) translateY(34px) rotateX(14deg) scale(0.95); opacity: 0; }
+}
+@keyframes day-next {
+  from { transform: perspective(1400px) translateX(44px) rotateY(-16deg); opacity: 0; }
+}
+@keyframes day-prev {
+  from { transform: perspective(1400px) translateX(-44px) rotateY(16deg); opacity: 0; }
+}
+@keyframes stub-down { from { transform: perspective(900px) rotateX(-92deg); } }
+@keyframes stub-side { from { transform: perspective(900px) rotateY(92deg); } }
+
 @keyframes slide-up {
   from { transform: translateY(20px); opacity: 0; }
 }
@@ -88,10 +136,88 @@
 
 .animate-slide-up     { animation: slide-up 0.45s cubic-bezier(0.16,1,0.3,1) backwards; }
 .animate-fade-in      { animation: fade-in 0.3s ease backwards; }
+.animate-fade-out     { animation: fade-out 0.2s ease forwards; }
+.animate-card-in      { animation: card-in 0.5s cubic-bezier(0.16,1,0.3,1) backwards; }
+.animate-card-out     { animation: card-out 0.2s ease-in forwards; }
+.animate-day-next     { animation: day-next 0.5s cubic-bezier(0.16,1,0.3,1) backwards; transform-origin: 0 200px; }
+.animate-day-prev     { animation: day-prev 0.5s cubic-bezier(0.16,1,0.3,1) backwards; transform-origin: 100% 200px; }
 .animate-scan         { animation: scanner-line 3s infinite ease-in-out; }
 .animate-splash-shade { animation: splash-shade 1.3s cubic-bezier(0.65,0,0.2,1) 0.25s backwards; }
 .animate-splash-drift { animation: splash-drift 4s ease-out both; }
 .animate-splash-route { animation: splash-route 1.6s ease-in-out 0.4s backwards; }
+
+/* A trip's ticket unfolds its stub along the perforation */
+.ticket-opens .ticket-stub { transform-origin: 50% 0; animation: stub-down 0.8s cubic-bezier(0.3,1.25,0.5,1) 0.3s backwards; }
+@media (min-width: 1024px) {
+  .ticket-opens .ticket-stub { transform-origin: 0 50%; animation-name: stub-side; }
+}
+
+/* ─── Depth while scrolling, where the browser can tie animations to the scroll position ─── */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes rise-in {
+      from { transform: perspective(1000px) translateY(50px) rotateX(26deg) scale(0.94); opacity: 0.2; }
+    }
+    /* The edge nearest the middle stays put, so neighbours still peek in */
+    @keyframes coverflow {
+      from { transform-origin: 0 50%; transform: perspective(900px) rotateY(-46deg) scale(0.92); }
+      50%  { transform-origin: 50% 50%; transform: perspective(900px); }
+      to   { transform-origin: 100% 50%; transform: perspective(900px) rotateY(46deg) scale(0.92); }
+    }
+    @keyframes sink { to { transform: translateY(22%) scale(1.08); } }
+
+    .rise-in {
+      transform-origin: 50% 100%;
+      animation: rise-in linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+    .sink {
+      animation: sink linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 700px;
+    }
+    @media (max-width: 1023px) {
+      .coverflow { animation: coverflow linear both; animation-timeline: view(inline); }
+    }
+  }
+}
+
+/* ─── Moving between screens (see utils/screenTransition.js) ─── */
+html[data-nav]:not([data-nav-card]) [data-nav-bar] { view-transition-name: nav-bar; }
+html[data-nav='trip']:not([data-nav-card]) [data-stage] { view-transition-name: stage; }
+html[data-nav='trip']:not([data-nav-card]) [data-ticket] { view-transition-name: ticket; }
+html[data-nav]::view-transition { background: #092c3e; }
+
+@keyframes nav-under { to { transform: scale(0.94); opacity: 0; } }
+@keyframes nav-up { from { transform: perspective(1400px) translateY(16vh) rotateX(-18deg); opacity: 0; } }
+@keyframes nav-turn-out { 75% { opacity: 1; } to { transform: perspective(1500px) translateX(18%) rotateY(-86deg); opacity: 0; } }
+@keyframes nav-turn-in { from { transform: scale(0.88); filter: brightness(0.6); } }
+@keyframes nav-circle { from { clip-path: circle(0 at var(--nav-x, 50%) var(--nav-y, 50%)); } to { clip-path: circle(150vmax at var(--nav-x, 50%) var(--nav-y, 50%)); } }
+
+html[data-nav]::view-transition-old(root), html[data-nav]::view-transition-new(root) { mix-blend-mode: normal; }
+
+html[data-nav='trip']::view-transition { background: #fff; }
+html[data-nav='trip']::view-transition-old(root) { animation: nav-under 0.35s ease-in both; }
+html[data-nav='trip']::view-transition-new(root) { animation: nav-up 0.75s cubic-bezier(0.16,1,0.3,1) both; }
+html[data-nav='trip']::view-transition-group(stage),
+html[data-nav='trip']::view-transition-group(ticket) { animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.6,0,0.1,1); }
+html[data-nav='trip']::view-transition-image-pair(stage) { overflow: hidden; }
+html[data-nav='trip']::view-transition-old(stage),
+html[data-nav='trip']::view-transition-new(stage) { height: 100%; object-fit: cover; animation-duration: 0.45s; }
+html[data-nav='trip']::view-transition-old(ticket),
+html[data-nav='trip']::view-transition-new(ticket) { height: 100%; object-fit: cover; object-position: 0 0; }
+
+/* Coming from a card, the ticket has nothing to grow from, so it rises into place */
+html[data-nav='trip']::view-transition-new(ticket):only-child { animation: nav-up 0.75s cubic-bezier(0.16,1,0.3,1) both; }
+
+html[data-nav='back']::view-transition-old(root) { z-index: 1; transform-origin: 100% 50%; animation: nav-turn-out 0.6s cubic-bezier(0.5,0,0.75,0.6) both; }
+html[data-nav='back']::view-transition-new(root) { animation: nav-turn-in 0.75s cubic-bezier(0.2,0.8,0.3,1) both; }
+
+html[data-nav='ar']::view-transition-old(root) { animation: none; }
+html[data-nav='ar']::view-transition-new(root) { animation: nav-circle 0.65s cubic-bezier(0.5,0,0.2,1) both; }
+html[data-nav='ar-close']::view-transition-old(root) { z-index: 1; animation: nav-circle 0.5s cubic-bezier(0.8,0,0.5,1) reverse both; }
+html[data-nav='ar-close']::view-transition-new(root) { animation: none; }
 
 /* ─── Reduced motion ─── */
 @media (prefers-reduced-motion: reduce) {

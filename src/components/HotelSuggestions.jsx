@@ -12,7 +12,7 @@ export default function HotelSuggestions({ destination, budgetTier, selectedCurr
 
       <div className="flex flex-col gap-4">
         {hotels.map((hotel) => (
-          <article key={hotel.name} className="overflow-hidden rounded-[18px] bg-sea text-white print:border print:border-line print:bg-white print:text-ink">
+          <article key={hotel.name} className="rise-in overflow-hidden rounded-[18px] bg-sea text-white print:border print:border-line print:bg-white print:text-ink">
             <img
               src={sizedImage(hotel.image, 800)}
               alt=""

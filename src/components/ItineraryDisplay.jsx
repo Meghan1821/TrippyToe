@@ -6,6 +6,11 @@ import DayWeather from './DayWeather';
 
 export default function ItineraryDisplay({ itinerary, destination, forecast, arUrlFor, onViewAR, actions }) {
   const [selectedDay, setSelectedDay] = useState(1);
+  const [turn, setTurn] = useState(''); // which way the day's plan swings in
+  const chooseDay = (day) => {
+    if (day !== activeDay) setTurn(day > activeDay ? 'animate-day-next' : 'animate-day-prev');
+    setSelectedDay(day);
+  };
 
   // If the trip gets shorter (or a new trip loads), never point at a day that no longer exists
   const activeDay = Math.min(selectedDay, itinerary.days.length);
@@ -23,7 +28,7 @@ export default function ItineraryDisplay({ itinerary, destination, forecast, arU
         {itinerary.days.map((day) => (
           <button
             key={day.dayNumber}
-            onClick={() => setSelectedDay(day.dayNumber)}
+            onClick={() => chooseDay(day.dayNumber)}
             aria-pressed={activeDay === day.dayNumber}
             className={`min-h-[52px] min-w-[112px] flex-1 whitespace-nowrap rounded-[14px] border px-3 py-2.5 leading-snug transition-colors ${
               activeDay === day.dayNumber
@@ -37,6 +42,7 @@ export default function ItineraryDisplay({ itinerary, destination, forecast, arU
         ))}
       </div>
 
+      <div key={activeDay} className={turn}>
       <div className="hidden pt-4 text-xl font-bold print:block">Day {activeDay}</div>
       <div className="mt-3">
         {currentDay.date && (
@@ -59,7 +65,7 @@ export default function ItineraryDisplay({ itinerary, destination, forecast, arU
 
               {place && (
                 <>
-                  <div className="relative mt-4 aspect-[16/9] overflow-hidden rounded-2xl bg-sea-pale">
+                  <div className="rise-in relative mt-4 aspect-[16/9] overflow-hidden rounded-2xl bg-sea-pale">
                     <img
                       src={sizedImage(place.image, 1000)}
                       alt={place.name}
@@ -91,6 +97,7 @@ export default function ItineraryDisplay({ itinerary, destination, forecast, arU
           </article>
         );
       })}
+      </div>
     </div>
   );
 }

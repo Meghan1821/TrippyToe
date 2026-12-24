@@ -29,7 +29,7 @@ Requires Node 18+.
 
 ## Tech stack
 
-React 18 · Vite 5 · Tailwind CSS 3 · lucide-react icons. No server of our own: everything runs in the browser. Saved trips live in `localStorage`, or in Firebase for people who sign in. Forecasts and place lookup come from [Open-Meteo](https://open-meteo.com/) (no key; the free service is for non-commercial use).
+React 18 · Vite 5 · Tailwind CSS 3 · lucide-react icons · three.js for the globe. No server of our own: everything runs in the browser. Saved trips live in `localStorage`, or in Firebase for people who sign in. Forecasts and place lookup come from [Open-Meteo](https://open-meteo.com/) (no key; the free service is for non-commercial use).
 
 ## Project structure
 
@@ -53,13 +53,16 @@ src/
 ├── utils/
 │   ├── aiPlanner.js            # Itinerary generator
 │   ├── destinationGenerator.js # Plans for places not in the catalogue
+│   ├── screenTransition.js     # Animated moves between home, trip and AR
+│   ├── tilt.js                 # Cards that lean towards the mouse
 │   ├── tiers.js                # Eco, Mid and Luxe travel styles
 │   ├── dates.js                # Calendar-day arithmetic + formatting
 │   ├── weather.js              # Open-Meteo client
 │   ├── currency.js             # Conversion + formatting
 │   └── image.js                # Picks photo URLs at the rendered size
+├── globe/                      # 3D globe (three.js, loaded after the page): scene + landmark models
 └── components/
-    ├── SplashLoader, Navbar, SearchHero
+    ├── SplashLoader, Navbar, SearchHero, HeroGlobe
     ├── PopularDestinations, PlanFeatures, DestinationGrid
     ├── TripSummary, TripDates, TierPicker, DayWeather
     ├── PlaceSelector, ItineraryDisplay, HotelSuggestions, TravelSuggestions
