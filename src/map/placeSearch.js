@@ -49,10 +49,12 @@ async function request(params) {
 
 function toPlace({ lat, lon, name, display_name: full, address = {} }) {
   const title = name || full.split(',')[0];
+  // Addresses have no name, and would read as a bare house number
+  const isAddress = !name && address.house_number && address.road;
   const town = address.city || address.town || address.village || address.county;
-  const parts = [address.road, address.suburb || address.neighbourhood, town, address.state, address.country];
+  const parts = [isAddress ? null : address.road, address.suburb || address.neighbourhood, town, address.state, address.country];
   return {
-    name: title,
+    name: isAddress ? `${address.house_number} ${address.road}` : title,
     address: [...new Set(parts)].filter(part => part && part !== title).join(', '),
     position: [Number(lat), Number(lon)],
   };
