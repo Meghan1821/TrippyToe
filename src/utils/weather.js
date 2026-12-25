@@ -40,11 +40,18 @@ async function getJSON(base, params) {
   }
 }
 
-/** Where a destination is: { latitude, longitude, label } */
-export async function locate({ id, name, country }) {
+/** Where a catalogue destination is: { latitude, longitude, label, country }. null for typed-in ones */
+export function knownLocation({ id, country }) {
   const known = destinationCoordinates[id];
-  if (known) return { latitude: known[0], longitude: known[1], label: known[2] };
+  return known ? { latitude: known[0], longitude: known[1], label: known[2], country } : null;
+}
 
+/** The same for any destination. Rejects when a typed-in one can't be found */
+export async function locate(destination) {
+  const known = knownLocation(destination);
+  if (known) return known;
+
+  const { name, country } = destination;
   // Typed-in places: "Hampi" or "Hampi, India". The generator fills in "Global Region"
   // when no country was typed, which the geocoder would treat as a (failing) filter.
   const query = country && country !== 'Global Region' ? `${name}, ${country}` : name;
@@ -55,6 +62,7 @@ export async function locate({ id, name, country }) {
     latitude: hit.latitude,
     longitude: hit.longitude,
     label: [...new Set([hit.name, hit.admin1, hit.country])].filter(Boolean).join(', '),
+    country: hit.country,
   };
 }
 

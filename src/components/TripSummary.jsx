@@ -1,65 +1,82 @@
 import React from 'react';
-import { Minus, Plus } from 'lucide-react';
 import { convertAndFormat } from '../utils/currency';
-import { MIN_DAYS, MAX_DAYS, clampDays } from '../utils/dates';
+import { MIN_DAYS, MAX_DAYS } from '../utils/dates';
+import { count, tripCosts } from '../utils/costs';
+import OriginPicker from './OriginPicker';
+import Stepper from './Stepper';
 import TierPicker from './TierPicker';
+import TravellersStepper from './TravellersStepper';
 import TripDates from './TripDates';
 
-/** The ticket under the trip photo: change dates, length and style, and see what it costs */
-export default function TripSummary({ destination, itinerary, trip, onChange, selectedCurrency, budgetUSD }) {
-  const { start, days, tier } = trip;
+/** What the total says about travel: its cost, or why it isn't in there */
+function travelLine({ status, from, ways }, way, money) {
+  if (status === 'idle') return ['Getting there', 'Add your starting city'];
+  if (status === 'loading') return [`From ${from.name} and back`, 'Working it out…'];
+  if (status === 'error') return [`From ${from.name} and back`, 'Not included'];
+  if (!ways.length) return ['Getting there', 'You’re already there'];
+  return [`From ${from.name} and back (${way.type.split(',')[0].toLowerCase()})`, money(way.groupUSD)];
+}
+
+/** The ticket under the trip photo: change the trip's details, and see what it costs */
+export default function TripSummary({ destination, trip, route, onChange, selectedCurrency, budgetUSD }) {
+  const { start, days, tier, origin, travellers } = trip;
   const money = (usd) => convertAndFormat(usd, selectedCurrency);
 
-  // Rough per-person trip total: daily spend from the planner + cheapest stay in the chosen tier
-  const tierHotels = destination.hotels?.[tier] || destination.hotels?.midRange || [];
-  const nightly = tierHotels.length ? Math.min(...tierHotels.map(h => h.pricePerNight)) : 0;
-  const nights = Math.max(days - 1, 1);
-  const totalUSD = itinerary.estimatedCost + nightly * nights;
+  const costs = tripCosts({
+    destination, days, budgetTier: tier, travellers, ways: route.ways,
+    // The place lookup knows the country of typed-in destinations
+    country: route.to?.country || destination.country,
+  });
+  const lines = [
+    travelLine(route, costs.way, money),
+    [`Stay (${count(costs.rooms, 'room')}, ${count(costs.nights, 'night')})`, money(costs.stay)],
+    ['Food, sights and getting around', money(costs.spend)],
+  ];
   const hasBudget = typeof budgetUSD === 'number' && budgetUSD > 0;
-  const spareUSD = budgetUSD - totalUSD;
+  const spareUSD = budgetUSD - costs.perPerson;
+  const each = travellers > 1 ? ' each' : '';
 
   return (
     <section className="container relative z-10 -mt-16 print:mt-6" aria-label="Trip summary">
       <div data-ticket className="ticket ticket-opens">
         <div className="grid min-w-0 flex-1 grid-cols-1 content-center gap-x-8 gap-y-5 p-6 sm:grid-cols-2 sm:p-7 print:hidden">
+          <OriginPicker value={origin} onChange={(next) => onChange({ origin: next })} />
+          <TripDates start={start} days={days} onChange={(next) => onChange({ start: next })} />
+          <TravellersStepper value={travellers} onChange={(next) => onChange({ travellers: next })} />
+          <Stepper
+            label="Length"
+            groupLabel="Trip length"
+            value={days}
+            min={MIN_DAYS}
+            max={MAX_DAYS}
+            text={count(days, 'day')}
+            less="One day fewer"
+            more="One day more"
+            onChange={(next) => onChange({ days: next })}
+          />
           <div className="sm:col-span-2">
-            <TripDates start={start} days={days} onChange={(next) => onChange({ start: next })} />
-          </div>
-          <div>
-            <div className="field-label mb-1.5">Length</div>
-            <div className="flex items-center justify-between rounded-xl border border-line-strong" role="group" aria-label="Trip length">
-              <button
-                onClick={() => onChange({ days: clampDays(days - 1) })}
-                disabled={days <= MIN_DAYS}
-                aria-label="One day fewer"
-                className="btn-icon hover:text-ember disabled:opacity-30"
-              ><Minus className="h-5 w-5" /></button>
-              <span className="font-semibold" aria-live="polite">{days} {days === 1 ? 'day' : 'days'}</span>
-              <button
-                onClick={() => onChange({ days: clampDays(days + 1) })}
-                disabled={days >= MAX_DAYS}
-                aria-label="One day more"
-                className="btn-icon hover:text-ember disabled:opacity-30"
-              ><Plus className="h-5 w-5" /></button>
-            </div>
-          </div>
-          <div>
             <div className="field-label mb-1.5">Travel style</div>
             <TierPicker value={tier} onChange={(next) => onChange({ tier: next })} />
           </div>
         </div>
 
-        <div className="ticket-stub text-[15px] text-[#5a4a44] lg:w-[330px]">
-          <div>Estimated total per person</div>
-          <div className="font-display text-[44px] leading-tight text-ink">{money(totalUSD)}</div>
-          <p className="mt-1">
-            {nights} {nights === 1 ? 'night' : 'nights'} from {money(nightly)} each, plus {money(itinerary.estimatedCost)} daily spend. Getting there is extra.
-          </p>
+        <div className="ticket-stub text-[15px] text-[#5a4a44] lg:w-[370px]">
+          <div>Estimated total for {count(travellers, 'person', 'people')}</div>
+          <div className="font-display text-[44px] leading-tight text-ink">{money(costs.total)}</div>
+          {travellers > 1 && <p className="font-bold text-ink">{money(costs.perPerson)} per person</p>}
+          <dl className="mt-3">
+            {lines.map(([label, amount]) => (
+              <div key={label} className="flex justify-between gap-4 border-t border-line-strong/60 py-2">
+                <dt>{label}</dt>
+                <dd className="text-right font-bold text-ink">{amount}</dd>
+              </div>
+            ))}
+          </dl>
           {hasBudget && (
             <p className={`mt-2 font-bold ${spareUSD >= 0 ? 'text-ink' : 'text-ember-dark'}`}>
               {spareUSD >= 0
-                ? `${money(spareUSD)} left from your ${money(budgetUSD)} budget`
-                : `${money(-spareUSD)} over your ${money(budgetUSD)} budget. Try fewer days or a lower style.`}
+                ? `${money(spareUSD)}${each} left from your ${money(budgetUSD)} budget`
+                : `${money(-spareUSD)}${each} over your ${money(budgetUSD)} budget. Try fewer days or a lower style.`}
             </p>
           )}
         </div>

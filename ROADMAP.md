@@ -12,8 +12,8 @@ Effort: 🟢 small (≤1 day) · 🟡 medium (2–5 days) · 🔴 large (1–3 w
 | # | Feature | Reference | Effort | Notes |
 |---|---------|-----------|--------|-------|
 | 1 | **Date picker instead of "number of days"** | MMT/Goibibo search bar | ✅ done | Pick from and to dates. Shows weekday names in the itinerary. Still open: season warnings ("Monsoon in Goa"). |
-| 2 | **Travellers & rooms selector** | MMT "Rooms & Guests" | 🟢 | Adults, children and rooms. Multiply costs and pick room types to match. |
-| 3 | **Origin city ("From")** | Every OTA | 🟢 | Needed for realistic transport prices (Delhi→Goa vs Mumbai→Goa). |
+| 2 | **Travellers & rooms selector** | MMT "Rooms & Guests" | 🟢 | ✅ Done for a number of travellers, two to a room. Still open: children's fares and choosing rooms. |
+| 3 | **Origin city ("From")** | Every OTA | 🟢 | ✅ Done. Transport prices are estimated from the distance. |
 | 4 | **Recent searches** | MMT, Goibibo home | 🟢 | Last 5 searches as chips under the search bar (localStorage). |
 | 5 | **Filters & sort on hotels** | MMT hotel listing | 🟡 | Price slider, star rating, amenities (pool, breakfast, free cancellation), sort by price or rating. |
 | 6 | **Drag-and-drop itinerary editing** | Wanderlog, TripIt | ✅ done | Drag stops within and between days, add your own stops, with a map pin, and notes. Edits live in the trip's link. |
