@@ -17,6 +17,7 @@ Requires Node 18+.
 
 - **Search & autocomplete** across the destination catalogue. Unknown places get a generated plan.
 - **Day-by-day itinerary** with morning, afternoon and evening activities. It recalculates when you toggle attractions, change the dates or number of days or switch budget tier.
+- **Editable plan**: drag stops within a day or to another day, change times, add your own stops and notes, remove what you don't want. Edits are kept in the link (`plan=…`, see `src/utils/planEdits.js`), so sharing and saved trips include them.
 - **Trip dates & weather**: pick from and to dates (1 to 14 days). Each day shows its weekday, date and forecast. Days more than about two weeks away show the destination's best season instead.
 - **Trip map**: each day's stops as numbered pins joined in visiting order, or the whole trip at once. Tiles come from OpenStreetMap, drawn with Leaflet. Pin positions are in `src/data/placeCoordinates.js`: add a line there when you add an attraction.
 - **Budget check**: estimated trip total (stay + daily spend) against the budget you entered, in your currency.
@@ -53,6 +54,7 @@ src/
 │   └── useLocalStorage.js      # Persisted state
 ├── utils/
 │   ├── aiPlanner.js            # Itinerary generator
+│   ├── planEdits.js            # Edited plans: changes, and reading/writing them in the link
 │   ├── destinationGenerator.js # Plans for places not in the catalogue
 │   ├── screenTransition.js     # Animated moves between home, trip and AR
 │   ├── tilt.js                 # Cards that lean towards the mouse
@@ -67,6 +69,7 @@ src/
     ├── PopularDestinations, PlanFeatures, DestinationGrid
     ├── TripSummary, TripDates, TierPicker, DayWeather
     ├── PlaceSelector, ItineraryDisplay, HotelSuggestions, TravelSuggestions
+    ├── PlanEditor, StopForm    # Editing the itinerary, loaded on demand
     ├── Modal, SettingsModal, SavedTripsModal, AccountModal
     └── ARViewPage, ARViewerModal, ARErrorBoundary   # /ar/:placeId, loaded on demand
 ```

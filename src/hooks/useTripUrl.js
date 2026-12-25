@@ -7,6 +7,7 @@ import { changeScreen } from '../utils/screenTransition';
  *   /?dest=france-paris&from=2027-01-04&days=4&tier=midRange
  *   /?q=Hampi&days=3&tier=budget          (free-text / generated destination)
  * `from` is optional: links without it open as undated plans.
+ * `plan` is only there once someone edits the itinerary (see utils/planEdits.js).
  * Trips survive refreshes, can be shared, and the Back button works.
  *
  * The AR view is a path in front of the same query string:
@@ -28,21 +29,35 @@ function readUrl() {
   const start = isValidISODate(p.get('from')) ? p.get('from') : null;
   const tier = TIERS.includes(p.get('tier')) ? p.get('tier') : 'midRange';
   const excluded = (p.get('skip') || '').split(',').filter(Boolean);
-  return { dest: p.get('dest'), q: p.get('q'), start, days, tier, excluded, arPlaceId: readArPlaceId() };
+  return { dest: p.get('dest'), q: p.get('q'), start, days, tier, excluded, plan: p.get('plan'), arPlaceId: readArPlaceId() };
 }
 
-export function buildTripUrl({ dest, q, start, days, tier, excluded = [] }) {
+export function buildTripUrl({ dest, q, start, days, tier, excluded = [], plan }) {
   const p = new URLSearchParams();
   if (dest) p.set('dest', dest);
   else if (q) p.set('q', q);
   if (dest || q) {
     if (start) p.set('from', start);
     p.set('days', String(days));
+    // Not last: it can end in a full stop, which chat apps cut off the end of a link
+    if (plan != null) p.set('plan', plan);
     p.set('tier', tier);
     if (excluded.length) p.set('skip', excluded.join(','));
   }
   const qs = p.toString();
   return qs ? `/?${qs}` : '/';
+}
+
+/**
+ * How a trip is recognised among the saved ones: by its link, or by a shortened form when
+ * edits make it longer than the 2000 characters firestore.rules allows.
+ */
+export function savedTripKey(trip) {
+  const url = buildTripUrl(trip);
+  if (url.length < 1900) return url;
+  let hash = 0;
+  for (let i = 0; i < url.length; i++) hash = (Math.imul(hash, 31) + url.charCodeAt(i)) | 0;
+  return `${url.slice(0, 1800)}#${url.length}.${hash >>> 0}`;
 }
 
 export function buildArUrl(placeId, trip) {

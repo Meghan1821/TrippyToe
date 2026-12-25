@@ -28,7 +28,7 @@ export default function SavedTripsModal({ trips, synced, onSignIn, onOpen, onRem
                   <span className="block truncate text-lg font-bold group-hover:text-ember">{name}</span>
                   <span className="block text-[15px] leading-snug text-muted">
                     {params.start && <>{formatRange(params.start, params.days)}<br /></>}
-                    {params.days} {params.days === 1 ? 'day' : 'days'} · {tierLabel(params.tier)}
+                    {params.days} {params.days === 1 ? 'day' : 'days'} · {tierLabel(params.tier)}{params.plan != null && ' · Edited'}
                   </span>
                 </span>
               </button>
