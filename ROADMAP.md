@@ -16,7 +16,7 @@ Effort: 🟢 small (≤1 day) · 🟡 medium (2–5 days) · 🔴 large (1–3 w
 | 3 | **Origin city ("From")** | Every OTA | 🟢 | ✅ Done. Transport prices are estimated from the distance. |
 | 4 | **Recent searches** | MMT, Goibibo home | 🟢 | Last 5 searches as chips under the search bar (localStorage). |
 | 5 | **Filters & sort on hotels** | MMT hotel listing | 🟡 | Price slider, star rating, amenities (pool, breakfast, free cancellation), sort by price or rating. |
-| 6 | **Drag-and-drop itinerary editing** | Wanderlog, TripIt | ✅ done | Drag stops within and between days, add your own stops and notes. Edits live in the trip's link. |
+| 6 | **Drag-and-drop itinerary editing** | Wanderlog, TripIt | ✅ done | Drag stops within and between days, add your own stops, with a map pin, and notes. Edits live in the trip's link. |
 | 7 | **Trip budget breakdown chart** | Goibibo "fare breakup" | 🟢 | Donut chart: stay, transport, food, activities. The budget-vs-estimate check is already in place. |
 | 8 | **Packing checklist** | TripIt, PackPoint | 🟢 | Generated from destination, season and trip length. Tick items off, saved locally. |
 | 9 | **Download itinerary as PDF** | MMT e-tickets | 🟢 | Print works now. A styled PDF (react-pdf) would look more professional. |

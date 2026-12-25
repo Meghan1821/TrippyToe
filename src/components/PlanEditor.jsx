@@ -6,7 +6,7 @@ import {
   SortableContext, arrayMove, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { GripVertical, Pencil, Plus, Trash2 } from 'lucide-react';
+import { GripVertical, MapPin, Pencil, Plus, Trash2 } from 'lucide-react';
 import { addStop, freeTime, moveStop, removeStop, updateStop } from '../utils/planEdits';
 import { toClock } from '../utils/clock';
 import { formatDay } from '../utils/dates';
@@ -16,7 +16,7 @@ import StopForm from './StopForm';
  * Every day in one list, so a stop can be dragged anywhere in the trip. Day headings are part
  * of the sortable list but can't be picked up: a stop belongs to the heading above it.
  */
-export default function PlanEditor({ plan, days, onEdit }) {
+export default function PlanEditor({ plan, days, destination, onEdit }) {
   const [form, setForm] = useState(null); // { day, index }, with no index for a new stop
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -66,7 +66,7 @@ export default function PlanEditor({ plan, days, onEdit }) {
 
   const isNew = form && form.index === undefined;
   const editing = form && (isNew
-    ? { kind: 'custom', time: freeTime(plan[form.day]), body: '', note: '' }
+    ? { kind: 'custom', time: freeTime(plan[form.day]), body: '', note: '', where: null }
     : plan[form.day][form.index]);
 
   const save = (day, stop) => {
@@ -111,6 +111,7 @@ export default function PlanEditor({ plan, days, onEdit }) {
           day={form.day}
           days={days}
           isNew={isNew}
+          destination={destination}
           onSave={save}
           onClose={() => setForm(null)}
         />
@@ -143,7 +144,7 @@ function StopRow({ id, activity, onChange, onRemove }) {
   const {
     attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging,
   } = useSortable({ id });
-  const { title, time, note, kind } = activity;
+  const { title, time, note, kind, where } = activity;
   const isVisit = kind === 'place' || kind === 'custom';
 
   return (
@@ -166,6 +167,11 @@ function StopRow({ id, activity, onChange, onRemove }) {
           <span className="whitespace-nowrap text-[15px] font-bold leading-6 text-ember-dark">{time}</span>
           <span className="min-w-0">
             <span className={`block break-words leading-6 group-hover:text-ember ${isVisit ? 'text-lg font-bold' : ''}`}>{title}</span>
+            {where && (
+              <span className="flex items-center gap-1 text-[15px] text-muted">
+                <MapPin className="h-4 w-4 flex-none" aria-hidden="true" /><span className="min-w-0 truncate">{where.name}</span>
+              </span>
+            )}
             {note && <span className="line-clamp-2 break-words text-[15px] text-muted">{note}</span>}
           </span>
         </span>

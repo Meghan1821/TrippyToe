@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import Modal from './Modal';
+import PlaceFinder from './PlaceFinder';
+import { usePlaceSearch } from '../hooks/usePlaceSearch';
 import { MAX_NOTE, MAX_TITLE } from '../utils/planEdits';
 import { formatDay } from '../utils/dates';
 
@@ -9,12 +11,14 @@ const fromField = (value) => {
   return h * 60 + m;
 };
 
-/** Add a stop, or change the time, day and note of one. Only your own stops can be renamed. */
-export default function StopForm({ stop, title, day, days, isNew, onSave, onClose }) {
+/** Add a stop, or change the time, day and note of one. Only your own stops have a name and place to set. */
+export default function StopForm({ stop, title, day, days, isNew, destination, onSave, onClose }) {
   const [name, setName] = useState(isNew ? '' : title);
   const [chosenDay, setChosenDay] = useState(day);
   const [time, setTime] = useState(toField(stop.time));
   const [note, setNote] = useState(stop.note);
+  const [where, setWhere] = useState(stop.where);
+  const search = usePlaceSearch(destination);
   const isOwn = stop.kind === 'custom';
 
   return (
@@ -26,7 +30,12 @@ export default function StopForm({ stop, title, day, days, isNew, onSave, onClos
             e.preventDefault();
             const body = isOwn ? name.trim() : stop.body;
             if (isOwn && !body) { setName(''); return; }
-            if (onSave(chosenDay, { ...stop, body, time: fromField(time), note: note.trim() })) close();
+            // They typed a place but never looked it up, so show what there is to pick first
+            if (isOwn && !where && search.text.trim() && ['idle', 'searching'].includes(search.status)) {
+              search.find();
+              return;
+            }
+            if (onSave(chosenDay, { ...stop, body, where, time: fromField(time), note: note.trim() })) close();
           }}
         >
           {isOwn && (
@@ -43,6 +52,7 @@ export default function StopForm({ stop, title, day, days, isNew, onSave, onClos
               />
             </label>
           )}
+          {isOwn && <PlaceFinder search={search} where={where} onPick={setWhere} />}
           <div className="grid grid-cols-2 gap-5">
             <label className="block min-w-0">
               <span className="field-label">Day</span>

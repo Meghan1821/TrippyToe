@@ -1,24 +1,35 @@
 import { placeCoordinates } from '../data/placeCoordinates';
 
 /**
- * The places one or more itinerary days visit, in order. A place that comes up again
- * (as a bonus stop) keeps its first visit.
+ * What one or more itinerary days visit, in order: the destination's places, and the stops
+ * people add themselves. A place that comes up again (as a bonus stop) keeps its first visit.
  */
 export function stopsFor(days, destination) {
   const seen = new Set();
-  return days.flatMap(day => day.activities
-    .filter(a => a.placeId && !seen.has(a.placeId) && seen.add(a.placeId))
-    .map(a => {
-      const [lat, lng, spot] = placeCoordinates[a.placeId] || [];
+  return days.flatMap(({ dayNumber, activities }) => activities.flatMap((a, index) => {
+    const visit = { day: dayNumber, time: a.time };
+    if (a.kind === 'custom') {
       return {
-        id: a.placeId,
-        name: destination.places.find(p => p.id === a.placeId)?.name || a.title,
-        day: day.dayNumber,
-        time: a.time,
-        position: lat === undefined ? null : [lat, lng],
-        spot,
+        ...visit,
+        id: `own-${dayNumber}-${index}`,
+        name: a.title,
+        isOwn: true,
+        position: a.where?.position ?? null,
+        spot: a.where?.name === a.title ? undefined : a.where?.name,
       };
-    }));
+    }
+    if (!a.placeId || seen.has(a.placeId)) return [];
+    seen.add(a.placeId);
+    const [lat, lng, spot] = placeCoordinates[a.placeId] || [];
+    return {
+      ...visit,
+      id: a.placeId,
+      name: destination.places.find(p => p.id === a.placeId)?.name || a.title,
+      isOwn: false,
+      position: lat === undefined ? null : [lat, lng],
+      spot,
+    };
+  }));
 }
 
 const rad = Math.PI / 180;

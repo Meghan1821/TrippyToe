@@ -16,6 +16,9 @@ export function destinationDirections({ id, name, country }) {
   return { to: town, url: directionsUrl([town, area].filter(Boolean).join(', ')) };
 }
 
+/** For the places people pick for their own stops: { name, position } */
+export const spotDirections = ({ name, position }) => ({ spot: name, url: directionsUrl(position.join(',')) });
+
 /**
  * Attractions go by position, since many names ("City Palace") exist in several cities.
  * null for places with no fixed spot, and for the generic ones of typed-in destinations.
