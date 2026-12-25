@@ -4,6 +4,8 @@ import { sizedImage } from '../utils/image';
 import { formatDay } from '../utils/dates';
 import DayWeather from './DayWeather';
 import TripMap from './TripMap';
+import DirectionsLink from './DirectionsLink';
+import { placeDirections } from '../utils/directions';
 import { findArModel } from '../data/arModels';
 
 export default function ItineraryDisplay({ itinerary, destination, forecast, arUrlFor, onViewAR, actions }) {
@@ -59,6 +61,7 @@ export default function ItineraryDisplay({ itinerary, destination, forecast, arU
         const place = activity.placeId
           ? destination.places.find(p => p.id === activity.placeId)
           : null;
+        const directions = place && placeDirections(place.id);
 
         return (
           <article key={activity.time} className="grid gap-x-5 gap-y-1 border-b border-line py-6 md:grid-cols-[96px_minmax(0,1fr)]">
@@ -95,6 +98,12 @@ export default function ItineraryDisplay({ itinerary, destination, forecast, arU
                   <p className="mt-3 text-[15px] text-muted">
                     {place.category} · {place.duration}{activity.isBonus && ' · Bonus stop, if you have time'}
                   </p>
+                  {directions && (
+                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 print:hidden">
+                      <DirectionsLink url={directions.url} to={directions.spot || place.name} className="px-5">Directions</DirectionsLink>
+                      {directions.spot && <span className="text-[15px] text-muted">Takes you to {directions.spot}</span>}
+                    </div>
+                  )}
                 </>
               )}
             </div>

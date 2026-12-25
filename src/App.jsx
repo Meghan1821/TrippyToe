@@ -16,12 +16,14 @@ import SavedTripsModal     from './components/SavedTripsModal';
 import AccountModal        from './components/AccountModal';
 import TripSummary         from './components/TripSummary';
 import ARErrorBoundary     from './components/ARErrorBoundary';
+import DirectionsLink      from './components/DirectionsLink';
 
 import { findDestinationById, findPlaceById } from './data';
 import { generateAIItinerary }       from './utils/aiPlanner';
 import { findOrGenerateDestination } from './utils/destinationGenerator';
 import { prefersCalm }               from './utils/screenTransition';
 import { sizedImage }                from './utils/image';
+import { destinationDirections }     from './utils/directions';
 import { conversionRates }          from './utils/currency';
 import { formatRange }               from './utils/dates';
 import { useLocalStorage }           from './hooks/useLocalStorage';
@@ -88,6 +90,7 @@ export default function App() {
     : null,
   [activeDestination, start, days, budgetTier, selectedPlaceIds]);
 
+  const directions = activeDestination && destinationDirections(activeDestination);
   const forecast = useForecast(activeDestination, start, days);
 
   /* ── AR view (/ar/:placeId) ── */
@@ -265,6 +268,7 @@ export default function App() {
             <div className="container relative pb-[104px] pt-[170px] sm:pt-[230px] print:py-4">
               <h1 className="text-balance font-display text-[clamp(52px,8vw,104px)] leading-none">{activeDestination.name}</h1>
               <p className="mt-4 max-w-[620px] text-lg leading-relaxed">{activeDestination.description}</p>
+              <DirectionsLink {...directions} className="mt-6 border-white">Directions to {directions.to}</DirectionsLink>
               {start && <p className="mt-2 hidden font-bold print:block">{formatRange(start, days)}</p>}
             </div>
           </div>
