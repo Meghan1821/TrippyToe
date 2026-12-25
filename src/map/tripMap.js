@@ -35,6 +35,7 @@ export function createTripMap(container) {
   return {
     /** stops: [{ id, name, detail, badge, position }]. `centre` is used when there are none. */
     show(stops, centre) {
+      map.invalidateSize({ animate: false }); // it may have been hidden until now
       layer.clearLayers();
       markers = new Map();
       const points = stops.map(s => s.position);

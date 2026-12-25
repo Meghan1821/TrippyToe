@@ -6,7 +6,7 @@ import DayWeather from './DayWeather';
 import TripMap from './TripMap';
 import TightPlan from './TightPlan';
 import DirectionsLink from './DirectionsLink';
-import { placeDirections } from '../utils/directions';
+import { placeDirections, spotDirections } from '../utils/directions';
 import { visitLength } from '../utils/pacing';
 import { findArModel } from '../data/arModels';
 
@@ -68,7 +68,7 @@ export default function ItineraryDisplay({ itinerary, plan, isEdited, onEdit, on
         <p className="max-w-[60ch] leading-relaxed text-muted print:hidden">
           Drag a stop by its handle to move it, even to another day. Tap a stop to change its time or add a note.
         </p>
-        <Editor plan={plan} days={itinerary.days} onEdit={onEdit} />
+        <Editor plan={plan} days={itinerary.days} destination={destination} onEdit={onEdit} />
         <div className="sticky bottom-0 z-10 -mx-5 flex items-center justify-between gap-4 border-t border-line bg-white px-5 py-3 print:hidden">
           <span className="text-[15px] text-muted">Changes are kept as you go.</span>
           <button onClick={() => setEditorStatus('closed')} className="btn-primary">Done</button>
@@ -129,7 +129,7 @@ export default function ItineraryDisplay({ itinerary, plan, isEdited, onEdit, on
         const place = activity.placeId
           ? destination.places.find(p => p.id === activity.placeId)
           : null;
-        const directions = place && placeDirections(place.id);
+        const directions = place ? placeDirections(place.id) : activity.where && spotDirections(activity.where);
 
         return (
           <article key={`${activity.time}-${i}`} className="grid gap-x-5 gap-y-1 border-b border-line py-6 md:grid-cols-[96px_minmax(0,1fr)]">
@@ -171,13 +171,13 @@ export default function ItineraryDisplay({ itinerary, plan, isEdited, onEdit, on
                   <p className="mt-3 text-[15px] text-muted">
                     {place.category} · {place.duration}{partOfStay(place)}{activity.isBonus && ' · Bonus stop, if you have time'}
                   </p>
-                  {directions && (
-                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 print:hidden">
-                      <DirectionsLink url={directions.url} to={directions.spot || place.name} className="px-5">Directions</DirectionsLink>
-                      {directions.spot && <span className="text-[15px] text-muted">Takes you to {directions.spot}</span>}
-                    </div>
-                  )}
                 </>
+              )}
+              {directions && (
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 print:hidden">
+                  <DirectionsLink url={directions.url} to={directions.spot || place.name} className="px-5">Directions</DirectionsLink>
+                  {directions.spot && <span className="min-w-0 break-words text-[15px] text-muted">Takes you to {directions.spot}</span>}
+                </div>
               )}
             </div>
           </article>
