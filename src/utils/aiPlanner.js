@@ -43,8 +43,6 @@ export function suggestion(kind, budgetTier) {
   }[kind];
 }
 
-const DAILY_SPEND_USD = { budget: 60, midRange: 180, luxury: 450 };
-
 // A quiet afternoon only suggests a second look at somewhere quick
 const LONGEST_BONUS = 180;
 
@@ -107,6 +105,5 @@ export function generateAIItinerary({ destination, startDate = null, days, budge
     days: itineraryDays,
     daysNeeded: trip.needed,
     budgetTier,
-    estimatedCost: days * (DAILY_SPEND_USD[budgetTier] || DAILY_SPEND_USD.midRange),
   };
 }
