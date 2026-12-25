@@ -1,4 +1,6 @@
+import { toClock, toMinutes } from './clock';
 import { addDays } from './dates';
+import { arrangeTrip, timeDay, visitLength } from './pacing';
 
 /**
  * AI Itinerary Planner Simulator
@@ -43,17 +45,12 @@ export function suggestion(kind, budgetTier) {
 
 const DAILY_SPEND_USD = { budget: 60, midRange: 180, luxury: 450 };
 
-// Visiting times either side of lunch, by number of stops in the day. No destination lists
-// more than 5 places; add a row here before one does, or its last stops have no time to go in.
-const VISIT_TIMES = {
-  3: { morning: ['10:00 am'], afternoon: ['3:00 pm', '5:15 pm'] },
-  4: { morning: ['9:30 am', '11:15 am'], afternoon: ['3:00 pm', '5:15 pm'] },
-  5: { morning: ['9:30 am', '11:15 am'], afternoon: ['2:15 pm', '4:00 pm', '5:45 pm'] },
-};
+// A quiet afternoon only suggests a second look at somewhere quick
+const LONGEST_BONUS = 180;
 
 const visit = (time, place, extra = {}) => ({
   kind: 'place',
-  time,
+  time: toClock(time),
   title: place.name,
   description: place.description,
   placeId: place.id,
@@ -69,60 +66,46 @@ export function generateAIItinerary({ destination, startDate = null, days, budge
     targetPlaces = allPlaces; // Fallback to all if user unchecked everything
   }
 
-  const placesPerDay = Math.ceil(targetPlaces.length / days);
-  const suggest = (time, kind) => ({ time, ...suggestion(kind, budgetTier) });
-  const itineraryDays = [];
+  const trip = arrangeTrip(targetPlaces, days);
+  const suggest = (time, kind) => ({ time: toClock(time), ...suggestion(kind, budgetTier) });
+  const quick = targetPlaces.filter((p) => {
+    const { minutes, when } = visitLength(p);
+    return when === 'day' && minutes <= LONGEST_BONUS;
+  });
 
-  for (let d = 1; d <= days; d++) {
-    const stops = targetPlaces.slice((d - 1) * placesPerDay, d * placesPerDay);
-    const date = startDate ? addDays(startDate, d - 1) : null;
-    const breakfast = suggest('8:30 am', 'breakfast');
-    const lunch = suggest('1:00 pm', 'lunch');
-    const dinner = suggest('7:30 pm', 'dinner');
+  const itineraryDays = trip.days.map((places, i) => {
+    const { stops, lunch, free } = timeDay(places);
+    const before = stops.filter(s => s.time < lunch);
+    const after = stops.filter(s => s.time > lunch);
+    const visits = (list) => list.map(({ time, place }) => visit(time, place));
 
-    // Short trips: more than two stops in a day, so every chosen place still gets a visit
-    if (stops.length > 2) {
-      const { morning, afternoon } = VISIT_TIMES[stops.length];
-      itineraryDays.push({
-        dayNumber: d,
-        date,
-        activities: [
-          breakfast,
-          ...morning.map((time, i) => visit(time, stops[i])),
-          lunch,
-          ...afternoon.map((time, i) => visit(time, stops[morning.length + i])),
-          dinner,
-        ],
-      });
-      continue;
-    }
+    // Quiet afternoons suggest another chosen place, never one from the same day
+    const others = quick.filter(p => !places.includes(p));
+    const bonus = others[(i + 1) % others.length];
+    const afternoon = free === null ? [] : [bonus
+      ? visit(free, bonus, { isBonus: true })
+      : suggest(Math.max(free, 930), 'market')];
+    const isMorningFree = !before.some(s => visitLength(s.place).when === 'day');
 
-    const [morning, afternoon] = stops;
-    // Quiet afternoons suggest another chosen place, never the one from that morning
-    const others = targetPlaces.filter(p => p !== morning);
-    const bonus = others[d % others.length];
-
-    itineraryDays.push({
-      dayNumber: d,
-      date,
-      activities: [
-        breakfast,
-        morning
-          ? visit('10:00 am', morning)
-          : suggest('10:00 am', 'wander'),
-        lunch,
-        afternoon
-          ? visit('3:00 pm', afternoon)
-          : bonus
-            ? visit('3:00 pm', bonus, { isBonus: true })
-            : suggest('3:30 pm', 'market'),
-        dinner,
-      ],
-    });
-  }
+    const activities = [
+      suggest(510, 'breakfast'),
+      ...visits(before),
+      ...(isMorningFree ? [suggest(600, 'wander')] : []),
+      suggest(lunch, 'lunch'),
+      ...afternoon,
+      suggest(1170, 'dinner'),
+      ...visits(after),
+    ];
+    return {
+      dayNumber: i + 1,
+      date: startDate ? addDays(startDate, i) : null,
+      activities: activities.sort((a, b) => toMinutes(a.time) - toMinutes(b.time)),
+    };
+  });
 
   return {
     days: itineraryDays,
+    daysNeeded: trip.needed,
     budgetTier,
     estimatedCost: days * (DAILY_SPEND_USD[budgetTier] || DAILY_SPEND_USD.midRange),
   };

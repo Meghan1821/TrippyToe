@@ -12,7 +12,9 @@
  *   <kind letter><time in base 36, 3 digits><body>*<note>
  */
 import { suggestion } from './aiPlanner';
+import { toClock, toMinutes } from './clock';
 import { addDays } from './dates';
+import { startTime, visitLength } from './pacing';
 
 const KINDS = { breakfast: 'b', lunch: 'l', dinner: 'd', wander: 'w', market: 'm', place: 'p', bonus: 'q', custom: 'c' };
 const KIND_OF = Object.fromEntries(Object.entries(KINDS).map(([kind, letter]) => [letter, kind]));
@@ -20,16 +22,6 @@ const KIND_OF = Object.fromEntries(Object.entries(KINDS).map(([kind, letter]) =>
 export const MAX_TITLE = 80;
 export const MAX_NOTE = 300;
 const LAST_MINUTE = 24 * 60 - 1;
-
-/* ── Times ── */
-
-export function toMinutes(clock) {
-  const [, h, m, half] = clock.match(/^(\d+):(\d+) (am|pm)$/);
-  return (Number(h) % 12 + (half === 'pm' ? 12 : 0)) * 60 + Number(m);
-}
-
-export const toClock = (minutes) =>
-  `${Math.floor(minutes / 60) % 12 || 12}:${String(minutes % 60).padStart(2, '0')} ${minutes < 720 ? 'am' : 'pm'}`;
 
 /* ── Reading and writing the link ── */
 
@@ -152,11 +144,28 @@ export const placesIn = (plan) =>
 export const dropPlace = (plan, placeId) =>
   plan.map(stops => stops.filter(s => s.kind !== 'place' || s.body !== placeId));
 
-/** Goes on the day with the fewest places and stops of their own. Returns [plan, day number] */
-export function addPlace(plan, placeId) {
-  const busy = plan.map(stops => stops.filter(s => s.kind === 'place' || s.kind === 'custom').length);
-  const day = busy.indexOf(Math.min(...busy));
-  return [addStop(plan, day, { kind: 'place', time: freeTime(plan[day]), body: placeId }), day + 1];
+const OWN_STOP = 120; // minutes to allow for a stop of their own
+
+/**
+ * Goes on the emptiest day, or the emptiest run of days for a place that takes several.
+ * Returns [plan, first day number, last day number].
+ */
+export function addPlace(plan, placeId, destination) {
+  const placeOf = (id) => destination.places.find(p => p.id === id);
+  const place = placeOf(placeId);
+  const busy = plan.map(stops => stops.reduce((sum, { kind, body, isBonus }) => {
+    if (kind === 'custom') return sum + OWN_STOP;
+    return kind === 'place' && !isBonus ? sum + visitLength(placeOf(body)).minutes : sum;
+  }, 0));
+  const length = Math.min(visitLength(place).days, plan.length);
+  const runs = busy.slice(length - 1).map((_, i) => busy.slice(i, i + length).reduce((a, b) => a + b));
+  const first = runs.indexOf(Math.min(...runs));
+
+  const next = plan.map((stops, i) => (i < first || i >= first + length ? stops : inTimeOrder([
+    ...stops,
+    { kind: 'place', time: startTime(place) ?? freeTime(stops), body: placeId, note: '', isBonus: false },
+  ])));
+  return [next, first + 1, first + length];
 }
 
 const OPEN_DAY = [['breakfast', 510], ['wander', 600], ['lunch', 780], ['market', 930], ['dinner', 1170]]

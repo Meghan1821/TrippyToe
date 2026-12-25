@@ -4,11 +4,13 @@ import { sizedImage } from '../utils/image';
 import { formatDay } from '../utils/dates';
 import DayWeather from './DayWeather';
 import TripMap from './TripMap';
+import TightPlan from './TightPlan';
 import DirectionsLink from './DirectionsLink';
 import { placeDirections } from '../utils/directions';
+import { visitLength } from '../utils/pacing';
 import { findArModel } from '../data/arModels';
 
-export default function ItineraryDisplay({ itinerary, plan, isEdited, onEdit, onReset, destination, forecast, arUrlFor, onViewAR, actions }) {
+export default function ItineraryDisplay({ itinerary, plan, isEdited, onEdit, onReset, onChangeDays, destination, forecast, arUrlFor, onViewAR, actions }) {
   const [selectedDay, setSelectedDay] = useState(1);
   const [turn, setTurn] = useState(''); // which way the day's plan swings in
   const chooseDay = (day) => {
@@ -38,6 +40,13 @@ export default function ItineraryDisplay({ itinerary, plan, isEdited, onEdit, on
   // If the trip gets shorter (or a new trip loads), never point at a day that no longer exists
   const activeDay = Math.min(selectedDay, itinerary.days.length);
   const currentDay = itinerary.days.find((d) => d.dayNumber === activeDay);
+
+  /** "Day 2 of 3" for a place that takes several days */
+  const partOfStay = (place) => {
+    if (visitLength(place).days === 1) return '';
+    const stay = itinerary.days.filter(d => d.activities.some(a => a.placeId === place.id && !a.isBonus));
+    return stay.length > 1 && stay.includes(currentDay) ? ` · Day ${stay.indexOf(currentDay) + 1} of ${stay.length} here` : '';
+  };
 
   const heading = (
     <div ref={top} className="mb-5 flex scroll-mt-20 flex-wrap items-center justify-between gap-x-4 gap-y-3">
@@ -71,6 +80,8 @@ export default function ItineraryDisplay({ itinerary, plan, isEdited, onEdit, on
   return (
     <div>
       {heading}
+
+      <TightPlan itinerary={itinerary} isEdited={isEdited} destination={destination} onChangeDays={onChangeDays} />
 
       {/* Day picker */}
       <div className="rail -mx-5 flex gap-2.5 px-5 py-1 print:hidden" role="group" aria-label="Choose a day">
@@ -158,7 +169,7 @@ export default function ItineraryDisplay({ itinerary, plan, isEdited, onEdit, on
                     )}
                   </div>
                   <p className="mt-3 text-[15px] text-muted">
-                    {place.category} · {place.duration}{activity.isBonus && ' · Bonus stop, if you have time'}
+                    {place.category} · {place.duration}{partOfStay(place)}{activity.isBonus && ' · Bonus stop, if you have time'}
                   </p>
                   {directions && (
                     <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 print:hidden">
