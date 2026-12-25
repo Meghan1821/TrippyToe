@@ -5,7 +5,7 @@ import { prefersCalm } from '../utils/screenTransition';
 
 const PLACES = ['paris', 'taj-mahal', 'egypt-cairo', 'uae-dubai', 'maldives', 'tokyo', 'new-york',
   'peru-machu-picchu', 'australia-sydney', 'brazil-rio', 'south-africa-cape-town'].map(findDestinationById);
-const LABEL = { width: 150, height: 74 }; // room each label needs, in pixels
+const LABEL = { width: 176, height: 74 }; // room the widest label needs, in pixels
 
 /**
  * 3D globe on a canvas that fills the hero, with flat photo labels on top of its landmarks.
@@ -116,7 +116,8 @@ const HeroGlobe = forwardRef(function HeroGlobe({ slot, paused, onPick }, ref) {
       {PLACES.map(place => (
         <div key={place.id} ref={(el) => { labels.current[place.id] = el; }} data-on="false" className="globe-label">
           <button type="button" tabIndex={-1} onClick={() => onPick(place)} aria-label={`Plan a trip to ${place.name}`}>
-            <img src={sizedImage(place.image, 120)} alt="" className="h-9 w-9 flex-none rounded-full bg-sea-pale object-cover" />
+            {/* max-w-none: Safari leaves an image with a percentage max-width out of the label's width */}
+            <img src={sizedImage(place.image, 120)} alt="" className="h-9 w-9 max-w-none flex-none rounded-full bg-sea-pale object-cover" />
             {place.name.replace(/ (\(|& ).*| City$/, '')}
           </button>
         </div>
