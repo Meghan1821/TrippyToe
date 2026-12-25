@@ -372,7 +372,6 @@ export default function App() {
 
           <TripSummary
             destination={activeDestination}
-            itinerary={itinerary}
             trip={trip}
             route={route}
             onChange={updateTrip}

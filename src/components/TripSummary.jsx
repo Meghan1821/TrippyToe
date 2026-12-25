@@ -18,12 +18,14 @@ function travelLine({ status, from, ways }, way, money) {
 }
 
 /** The ticket under the trip photo: change the trip's details, and see what it costs */
-export default function TripSummary({ destination, itinerary, trip, route, onChange, selectedCurrency, budgetUSD }) {
+export default function TripSummary({ destination, trip, route, onChange, selectedCurrency, budgetUSD }) {
   const { start, days, tier, origin, travellers } = trip;
   const money = (usd) => convertAndFormat(usd, selectedCurrency);
 
   const costs = tripCosts({
-    destination, days, budgetTier: tier, travellers, dailySpendUSD: itinerary.estimatedCost, ways: route.ways,
+    destination, days, budgetTier: tier, travellers, ways: route.ways,
+    // The place lookup knows the country of typed-in destinations
+    country: route.to?.country || destination.country,
   });
   const lines = [
     travelLine(route, costs.way, money),
