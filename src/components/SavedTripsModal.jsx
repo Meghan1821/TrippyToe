@@ -3,6 +3,8 @@ import { Heart, Trash2 } from 'lucide-react';
 import { sizedImage } from '../utils/image';
 import { formatRange } from '../utils/dates';
 import { tierLabel } from '../utils/tiers';
+import { findCity } from '../data/cities';
+import { count } from '../utils/costs';
 import Modal from './Modal';
 
 export default function SavedTripsModal({ trips, synced, onSignIn, onOpen, onRemove, onClose }) {
@@ -16,6 +18,7 @@ export default function SavedTripsModal({ trips, synced, onSignIn, onOpen, onRem
         <ul>
           {trips.map(trip => {
             const { url, name, image, params } = trip;
+            const from = findCity(params.origin);
             return (
             <li key={url} className="flex items-center gap-2 border-b border-line last:border-0">
               <button
@@ -28,7 +31,8 @@ export default function SavedTripsModal({ trips, synced, onSignIn, onOpen, onRem
                   <span className="block truncate text-lg font-bold group-hover:text-ember">{name}</span>
                   <span className="block text-[15px] leading-snug text-muted">
                     {params.start && <>{formatRange(params.start, params.days)}<br /></>}
-                    {params.days} {params.days === 1 ? 'day' : 'days'} · {tierLabel(params.tier)}{params.plan != null && ' · Edited'}
+                    {from && <>From {from.name}<br /></>}
+                    {count(params.days, 'day')}{params.travellers > 1 && ` · ${params.travellers} people`} · {tierLabel(params.tier)}{params.plan != null && ' · Edited'}
                   </span>
                 </span>
               </button>

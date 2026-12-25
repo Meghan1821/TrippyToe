@@ -20,8 +20,9 @@ Requires Node 18+.
 - **Editable plan**: drag stops within a day or to another day, change times, add your own stops and notes, remove what you don't want. Edits are kept in the link (`plan=…`, see `src/utils/planEdits.js`), so sharing and saved trips include them.
 - **Trip dates & weather**: pick from and to dates (1 to 14 days). Each day shows its weekday, date and forecast. Days more than about two weeks away show the destination's best season instead.
 - **Trip map**: each day's stops as numbered pins joined in visiting order, or the whole trip at once. Tiles come from OpenStreetMap, drawn with Leaflet. Pin positions are in `src/data/placeCoordinates.js`: add a line there when you add an attraction.
-- **Budget check**: estimated trip total (stay + daily spend) against the budget you entered, in your currency.
-- **Shareable links**: every plan lives in the URL (`/?dest=paris&from=2027-01-04&days=4&tier=midRange`; `from` is optional). Share opens the native share sheet on phones and copies the link on desktop. Back and Forward work.
+- **Starting city & travellers**: the total covers the whole group: getting there and back, rooms (two people to a room) and daily spend. Travel is estimated from the distance in `src/utils/travel.js`, with no fare service. Starting cities are listed in `src/data/cities.js`.
+- **Budget check**: estimated cost per person against the budget you entered, in your currency.
+- **Shareable links**: every plan lives in the URL (`/?dest=paris&origin=delhi&people=4&from=2027-01-04&days=4&tier=midRange`; `origin`, `people` and `from` are optional). Share opens the native share sheet on phones and copies the link on desktop. Back and Forward work.
 - **AR view**: "View in AR" on 14 famous landmarks opens `/ar/<place>` on a phone, or shows a QR code on a computer. Phones with ARCore or Quick Look can stand the 3D model on a real surface. Models are listed in `src/data/arModels.js`, with files in `public/models`.
 - **Saved trips**: heart a plan to keep it on this device, or sign in to have it on all of them.
 - **Accounts (optional)**: Google, or email and password. Includes password reset, email confirmation and account deletion. Firebase setup is below.
@@ -44,10 +45,12 @@ src/
 ├── data/
 │   ├── index.js                # Merged, de-duplicated catalogue + lookup helpers
 │   ├── coordinates.js          # Where to read the weather for each destination
+│   ├── cities.js               # Cities a trip can start from
 │   ├── destinations.js         # Hand-curated destinations
 │   └── allDestinations.js      # World database (by continent)
 ├── hooks/
 │   ├── useTripUrl.js           # Trip ⇄ URL query-string sync
+│   ├── useWaysThere.js         # Ways to get there from the starting city
 │   ├── useForecast.js          # Forecast for the open trip
 │   ├── useAccount.js           # Who is signed in
 │   ├── useSavedTrips.js        # Saved trips, on the device or in the account
@@ -61,6 +64,8 @@ src/
 │   ├── tiers.js                # Eco, Mid and Luxe travel styles
 │   ├── dates.js                # Calendar-day arithmetic + formatting
 │   ├── weather.js              # Open-Meteo client
+│   ├── travel.js               # Travel options and fares, estimated from distance
+│   ├── costs.js                # What the trip costs the group
 │   ├── currency.js             # Conversion + formatting
 │   └── image.js                # Picks photo URLs at the rendered size
 ├── globe/                      # 3D globe (three.js, loaded after the page): scene + landmark models
@@ -68,6 +73,7 @@ src/
     ├── SplashLoader, Navbar, SearchHero, HeroGlobe
     ├── PopularDestinations, PlanFeatures, DestinationGrid
     ├── TripSummary, TripDates, TierPicker, DayWeather
+    ├── OriginPicker, TravellersStepper, Stepper
     ├── PlaceSelector, ItineraryDisplay, HotelSuggestions, TravelSuggestions
     ├── PlanEditor, StopForm    # Editing the itinerary, loaded on demand
     ├── Modal, SettingsModal, SavedTripsModal, AccountModal

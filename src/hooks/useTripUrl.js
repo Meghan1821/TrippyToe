@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { clampDays, isValidISODate } from '../utils/dates';
+import { findCity } from '../data/cities';
+import { clampTravellers } from '../utils/costs';
 import { changeScreen } from '../utils/screenTransition';
 
 /**
@@ -7,6 +9,8 @@ import { changeScreen } from '../utils/screenTransition';
  *   /?dest=france-paris&from=2027-01-04&days=4&tier=midRange
  *   /?q=Hampi&days=3&tier=budget          (free-text / generated destination)
  * `from` is optional: links without it open as undated plans.
+ * `origin` (a city in data/cities.js) and `people` are optional too. Without them the trip is
+ * for one person and leaves out the cost of getting there.
  * `plan` is only there once someone edits the itinerary (see utils/planEdits.js).
  * Trips survive refreshes, can be shared, and the Back button works.
  *
@@ -29,14 +33,18 @@ function readUrl() {
   const start = isValidISODate(p.get('from')) ? p.get('from') : null;
   const tier = TIERS.includes(p.get('tier')) ? p.get('tier') : 'midRange';
   const excluded = (p.get('skip') || '').split(',').filter(Boolean);
-  return { dest: p.get('dest'), q: p.get('q'), start, days, tier, excluded, plan: p.get('plan'), arPlaceId: readArPlaceId() };
+  const origin = findCity(p.get('origin'))?.id ?? null;
+  const travellers = clampTravellers(parseInt(p.get('people'), 10) || 1);
+  return { dest: p.get('dest'), q: p.get('q'), origin, travellers, start, days, tier, excluded, plan: p.get('plan'), arPlaceId: readArPlaceId() };
 }
 
-export function buildTripUrl({ dest, q, start, days, tier, excluded = [], plan }) {
+export function buildTripUrl({ dest, q, origin, travellers, start, days, tier, excluded = [], plan }) {
   const p = new URLSearchParams();
   if (dest) p.set('dest', dest);
   else if (q) p.set('q', q);
   if (dest || q) {
+    if (origin) p.set('origin', origin);
+    if (travellers > 1) p.set('people', String(travellers));
     if (start) p.set('from', start);
     p.set('days', String(days));
     // Not last: it can end in a full stop, which chat apps cut off the end of a link

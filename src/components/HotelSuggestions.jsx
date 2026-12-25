@@ -2,9 +2,13 @@ import React from 'react';
 import { Star } from 'lucide-react';
 import { convertAndFormat } from '../utils/currency';
 import { sizedImage } from '../utils/image';
+import { count, nightsFor, roomsFor } from '../utils/costs';
 
-export default function HotelSuggestions({ destination, budgetTier, selectedCurrency }) {
+export default function HotelSuggestions({ destination, budgetTier, days, travellers, selectedCurrency }) {
   const hotels = destination.hotels[budgetTier] || destination.hotels.midRange;
+
+  const nights = nightsFor(days);
+  const rooms = roomsFor(travellers);
 
   return (
     <section id="stay" className="scroll-mt-20">
@@ -33,6 +37,11 @@ export default function HotelSuggestions({ destination, budgetTier, selectedCurr
                 {convertAndFormat(hotel.pricePerNight, selectedCurrency)}
                 <span className="text-base font-normal text-sea-pale print:text-muted"> a night</span>
               </p>
+              {nights * rooms > 1 && (
+                <p className="mt-1 text-sea-pale print:text-muted">
+                  {convertAndFormat(hotel.pricePerNight * nights * rooms, selectedCurrency)} for {count(rooms, 'room')}, {count(nights, 'night')}
+                </p>
+              )}
             </div>
           </article>
         ))}
