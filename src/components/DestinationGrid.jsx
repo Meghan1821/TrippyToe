@@ -2,6 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { allDestinations, CONTINENTS, isInContinent } from '../data';
 import { sizedImage } from '../utils/image';
 import { tilt } from '../utils/tilt';
+import { destinationDirections } from '../utils/directions';
+import DirectionsLink from './DirectionsLink';
 
 const PAGE_SIZE = 12;
 
@@ -37,7 +39,8 @@ export default function DestinationGrid({ onSelect }) {
 
       <div className="grid grid-cols-2 gap-x-3.5 gap-y-7 md:gap-x-6 md:gap-y-9 lg:grid-cols-3">
         {filtered.slice(0, visible).map((dest) => (
-          <button key={dest.id} data-card {...tilt} onClick={() => onSelect(dest)} className="rise-in group flex min-w-0 flex-col text-left">
+          <div key={dest.id} className="rise-in relative min-w-0">
+          <button data-card {...tilt} onClick={() => onSelect(dest)} className="group flex w-full min-w-0 flex-col text-left">
             <span data-card-photo className="tilt relative block aspect-[4/3] w-full overflow-hidden rounded-2xl bg-sea-pale">
               <img
                 src={sizedImage(dest.image, 700)}
@@ -53,6 +56,8 @@ export default function DestinationGrid({ onSelect }) {
               <span className="text-[15px] text-muted">{dest.country}</span>
             </span>
           </button>
+          <DirectionsLink {...destinationDirections(dest)} className="absolute right-2.5 top-2.5" />
+          </div>
         ))}
       </div>
 

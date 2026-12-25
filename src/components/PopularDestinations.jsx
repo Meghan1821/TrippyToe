@@ -3,6 +3,9 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { convertAndFormat } from '../utils/currency';
 import { sizedImage } from '../utils/image';
 import { tilt } from '../utils/tilt';
+import { findDestinationById } from '../data';
+import { destinationDirections } from '../utils/directions';
+import DirectionsLink from './DirectionsLink';
 
 /* ── Hand-picked world-famous destinations ── */
 const POPULAR = [
@@ -42,12 +45,12 @@ export default function PopularDestinations({ onExplore, selectedCurrency }) {
 
       <div ref={rail} className="rail -mx-5 flex snap-x scroll-pl-5 gap-[18px] px-5 py-5 lg:mx-0 lg:scroll-pl-0 lg:px-0">
         {POPULAR.map(dest => (
+          <div key={dest.id} className="coverflow relative h-[400px] w-[270px] flex-none snap-center lg:w-[calc((100%-54px)/4)] lg:snap-start">
           <button
-            key={dest.id}
             onClick={() => onExplore(dest.id)}
             data-card
             {...tilt}
-            className="coverflow group h-[400px] w-[270px] flex-none snap-center text-left text-white lg:w-[calc((100%-54px)/4)] lg:snap-start"
+            className="group h-full w-full text-left text-white"
           >
             <span className="tilt relative block h-full rounded-[18px]">
             <span data-card-photo className="absolute inset-0 overflow-hidden rounded-[18px] bg-sea">
@@ -70,6 +73,8 @@ export default function PopularDestinations({ onExplore, selectedCurrency }) {
             </span>
             </span>
           </button>
+          <DirectionsLink {...destinationDirections(findDestinationById(dest.id))} className="absolute right-3.5 top-3.5" />
+          </div>
         ))}
       </div>
     </section>
