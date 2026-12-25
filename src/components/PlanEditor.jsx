@@ -7,7 +7,8 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { GripVertical, Pencil, Plus, Trash2 } from 'lucide-react';
-import { addStop, freeTime, moveStop, removeStop, toClock, updateStop } from '../utils/planEdits';
+import { addStop, freeTime, moveStop, removeStop, updateStop } from '../utils/planEdits';
+import { toClock } from '../utils/clock';
 import { formatDay } from '../utils/dates';
 import StopForm from './StopForm';
 

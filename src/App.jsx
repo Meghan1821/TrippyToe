@@ -247,8 +247,8 @@ export default function App() {
       if (selectedPlaceIds.includes(placeId)) {
         handleEditPlan(dropPlace(plan, placeId), `${name} removed`);
       } else {
-        const [next, day] = addPlace(plan, placeId);
-        handleEditPlan(next, `${name} added to day ${day}`);
+        const [next, day, lastDay] = addPlace(plan, placeId, activeDestination);
+        handleEditPlan(next, `${name} added to ${day === lastDay ? 'day' : 'days'} ${day}${day === lastDay ? '' : ` to ${lastDay}`}`);
       }
       return;
     }
@@ -398,6 +398,7 @@ export default function App() {
                 isEdited={Boolean(plan)}
                 onEdit={handleEditPlan}
                 onReset={resetPlan}
+                onChangeDays={(next) => updateTrip({ days: next })}
                 itinerary={itinerary}
                 destination={activeDestination}
                 forecast={forecast}
