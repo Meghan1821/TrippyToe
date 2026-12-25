@@ -55,7 +55,7 @@
   /* ─── Flat photo labels that follow the globe's landmarks ─── */
   .globe-label { @apply pointer-events-none absolute left-0 top-0; }
   .globe-label button {
-    @apply absolute bottom-2.5 left-0 flex min-h-[48px] items-center gap-2 whitespace-nowrap rounded-full bg-white py-1 pl-1.5 pr-4 font-bold text-ink shadow-ticket hover:text-ember;
+    @apply absolute bottom-2.5 left-0 flex min-h-[48px] w-max items-center gap-2 whitespace-nowrap rounded-full bg-white py-1 pl-1.5 pr-4 font-bold text-ink shadow-ticket hover:text-ember;
     opacity: 0;
     transform: translateX(-50%) translateY(8px) scale(0.7);
     transform-origin: 50% 100%;
