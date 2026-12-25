@@ -35,6 +35,7 @@ export default function TripMap({ destination, days, activeDay }) {
       detail: `Day ${s.day}, ${s.time}${s.spot ? `. The pin is at ${s.spot}.` : ''}`,
     }));
   }, [isCatalogue, town, destination, stops, showTrip]);
+  const hasOwnStops = days.some(d => (showTrip || d.dayNumber === activeDay) && d.activities.some(a => a.kind === 'custom'));
   const unplaced = stops.filter(s => !s.position).map(s => s.name);
 
   useEffect(() => {
@@ -109,6 +110,7 @@ export default function TripMap({ destination, days, activeDay }) {
             {!isCatalogue && 'Exact stops are only mapped for destinations in our list, so this shows the area. '}
             {pins.length > 1 && `Lines show the order of stops, ${routeLength(pins.map(p => p.position))} in a straight line. The real journey will be longer. `}
             {unplaced.length > 0 && `${listNames(unplaced)} ${unplaced.length > 1 ? 'have' : 'has'} no single spot to pin. `}
+            {isCatalogue && hasOwnStops && 'Stops you added yourself aren’t on the map. '}
             <span className="hidden [@media(pointer:coarse)]:inline">Use two fingers to move the map.</span>
           </p>
         </>

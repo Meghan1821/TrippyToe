@@ -1,12 +1,12 @@
-import React, { useState } from 'react';
-import { Box } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Box, Pencil, RotateCcw } from 'lucide-react';
 import { sizedImage } from '../utils/image';
 import { formatDay } from '../utils/dates';
 import DayWeather from './DayWeather';
 import TripMap from './TripMap';
 import { findArModel } from '../data/arModels';
 
-export default function ItineraryDisplay({ itinerary, destination, forecast, arUrlFor, onViewAR, actions }) {
+export default function ItineraryDisplay({ itinerary, plan, isEdited, onEdit, onReset, destination, forecast, arUrlFor, onViewAR, actions }) {
   const [selectedDay, setSelectedDay] = useState(1);
   const [turn, setTurn] = useState(''); // which way the day's plan swings in
   const chooseDay = (day) => {
@@ -14,16 +14,61 @@ export default function ItineraryDisplay({ itinerary, destination, forecast, arU
     setSelectedDay(day);
   };
 
+  // The editor (and its drag and drop library) downloads when someone first asks for it
+  const [Editor, setEditor] = useState(null);
+  const [editorStatus, setEditorStatus] = useState('closed'); // closed, loading, open or failed
+  const top = useRef(null);
+  const isEditing = editorStatus === 'open';
+  const startEditing = () => {
+    setEditorStatus('loading');
+    import('./PlanEditor').then(
+      (module) => { setEditor(() => module.default); setEditorStatus('open'); },
+      () => setEditorStatus('failed'),
+    );
+  };
+  // The plan and the editor differ in length, so start each from its heading
+  const wasEditing = useRef(false);
+  useEffect(() => {
+    if (wasEditing.current !== isEditing) top.current.scrollIntoView();
+    wasEditing.current = isEditing;
+  }, [isEditing]);
+
   // If the trip gets shorter (or a new trip loads), never point at a day that no longer exists
   const activeDay = Math.min(selectedDay, itinerary.days.length);
   const currentDay = itinerary.days.find((d) => d.dayNumber === activeDay);
 
+  const heading = (
+    <div ref={top} className="mb-5 flex scroll-mt-20 flex-wrap items-center justify-between gap-x-4 gap-y-3">
+      <h2 className="title-section">{isEditing ? 'Edit your plan' : 'Day by day'}</h2>
+      {isEditing
+        ? isEdited && (
+          <button onClick={onReset} className="inline-flex min-h-[48px] items-center gap-2 font-bold hover:text-ember print:hidden">
+            <RotateCcw className="h-5 w-5" /> Start over
+          </button>
+        )
+        : actions}
+    </div>
+  );
+
+  if (isEditing) {
+    return (
+      <div>
+        {heading}
+        <p className="max-w-[60ch] leading-relaxed text-muted print:hidden">
+          Drag a stop by its handle to move it, even to another day. Tap a stop to change its time or add a note.
+        </p>
+        <Editor plan={plan} days={itinerary.days} onEdit={onEdit} />
+        <div className="sticky bottom-0 z-10 -mx-5 flex items-center justify-between gap-4 border-t border-line bg-white px-5 py-3 print:hidden">
+          <span className="text-[15px] text-muted">Changes are kept as you go.</span>
+          <button onClick={() => setEditorStatus('closed')} className="btn-primary">Done</button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-        <h2 className="title-section">Day by day</h2>
-        {actions}
-      </div>
+      {heading}
 
       {/* Day picker */}
       <div className="rail -mx-5 flex gap-2.5 px-5 py-1 print:hidden" role="group" aria-label="Choose a day">
@@ -54,18 +99,35 @@ export default function ItineraryDisplay({ itinerary, destination, forecast, arU
         )}
       </div>
 
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-line py-4 print:hidden">
+        <p className="text-muted">
+          {editorStatus === 'failed'
+            ? 'The editor couldn’t load. Check your connection and try again.'
+            : 'Move stops around, add your own and leave notes.'}
+        </p>
+        <button onClick={startEditing} disabled={editorStatus === 'loading'} className="btn-primary">
+          <Pencil className="h-[18px] w-[18px]" /> Edit plan
+        </button>
+      </div>
+
       {/* Timeline */}
-      {currentDay.activities.map((activity) => {
+      {currentDay.activities.length === 0 && <p className="py-8 text-muted">Nothing planned for this day yet.</p>}
+      {currentDay.activities.map((activity, i) => {
         const place = activity.placeId
           ? destination.places.find(p => p.id === activity.placeId)
           : null;
 
         return (
-          <article key={activity.time} className="grid gap-x-5 gap-y-1 border-b border-line py-6 md:grid-cols-[96px_minmax(0,1fr)]">
+          <article key={`${activity.time}-${i}`} className="grid gap-x-5 gap-y-1 border-b border-line py-6 md:grid-cols-[96px_minmax(0,1fr)]">
             <div className="whitespace-nowrap text-[17px] font-bold leading-8 text-ember-dark">{activity.time}</div>
             <div className="min-w-0">
-              <h3 className={place ? 'font-display text-[30px] leading-tight' : 'text-xl font-bold leading-8'}>{activity.title}</h3>
-              <p className="mt-1.5 max-w-[60ch] leading-relaxed text-muted">{activity.description}</p>
+              <h3 className={place || activity.kind === 'custom' ? 'break-words font-display text-[30px] leading-tight' : 'text-xl font-bold leading-8'}>{activity.title}</h3>
+              {activity.description && <p className="mt-1.5 max-w-[60ch] leading-relaxed text-muted">{activity.description}</p>}
+              {activity.note && (
+                <p className="mt-3 max-w-[60ch] whitespace-pre-line break-words rounded-xl bg-blush px-4 py-3 leading-relaxed">
+                  <span className="sr-only">Note: </span>{activity.note}
+                </p>
+              )}
 
               {place && (
                 <>

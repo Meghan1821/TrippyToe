@@ -19,6 +19,7 @@ import ARErrorBoundary     from './components/ARErrorBoundary';
 
 import { findDestinationById, findPlaceById } from './data';
 import { generateAIItinerary }       from './utils/aiPlanner';
+import { addPlace, daysFromPlan, dropPlace, fitDays, placesIn, planFromItinerary, readPlan, strandedStops, writePlan } from './utils/planEdits';
 import { findOrGenerateDestination } from './utils/destinationGenerator';
 import { prefersCalm }               from './utils/screenTransition';
 import { sizedImage }                from './utils/image';
@@ -28,7 +29,7 @@ import { useLocalStorage }           from './hooks/useLocalStorage';
 import { useAccount }                from './hooks/useAccount';
 import { useSavedTrips }             from './hooks/useSavedTrips';
 import { useForecast }               from './hooks/useForecast';
-import { useTripUrl, buildTripUrl, buildArUrl } from './hooks/useTripUrl';
+import { useTripUrl, buildTripUrl, buildArUrl, savedTripKey } from './hooks/useTripUrl';
 
 // Loaded on demand so AR (and the QR library) stays out of the main bundle
 const ARViewPage    = lazy(() => import('./components/ARViewPage'));
@@ -41,6 +42,9 @@ const TRIP_SECTIONS = [
   { id: 'getting-there', label: 'Getting there' },
   { id: 'tips',          label: 'Tips' },
 ];
+
+// Browsers and chat apps cope with links this long. Longer ones start to break.
+const MAX_LINK = 6000;
 
 const scrollToSection = (id) => document.getElementById(id)?.scrollIntoView({
   behavior: prefersCalm() ? 'auto' : 'smooth',
@@ -77,16 +81,26 @@ export default function App() {
     return null;
   }, [trip.dest, trip.q]);
 
+  // Set once the itinerary has been edited. Until then it is worked out from the trip's details.
+  const plan = useMemo(() => activeDestination && trip.plan != null
+    ? readPlan(trip.plan, activeDestination, days)
+    : null,
+  [activeDestination, trip.plan, days]);
+
   const selectedPlaceIds = useMemo(() => {
     if (!activeDestination) return [];
+    if (plan) return placesIn(plan);
     const excluded = new Set(excludedKey.split(',').filter(Boolean));
     return activeDestination.places.map(p => p.id).filter(id => !excluded.has(id));
-  }, [activeDestination, excludedKey]);
+  }, [activeDestination, excludedKey, plan]);
 
-  const itinerary = useMemo(() => activeDestination
-    ? generateAIItinerary({ destination: activeDestination, startDate: start, days, budgetTier, selectedPlaceIds })
-    : null,
-  [activeDestination, start, days, budgetTier, selectedPlaceIds]);
+  const itinerary = useMemo(() => {
+    if (!activeDestination) return null;
+    const suggested = generateAIItinerary({ destination: activeDestination, startDate: start, days, budgetTier, selectedPlaceIds });
+    return plan
+      ? { ...suggested, days: daysFromPlan(plan, { destination: activeDestination, startDate: start, budgetTier }) }
+      : suggested;
+  }, [activeDestination, start, days, budgetTier, selectedPlaceIds, plan]);
 
   const forecast = useForecast(activeDestination, start, days);
 
@@ -131,10 +145,10 @@ export default function App() {
       : 'TrippyToe - Smart Travel Planner & Day-by-Day Itineraries';
   }, [activeDestination, days, isAROpen, arPlace]);
 
-  const showToast = (msg) => {
+  const showToast = (text, onUndo = null) => {
     clearTimeout(toastTimer.current);
-    setToast(msg);
-    toastTimer.current = setTimeout(() => setToast(null), 2500);
+    setToast({ text, onUndo });
+    toastTimer.current = setTimeout(() => setToast(null), onUndo ? 7000 : 2500);
   };
 
   /* ── Navigation ── */
@@ -156,9 +170,70 @@ export default function App() {
   };
 
   // Tweaks to the current trip replace the history entry instead of stacking up Back presses
-  const updateTrip = (changes) => setTrip({ ...trip, ...changes }, { replace: true });
+  const updateTrip = (changes) => {
+    if (plan && changes.days && changes.days !== days) {
+      const moved = strandedStops(plan, changes.days).length > 0;
+      if (editPlan(fitDays(plan, changes.days), { days: changes.days }) && moved) {
+        showToast(`Stops from the days you removed are now on day ${changes.days}`, undoTo(trip));
+      }
+      return;
+    }
+    if (plan) replaceTrip({ ...trip, ...changes });
+    else setTrip({ ...trip, ...changes }, { replace: true });
+  };
+
+  /* ── Editing the itinerary ── */
+
+  // A saved trip follows its edits, so nobody has to remember to save again
+  const replaceTrip = (next) => {
+    const from = savedTripKey(latestTrip.current);
+    const to = savedTripKey(next);
+    if (from !== to && savedTrips.some(t => t.url === from)) {
+      addSavedTrip(savedEntry(next));
+      removeSaved(from);
+    }
+    setTrip(next, { replace: true });
+  };
+
+  const undoTo = (before) => () => {
+    setToast(null);
+    // Only while that trip is still open
+    if (latestTrip.current.dest === before.dest && latestTrip.current.q === before.q) latestReplace.current(before);
+  };
+
+  /** Returns false, and changes nothing, when the edits no longer fit in a link */
+  const editPlan = (nextPlan, changes = {}) => {
+    const next = { ...trip, ...changes, plan: writePlan(nextPlan), excluded: [] };
+    if (buildTripUrl(next).length > MAX_LINK) {
+      showToast('This plan is full. Shorten a note or remove a stop first');
+      return false;
+    }
+    replaceTrip(next);
+    return true;
+  };
+
+  const handleEditPlan = (nextPlan, message) => {
+    const done = editPlan(nextPlan);
+    if (done && message) showToast(message, undoTo(trip));
+    return done;
+  };
+
+  const resetPlan = () => {
+    replaceTrip({ ...trip, plan: null });
+    showToast('Back to the suggested plan', undoTo(trip));
+  };
 
   const handleTogglePlace = (placeId) => {
+    if (plan) {
+      const { name } = activeDestination.places.find(p => p.id === placeId);
+      if (selectedPlaceIds.includes(placeId)) {
+        handleEditPlan(dropPlace(plan, placeId), `${name} removed`);
+      } else {
+        const [next, day] = addPlace(plan, placeId);
+        handleEditPlan(next, `${name} added to day ${day}`);
+      }
+      return;
+    }
     const excluded = trip.excluded.includes(placeId)
       ? trip.excluded.filter(id => id !== placeId)
       : [...trip.excluded, placeId];
@@ -166,8 +241,21 @@ export default function App() {
   };
 
   /* ── Share / Save ── */
-  const currentUrl = buildTripUrl(trip);
-  const isSaved = savedTrips.some(t => t.url === currentUrl);
+  const currentKey = savedTripKey(trip);
+  const isSaved = savedTrips.some(t => t.url === currentKey);
+  const savedEntry = (saved) => ({
+    url: savedTripKey(saved),
+    name: activeDestination.name,
+    image: activeDestination.image,
+    params: { ...saved },
+    savedAt: Date.now(),
+  });
+
+  // An Undo button can be pressed several edits after it was made
+  const latestTrip = useRef(trip);
+  latestTrip.current = trip;
+  const latestReplace = useRef(replaceTrip);
+  latestReplace.current = replaceTrip;
 
   const handleShare = async () => {
     const url = window.location.href;
@@ -189,16 +277,10 @@ export default function App() {
 
   const toggleSave = () => {
     if (isSaved) {
-      removeSaved(currentUrl);
+      removeSaved(currentKey);
       showToast('Removed from saved trips');
     } else {
-      addSavedTrip({
-        url: currentUrl,
-        name: activeDestination.name,
-        image: activeDestination.image,
-        params: { ...trip },
-        savedAt: Date.now(),
-      });
+      addSavedTrip(savedEntry(trip));
       showToast('Trip saved');
     }
   };
@@ -292,13 +374,18 @@ export default function App() {
           <div className="container grid gap-14 pb-20 pt-9 lg:grid-cols-[minmax(0,1fr)_350px] lg:pt-16">
             <div id="plan" className="min-w-0 scroll-mt-20">
               <ItineraryDisplay
+                key={activeDestination.id}
+                plan={plan || planFromItinerary(itinerary)}
+                isEdited={Boolean(plan)}
+                onEdit={handleEditPlan}
+                onReset={resetPlan}
                 itinerary={itinerary}
                 destination={activeDestination}
                 forecast={forecast}
                 arUrlFor={(place) => buildArUrl(place.id, trip)}
                 onViewAR={handleViewAR}
                 actions={
-                  <div className="flex gap-2 print:hidden">
+                  <div className="flex flex-wrap gap-2 print:hidden">
                     <button
                       onClick={toggleSave}
                       aria-pressed={isSaved}
@@ -388,7 +475,8 @@ export default function App() {
           <Suspense fallback={null}>
             <ARViewerModal
               place={qrPlace}
-              arUrl={window.location.origin + buildArUrl(qrPlace.id, trip)}
+              // Edits can make the link too long to scan. AR works without the trip behind it.
+              arUrl={window.location.origin + buildArUrl(qrPlace.id, plan ? {} : trip)}
               onClose={() => setQrPlace(null)}
               onLaunchAR={openAR}
             />
@@ -399,9 +487,15 @@ export default function App() {
       {toast && (
         <div
           role="status"
-          className="fixed bottom-6 left-1/2 z-50 flex w-max max-w-[calc(100vw-32px)] -translate-x-1/2 animate-fade-in items-center gap-2 rounded-full bg-sea-dark px-5 py-3 font-semibold text-white shadow-ticket print:hidden"
+          // One with Undo stays up long enough to get in the way of a pop-up, so it goes underneath
+          className={`fixed bottom-24 left-1/2 flex w-max max-w-[calc(100vw-32px)] -translate-x-1/2 animate-fade-in items-center gap-2 rounded-full bg-sea-dark px-5 py-3 font-semibold text-white shadow-ticket print:hidden ${toast.onUndo ? 'z-40' : 'z-50'}`}
         >
-          <Check className="h-4 w-4 flex-none text-apricot" /> {toast}
+          <Check className="h-4 w-4 flex-none text-apricot" /> {toast.text}
+          {toast.onUndo && (
+            <button onClick={toast.onUndo} className="-my-2 -mr-2 min-h-[44px] flex-none rounded-full px-3 font-bold text-apricot underline hover:text-white focus-visible:outline-white">
+              Undo
+            </button>
+          )}
         </div>
       )}
     </div>
