@@ -6,7 +6,9 @@ import { conversionRates } from '../utils/currency';
 import { sizedImage } from '../utils/image';
 import { MAX_DAYS, addDays, daysBetween, formatRange, isValidISODate, todayISO } from '../utils/dates';
 import HeroGlobe from './HeroGlobe';
+import OriginPicker from './OriginPicker';
 import TierPicker from './TierPicker';
+import TravellersStepper from './TravellersStepper';
 
 const HERO_PHOTO = 'https://images.unsplash.com/photo-1501630834273-4b5604d2ee31?auto=format&fit=crop&q=72';
 
@@ -15,8 +17,10 @@ const DEFAULT_DAYS = 4;
 const DEFAULT_LEAD_DAYS = 7; // the form opens on a trip starting a week from today
 const TIER_DEFAULT_BUDGET_USD = { budget: 700, midRange: 1800, luxury: 4000 };
 
-export default function SearchHero({ onSearch, selectedCurrency = 'USD', paused }) {
+export default function SearchHero({ onSearch, selectedCurrency = 'USD', origin: lastOrigin, travellers: lastTravellers, paused }) {
   const [searchQuery, setSearchQuery] = useState('');
+  const [origin, setOrigin] = useState(lastOrigin);
+  const [travellers, setTravellers] = useState(lastTravellers);
   const today = todayISO();
   const [from, setFrom] = useState(() => addDays(today, DEFAULT_LEAD_DAYS));
   const [to, setTo] = useState(() => addDays(today, DEFAULT_LEAD_DAYS + DEFAULT_DAYS - 1));
@@ -70,7 +74,7 @@ export default function SearchHero({ onSearch, selectedCurrency = 'USD', paused 
     if (flying) return;
     setFlying(true);
     await globe.current?.flyTo(destination.id);
-    onSearch({ destination, start: fromOk ? from : today, days, budgetTier, customBudget });
+    onSearch({ destination, origin, travellers, start: fromOk ? from : today, days, budgetTier, customBudget });
     setFlying(false);
   };
 
@@ -81,9 +85,9 @@ export default function SearchHero({ onSearch, selectedCurrency = 'USD', paused 
   };
 
   const dateFields = [
-    { label: 'From', ref: fromRef, value: from, onChange: handleFrom, min: today },
+    { label: 'Start date', ref: fromRef, value: from, onChange: handleFrom, min: today },
     {
-      label: 'To', ref: toRef, value: to, onChange: handleTo,
+      label: 'End date', ref: toRef, value: to, onChange: handleTo,
       min: fromOk ? from : today,
       max: fromOk ? addDays(from, MAX_DAYS - 1) : undefined,
     },
@@ -166,6 +170,10 @@ export default function SearchHero({ onSearch, selectedCurrency = 'USD', paused 
               )}
             </div>
 
+            <div className="col-span-2">
+              <OriginPicker value={origin} onChange={setOrigin} />
+            </div>
+
             {/* Dates */}
             {dateFields.map(({ label, onChange, ...field }) => (
               <label key={label} className="field-label block min-w-0 max-[359px]:col-span-2">
@@ -174,12 +182,16 @@ export default function SearchHero({ onSearch, selectedCurrency = 'USD', paused 
                   type="date"
                   {...field}
                   onChange={(e) => onChange(e.target.value)}
-                  aria-label={label === 'From' ? 'Trip start date' : 'Trip end date'}
+                  aria-label={`Trip ${label.toLowerCase()}`}
                   className="field text-base"
                   required
                 />
               </label>
             ))}
+
+            <div className="col-span-2">
+              <TravellersStepper value={travellers} onChange={setTravellers} />
+            </div>
 
             {/* Budget */}
             <div className="col-span-2">

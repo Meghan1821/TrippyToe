@@ -27,10 +27,13 @@ import { sizedImage }                from './utils/image';
 import { destinationDirections }     from './utils/directions';
 import { conversionRates }          from './utils/currency';
 import { formatRange }               from './utils/dates';
+import { clampTravellers }           from './utils/costs';
+import { findCity }                  from './data/cities';
 import { useLocalStorage }           from './hooks/useLocalStorage';
 import { useAccount }                from './hooks/useAccount';
 import { useSavedTrips }             from './hooks/useSavedTrips';
 import { useForecast }               from './hooks/useForecast';
+import { useWaysThere }              from './hooks/useWaysThere';
 import { useTripUrl, buildTripUrl, buildArUrl, savedTripKey } from './hooks/useTripUrl';
 
 // Loaded on demand so AR (and the QR library) stays out of the main bundle
@@ -63,6 +66,9 @@ export default function App() {
 
   const [selectedCurrency, setSelectedCurrency] = useLocalStorage('tt_currency', 'INR');
   const [selectedRegion, setSelectedRegion]     = useLocalStorage('tt_region', 'India');
+  // Where this person sets off from and with how many, for their next trip
+  const [homeCity, setHomeCity]                 = useLocalStorage('tt_origin', null);
+  const [partySize, setPartySize]               = useLocalStorage('tt_travellers', 2);
   const account = useAccount();
   const { trips: savedTrips, add: addSavedTrip, remove: removeSavedTrip, synced } = useSavedTrips(account);
   const [isAccountOpen, setIsAccountOpen]       = useState(false);
@@ -106,6 +112,7 @@ export default function App() {
 
   const directions = activeDestination && destinationDirections(activeDestination);
   const forecast = useForecast(activeDestination, start, days);
+  const route = useWaysThere(activeDestination, trip);
 
   /* ── AR view (/ar/:placeId) ── */
   const isAROpen = trip.arPlaceId !== null;
@@ -158,9 +165,16 @@ export default function App() {
   const destParams = (destination) =>
     findDestinationById(destination.id) ? { dest: destination.id } : { q: destination.name };
 
-  const handleSearch = ({ destination, start = null, days, budgetTier, customBudget }) => {
+  const usual = { origin: findCity(homeCity)?.id ?? null, travellers: clampTravellers(Number(partySize) || 2) };
+  const rememberUsual = ({ origin, travellers }) => {
+    if (origin !== undefined) setHomeCity(origin);
+    if (travellers !== undefined) setPartySize(travellers);
+  };
+
+  const handleSearch = ({ destination, origin = usual.origin, travellers = usual.travellers, start = null, days, budgetTier, customBudget }) => {
     setBudgetUSD(customBudget ?? null);
-    setTrip({ ...destParams(destination), start, days, tier: budgetTier, excluded: [] }, { toTop: true });
+    rememberUsual({ origin, travellers });
+    setTrip({ ...destParams(destination), origin, travellers, start, days, tier: budgetTier, excluded: [] }, { toTop: true });
   };
 
   const handleExploreById = (destId) => {
@@ -174,6 +188,7 @@ export default function App() {
 
   // Tweaks to the current trip replace the history entry instead of stacking up Back presses
   const updateTrip = (changes) => {
+    rememberUsual(changes);
     if (plan && changes.days && changes.days !== days) {
       const moved = strandedStops(plan, changes.days).length > 0;
       if (editPlan(fitDays(plan, changes.days), { days: changes.days }) && moved) {
@@ -357,8 +372,8 @@ export default function App() {
 
           <TripSummary
             destination={activeDestination}
-            itinerary={itinerary}
             trip={trip}
+            route={route}
             onChange={updateTrip}
             selectedCurrency={selectedCurrency}
             budgetUSD={budgetUSD}
@@ -418,9 +433,16 @@ export default function App() {
               <HotelSuggestions
                 destination={activeDestination}
                 budgetTier={budgetTier}
+                days={days}
+                travellers={trip.travellers}
                 selectedCurrency={selectedCurrency}
               />
-              <TravelSuggestions destination={activeDestination} selectedCurrency={selectedCurrency} />
+              <TravelSuggestions
+                destination={activeDestination}
+                route={route}
+                travellers={trip.travellers}
+                selectedCurrency={selectedCurrency}
+              />
               <section id="tips" className="scroll-mt-20">
                 <h2 className="title-aside mb-1">Good to know</h2>
                 <ul>
@@ -434,7 +456,7 @@ export default function App() {
         </main>
       ) : (
         <main className="flex-1">
-          <SearchHero onSearch={handleSearch} selectedCurrency={selectedCurrency} paused={isCovered} />
+          <SearchHero onSearch={handleSearch} selectedCurrency={selectedCurrency} {...usual} paused={isCovered} />
           <PopularDestinations onExplore={handleExploreById} selectedCurrency={selectedCurrency} />
           <PlanFeatures />
           <DestinationGrid onSelect={(dest) => handleSearch({ destination: dest, days: 4, budgetTier: 'midRange' })} />
