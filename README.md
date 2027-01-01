@@ -67,7 +67,7 @@ question ──▶ its vector ──▶ the 6 closest passages ──▶ Gemini 
 
 1. **Passages.** Articles are cut by section ("Get in", "Eat", "Stay safe"), keeping paragraphs whole. A whole article would bury the one useful line, and a single sentence would lose what it is about.
 2. **Embeddings** (`backend/library.py`). Gemini turns each passage into 768 numbers that stand for its meaning, so "will I feel sick when I arrive?" finds a passage on altitude.
-3. **Vector search.** The question gets a vector too. Multiplying it with all the others gives their cosine similarity, and the 6 highest win. With about a thousand passages this takes a few milliseconds in NumPy, so there is no vector database to run. With hundreds of thousands, one such as pgvector would be the next step.
+3. **Vector search.** The question gets a vector too. Multiplying it with all the others gives their cosine similarity, and the 6 highest win. With about 1,300 passages this takes a few milliseconds in NumPy, so there is no vector database to run. With hundreds of thousands, one such as pgvector would be the next step.
 4. **The answer** (`backend/guide.py`). The passages are numbered in the prompt, and the model has to cite them like `[2]`. An answer without a citation is refused and asked for again. Numbers that don't exist are removed, and the rest become links to the exact version of the article that was read.
 5. **"I don't know" is allowed.** The model reports whether the passages answer the question, and the page says so if they don't.
 
