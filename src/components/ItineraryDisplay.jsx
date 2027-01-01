@@ -6,6 +6,7 @@ import DayWeather from './DayWeather';
 import TripMap from './TripMap';
 import TightPlan from './TightPlan';
 import TripAssistant from './TripAssistant';
+import TripRehearsal from './TripRehearsal';
 import DirectionsLink from './DirectionsLink';
 import { placeDirections, spotDirections } from '../utils/directions';
 import { visitLength } from '../utils/pacing';
@@ -129,6 +130,8 @@ export default function ItineraryDisplay({ trip, itinerary, plan, isEdited, onEd
           onClose={() => setIsAssistantOpen(false)}
         />
       )}
+
+      <TripRehearsal open={{ trip, plan, itineraryDays: itinerary.days, destination, forecast }} onApply={onAssistantPlan} />
 
       <div key={activeDay} className={turn}>
       <div className="hidden pt-4 text-xl font-bold print:block">Day {activeDay}</div>

@@ -4,7 +4,9 @@
  * assistant leaves alone or moves comes back with its map pin and everything else it had.
  */
 import { findDestinationById } from '../data';
+import { placeCoordinates } from '../data/placeCoordinates';
 import { minutesOf } from './chatTrip';
+import { visitLength } from './pacing';
 import { MAX_NOTE, MAX_TITLE } from './planEdits';
 
 const MEALS_AND_STROLLS = ['breakfast', 'lunch', 'dinner', 'wander', 'market'];
@@ -38,6 +40,19 @@ export function tripForAssistant({ plan, itineraryDays, destination, trip, forec
       is_suggestion: stop.isBonus || MEALS_AND_STROLLS.includes(stop.kind),
     }))),
   };
+}
+
+/** The open trip for a rehearsal (backend/rehearsal.py): without notes, and with map pins and visit lengths */
+export function tripForRehearsal(open) {
+  const trip = tripForAssistant(open);
+  const facts = {};
+  open.plan.forEach((stops, day) => stops.forEach((stop, i) => {
+    const place = stop.kind === 'place' && open.destination.places.find(p => p.id === stop.body);
+    const position = place ? placeCoordinates[place.id]?.slice(0, 2) : stop.where?.position;
+    const minutes = place ? visitLength(place).minutes : undefined;
+    if (position || minutes) facts[idOf(day, i)] = { position, minutes };
+  }));
+  return { trip: { ...trip, days: trip.days.map(stops => stops.map(stop => ({ ...stop, note: '' }))) }, facts };
 }
 
 /** The plan the assistant sent back, as a plan the page can use */

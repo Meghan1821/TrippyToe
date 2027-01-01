@@ -17,6 +17,7 @@ Requires Node 18+.
 
 - **AI trip planner**: describe a trip in your own words and get a day-by-day plan, then ask for changes. See [AI trip planner](#ai-trip-planner) below.
 - **Trip assistant**: on a trip, ask for a change such as "Day 2 is too packed" or "plan around the rain", and an AI agent makes it. See [Trip assistant](#trip-assistant) below.
+- **Trip rehearsal**: play the trip hour by hour for the people who are coming, see who gets tired and where the rain catches them, and fix it with one press. See [Trip rehearsal](#trip-rehearsal) below.
 - **Travel guide**: ask a question about a place and get a short answer with links to the articles it came from. See [Travel guide](#travel-guide) below.
 - **Landmark photos**: add a photo of a landmark, learn what it is, and add it to your trip or plan one around it. See [Landmark photos](#landmark-photos) below.
 - **Search & autocomplete** across the destination catalogue. Unknown places get a generated plan.
@@ -75,6 +76,26 @@ This is an AI agent: a model that works in a loop and uses tools. The planner ab
 7. **The guide is a tool too.** `search_guide` is the vector search described below, so ideas for a rainy day come from real articles.
 
 `evals/assistant.py` gives the real model a 3-day trip with a made-up storm on day 2. It scores the plan that comes out: is the beach on a dry day, is anything lost, were the other days left alone?
+
+## Trip rehearsal
+
+The other AI features write or change a plan. This one tests it: a simulation with AI at both ends.
+
+```
+open trip + who's coming + forecast + map pins
+   └▶ how hard is each stop?      ratings.json, or Gemini for stops people add themselves
+   └▶ play every day              our code (backend/rehearsal.py): energy, walking, rain, heat, lateness, meals
+   └▶ what would they say?        Gemini, only about what happened in the log
+   └▶ "Fix it for me"             our code (backend/repair.py): try a change, play it again, keep the best
+```
+
+1. **The model judges, the code counts.** Whether a fort is a hard climb is a judgement. How tired someone is after three of them is a sum. Keeping sums in code makes two plans comparable.
+2. **Ratings are kept.** The model's ratings differed a little each time, so the same plan got 54 for one visitor and 71 for another. `backend/build_ratings.py` now rates the catalogue once, into a file that can be corrected by hand. Stops people add themselves are rated on the spot and reused for the next rehearsal.
+3. **The fix is a search, not a prompt.** At first the trip assistant got the list of problems. In one test it took a plan from 54 to 25, because it can't foresee what a change does. `repair.py` can: it tries every small change, keeps the best, and repeats (hill climbing). It never loses a stop someone chose, and never ends up worse.
+4. **Voices can't invent.** They may only use the log, and lines for stops or people that don't exist are dropped. Without them the rehearsal still works.
+5. **Rules of thumb.** How fast people tire is an estimate, not science. The numbers are at the top of `rehearsal.py`. The forecast is for whole days, so a wet day counts as wet all day.
+
+The idea is close to [AlterAtlas](https://arxiv.org/abs/2607.16565), a research system that plays single-day walking routes for made-up travellers. This one plays whole trips with the forecast.
 
 ## Travel guide
 
@@ -136,9 +157,10 @@ python -m evals.run                                 # or --url https://trippy-to
 python -m evals.guide                               # the same for the travel guide
 python -m evals.assistant                           # and the trip assistant, which needs no server running
 python -m evals.landmark                            # and landmark photos
+python -m evals.rehearsal                           # and the trip rehearsal, without a server
 ```
 
-Run `npm run catalogue` after changing `src/data`, so the planner knows about it.
+Run `npm run catalogue` after changing `src/data`, so the planner knows about it, then `python -m backend.build_ratings` for the rehearsal.
 
 ## Project structure
 
@@ -149,6 +171,7 @@ backend/                        # main (web API), gemini (calls and errors), sch
                                 # Trip assistant: assistant (the loop), trip_tools
                                 # Travel guide: guide, library (search), build_library
                                 # Landmark photos: landmark
+                                # Trip rehearsal: rehearsal, repair, build_ratings
 evals/                          # Scores the real model's answers
 tests/                          # Backend tests, without the real model
 src/
@@ -170,6 +193,7 @@ src/
 │   ├── useAccount.js           # Who is signed in
 │   ├── usePlanChat.js          # The conversation with the AI planner
 │   ├── useTripAssistant.js     # The conversation with the trip assistant
+│   ├── useRehearsal.js         # Rehearsing and fixing the open trip
 │   ├── useSavedTrips.js        # Saved trips, on the device or in the account
 │   ├── usePlaceSearch.js       # Finding the place of a stop someone adds
 │   └── useLocalStorage.js      # Persisted state
@@ -194,7 +218,7 @@ src/
 │   └── image.js                # Picks photo URLs at the rendered size
 ├── globe/                      # 3D globe (three.js, loaded after the page): scene + landmark models
 └── components/
-    ├── SplashLoader, Navbar, SearchHero, HeroGlobe, TripChat, TripAssistant, AskGuide, PhotoSearch
+    ├── SplashLoader, Navbar, SearchHero, HeroGlobe, TripChat, TripAssistant, TripRehearsal, AskGuide, PhotoSearch
     ├── PopularDestinations, PlanFeatures, DestinationGrid
     ├── TripSummary, TripDates, TierPicker, DayWeather
     ├── OriginPicker, TravellersStepper, Stepper

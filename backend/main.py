@@ -1,5 +1,5 @@
 """The web API. POST /api/chat plans trips, /api/assistant edits them, /api/guide answers questions,
-and /api/landmark says what a photo shows."""
+/api/landmark says what a photo shows, and /api/rehearsal plays a trip to see where it breaks."""
 from contextlib import contextmanager
 from typing import Annotated
 
@@ -11,8 +11,11 @@ from .gemini import Busy, KeyRejected, NoAnswer, NotSetUp, make_client
 from .guide import answer_question
 from .landmark import identify
 from .planner import plan_trip
+from .rehearsal import rehearse
+from .repair import repair
 from .schemas import (
     AssistantReply, AssistantRequest, ChatRequest, GuideAnswer, GuideQuestion, LandmarkAnswer, LandmarkPhoto, PlannerReply,
+    FixReply, RehearsalReply, RehearsalRequest,
 )
 
 app = FastAPI(title="TrippyToe API", docs_url="/api/docs", openapi_url="/api/openapi.json")
@@ -80,3 +83,15 @@ def assistant(request: AssistantRequest, client: Gemini) -> AssistantReply:
 def landmark(photo: LandmarkPhoto, client: Gemini) -> LandmarkAnswer:
     with clear_errors("photo search"):
         return identify(photo, client)
+
+
+@app.post("/api/rehearsal", dependencies=[Depends(check_country)])
+def rehearsal(request: RehearsalRequest, client: Gemini) -> RehearsalReply:
+    with clear_errors("trip rehearsal"):
+        return rehearse(request, client)
+
+
+@app.post("/api/rehearsal/fix", dependencies=[Depends(check_country)])
+def fix(request: RehearsalRequest, client: Gemini) -> FixReply:
+    with clear_errors("trip rehearsal"):
+        return repair(request, client)
