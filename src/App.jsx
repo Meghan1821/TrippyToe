@@ -5,6 +5,7 @@ import SplashLoader        from './components/SplashLoader';
 import Navbar              from './components/Navbar';
 import SearchHero          from './components/SearchHero';
 import TripChat            from './components/TripChat';
+import PhotoSearch         from './components/PhotoSearch';
 import AskGuide            from './components/AskGuide';
 import PlaceSelector       from './components/PlaceSelector';
 import ItineraryDisplay    from './components/ItineraryDisplay';
@@ -22,7 +23,8 @@ import DirectionsLink      from './components/DirectionsLink';
 
 import { findDestinationById, findPlaceById } from './data';
 import { generateAIItinerary }       from './utils/aiPlanner';
-import { addPlace, daysFromPlan, dropPlace, fitDays, placesIn, planFromItinerary, readPlan, strandedStops, writePlan } from './utils/planEdits';
+import { addPlace, addStop, daysFromPlan, dropPlace, fitDays, placesIn, planFromItinerary, readPlan, strandedStops, writePlan } from './utils/planEdits';
+import { tripWithLandmark }          from './utils/landmarkTrip';
 import { findOrGenerateDestination } from './utils/destinationGenerator';
 import { prefersCalm }               from './utils/screenTransition';
 import { sizedImage }                from './utils/image';
@@ -49,6 +51,7 @@ const TRIP_SECTIONS = [
   { id: 'stay',          label: 'Stay' },
   { id: 'getting-there', label: 'Getting there' },
   { id: 'tips',          label: 'Tips' },
+  { id: 'photo',         label: 'Photo' },
   { id: 'guide',         label: 'Ask' },
 ];
 
@@ -250,6 +253,9 @@ export default function App() {
   /** Returns what undoes it, or null if the plan doesn't fit */
   const applyAssistantPlan = (nextPlan) =>
     editPlan(nextPlan, { days: nextPlan.length }) ? undoTo(trip) : null;
+
+  const addOwnStop = (day, stop) =>
+    handleEditPlan(addStop(plan || planFromItinerary(itinerary), day, stop), `${stop.body} added to day ${day + 1}`);
 
   const resetPlan = () => {
     replaceTrip({ ...trip, plan: null });
@@ -470,12 +476,25 @@ export default function App() {
               </section>
             </aside>
           </div>
+          <PhotoSearch
+            key={`photo-${activeDestination.id}`}
+            trip={{
+              destination: activeDestination,
+              days: itinerary.days,
+              plan: plan || planFromItinerary(itinerary),
+              placeIds: selectedPlaceIds,
+              onAddPlace: handleTogglePlace,
+              onAddStop: addOwnStop,
+            }}
+            onPlan={(landmark) => handleSearch(tripWithLandmark(landmark))}
+          />
           {hasGuide && <AskGuide key={activeDestination.id} destination={activeDestination} />}
         </main>
       ) : (
         <main className="flex-1">
           <SearchHero onSearch={handleSearch} selectedCurrency={selectedCurrency} {...usual} paused={isCovered} />
           <TripChat chat={chat} selectedCurrency={selectedCurrency} onOpen={handleSearch} />
+          <PhotoSearch onPlan={(landmark) => handleSearch(tripWithLandmark(landmark))} />
           <AskGuide />
           <PopularDestinations onExplore={handleExploreById} selectedCurrency={selectedCurrency} />
           <PlanFeatures />

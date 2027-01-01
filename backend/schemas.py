@@ -1,15 +1,16 @@
 """The shapes of data that go in and out. Pydantic checks every one of them.
 
-`PlannerReply` and `GuideDraft` are also sent to Gemini as a JSON schema, so the model has to
+`PlannerReply`, `GuideDraft` and `LandmarkGuess` are also sent to Gemini as a JSON schema, so the model has to
 answer in that shape. The descriptions are instructions the model reads.
 """
 import re
 from datetime import date
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, BeforeValidator, Field, model_validator
+from pydantic import Base64Bytes, BaseModel, BeforeValidator, Field, field_validator, model_validator
 
 MAX_DAYS = 14
+MAX_PHOTO = 2_000_000  # bytes. The website shrinks photos to about a tenth of this
 CITATION = r"\[(\d+(?:\s*,\s*\d+)*)\]"  # [2] or [1, 3]
 CLOCK = r"^([01]\d|2[0-3]):[0-5]\d$"  # 09:30
 
@@ -165,6 +166,50 @@ class AssistantReply(BaseModel):
     reply: str
     steps: list[str]  # what the assistant did, written by our code and not by the model
     days: list[list[PlannedStop]] | None = None  # the changed plan, or None if nothing changed
+
+
+class LandmarkPhoto(BaseModel):
+    image: Base64Bytes = Field(max_length=MAX_PHOTO, description="A JPEG, written as base64")
+
+    @field_validator("image")
+    @classmethod
+    def is_jpeg(cls, image: bytes) -> bytes:
+        if not image.startswith(b"\xff\xd8\xff"):
+            raise ValueError("Not a JPEG")
+        return image
+
+
+class LandmarkGuess(BaseModel):
+    """What the model sends back. The clues come first, so it looks before it decides."""
+    clues: Note = Field(description="The parts of the building or scenery that give the place away, in one short sentence. Leave people out, and what they do")
+    certainty: Literal["certain", "likely", "unknown"]
+    name: Title = Field(default="", description="The landmark's usual name in English. Empty if unknown")
+    map_name: Title = Field(default="", description="What a local map calls it, such as Torre di Pisa. Empty if unknown")
+    city: Title = Field(default="", description="The town or area it is in. Empty if unknown")
+    country: Title = Field(default="", description="Empty if unknown")
+    about: Annotated[str, _tidy(400)] = Field(
+        default="", description="What it is and why people visit, in one or two short sentences. Empty if unknown")
+    destination_id: str | None = Field(default=None, description="From the catalogue, or null")
+    place_id: str | None = Field(default=None, description="From the catalogue, or null")
+
+    @model_validator(mode="after")
+    def names_what_it_found(self):
+        if self.certainty != "unknown" and not (self.name and self.country):
+            raise ValueError("It recognised something but doesn't say what or where")
+        return self
+
+
+class LandmarkAnswer(BaseModel):
+    found: bool
+    certain: bool = False
+    clues: str = ""
+    name: str = ""
+    map_name: str = ""  # for finding its pin: OpenStreetMap often has only the local name
+    city: str = ""
+    country: str = ""
+    about: str = ""
+    destination_id: str | None = None
+    place_id: str | None = None
 
 
 # Limits on sizes and patterns make a schema too complex for Gemini, which then refuses it

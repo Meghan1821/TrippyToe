@@ -3,9 +3,9 @@ import { findPlaces } from '../map/placeSearch';
 
 const EMPTY = { status: 'idle', places: [], isNearby: true };
 
-/** status is "idle" (not searched since the text last changed), "searching", "found", "none" or "failed" */
-export function usePlaceSearch(destination) {
-  const [text, setText] = useState('');
+/** `firstText` fills in the search without running it. status is "idle" (not searched since the text last changed), "searching", "found", "none" or "failed" */
+export function usePlaceSearch(destination, firstText = '') {
+  const [text, setText] = useState(firstText);
   const [result, setResult] = useState(EMPTY);
   const latest = useRef(0); // answers to an earlier search are ignored
   useEffect(() => () => { latest.current = -1; }, []);
