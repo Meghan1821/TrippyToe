@@ -13,6 +13,27 @@ const EXAMPLES = [
   'One week in Japan, first time, from Mumbai',
 ];
 const MAX_MESSAGE = 1000;
+const SAMPLE = ['Senso-ji and old Asakusa', 'Harajuku, then Tokyo Skytree', 'Train to Kyoto, bamboo grove'];
+
+/** Shows what the planner does, until someone tries it. Only a picture: the examples below can be pressed */
+function Sample() {
+  return (
+    <div aria-hidden="true" className="relative min-h-[250px] overflow-hidden lg:min-h-0 lg:flex-1">
+      <img src="/photos/arashiyama-bamboo.jpg" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-t from-sea-dark/80 to-sea-dark/10" />
+      <div className="absolute inset-x-5 bottom-5 flex flex-col gap-3 sm:inset-x-8 sm:bottom-8">
+        <p className="self-end rounded-2xl rounded-br-sm bg-blush px-4 py-2.5 font-semibold text-ink shadow-ticket">One week in Japan, first time</p>
+        <ol className="w-full max-w-[330px] rounded-2xl rounded-bl-sm bg-white px-5 py-1.5 text-[15px] text-ink shadow-ticket">
+          {SAMPLE.map((stops, i) => (
+            <li key={stops} className={`flex gap-4 border-b border-line py-2.5 last:border-0 ${i === 2 ? 'hidden sm:flex' : ''}`}>
+              <b className="flex-none">Day {i + 1}</b><span className="text-muted">{stops}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  );
+}
 
 /** What the AI planner has come up with so far, and the way into the full trip page */
 function DraftCard({ draft, selectedCurrency, onOpen, disabled }) {
@@ -89,7 +110,8 @@ export default function TripChat({ chat, selectedCurrency, onOpen }) {
 
   return (
     <section className="container pt-16 sm:pt-24" aria-labelledby="chat-title">
-      <div className="rounded-[22px] bg-sea p-6 text-white sm:p-10">
+      <div className="flex flex-col-reverse overflow-hidden rounded-[22px] bg-sea text-white lg:flex-row">
+      <div className="min-w-0 p-6 sm:p-10 lg:flex-[1.35]">
         <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
           <div>
             <h2 id="chat-title" className="title-section">Or just describe your trip</h2>
@@ -158,6 +180,8 @@ export default function TripChat({ chat, selectedCurrency, onOpen }) {
         <p className="mt-4 max-w-[75ch] text-[15px] leading-relaxed text-sea-pale">
           AI can get details wrong, so check opening times and prices. Messages go to Google’s Gemini, which may use them to improve its products. Leave out names and other private details. For ages 18 and over.
         </p>
+      </div>
+      {!hasStarted && <Sample />}
       </div>
     </section>
   );
