@@ -76,15 +76,16 @@ def test_dates_in_the_past_are_dropped(post):
 
 
 @pytest.mark.parametrize("first", ["not json", a_reply(day_count=2).replace('"day_count":2', '"day_count":14'), '{"reply": "Hi", "trip": {"days": []}}', api_error(429), api_error(503)])
-def test_second_model_covers_for_the_first(post, first):
-    response, gemini = post(first, first, a_reply())
-    assert response.status_code == 200
-    assert [c["model"] for c in gemini.calls] == MODELS
+def test_the_next_model_covers_for_the_one_before(post, first):
+    for failures in range(1, len(MODELS)):
+        response, gemini = post(*[first] * failures, a_reply())
+        assert response.status_code == 200
+        assert [c["model"] for c in gemini.calls] == MODELS[:failures + 1]
 
 
 @pytest.mark.parametrize("answers, status", [
-    ([api_error(429)] * 3, 429),
-    ([api_error(503), "not json", "not json"], 502),
+    ([api_error(429)] * len(MODELS), 429),
+    ([api_error(503)] + ["not json"] * (len(MODELS) - 1), 502),
     ([api_error(403)], 503),
 ])
 def test_failures_become_clear_errors(post, answers, status):

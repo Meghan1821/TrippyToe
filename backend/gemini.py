@@ -17,11 +17,11 @@ Answer = TypeVar("Answer", bound=BaseModel)
 
 LONGEST_WAIT = 20  # seconds, for room under the limit of answers a minute
 
-# Tried in order. The small model goes first: on the free tier it answers in a few seconds, where
-# the bigger one was often overloaded. It gets a second try, because a bad answer is usually a
-# one-off. Then the bigger one, which has its own quota, covers for it.
-MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash-lite", "gemini-3.8-flash"]
-TIMEOUT_MS = 30_000
+# Tried in order. The small models go first: on the free tier they answer in a few seconds, where the
+# bigger one is often overloaded. Each model has its own free quota (500 answers a day for the first,
+# 20 for the last), so the second takes over when the first has run out or gives a bad answer.
+MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.8-flash"]
+TIMEOUT_MS = 24_000
 BREATHER = 1.5  # seconds before the next try when Google is overloaded (503), which often passes quickly
 
 
@@ -89,8 +89,12 @@ def next_step(client: genai.Client, system: str, contents: list[types.Content], 
               deadline: float, may_call: bool = True) -> types.Content:
     """One turn of an agent: the model either calls some of `tools` or writes its reply."""
     mode = types.FunctionCallingConfigMode.AUTO if may_call else types.FunctionCallingConfigMode.NONE
-    out_of_quota = False
+    waits = {}  # {model at its limit: seconds until it has room again}
     for model in MODELS:
+        # An agent makes several calls in a row, so it can hit the limit halfway. Google says how
+        # long that lasts, and waiting a few seconds beats giving up on the work so far.
+        if waits.get(model, float("inf")) <= min(LONGEST_WAIT, deadline - time.monotonic() - 10):
+            time.sleep(waits[model])
         seconds_left = deadline - time.monotonic()
         if seconds_left < 1:
             break
@@ -108,13 +112,8 @@ def next_step(client: genai.Client, system: str, contents: list[types.Content], 
                 return content
             log.warning("%s gave an empty answer", model)
         except errors.APIError as error:
-            if is_out_of_quota(model, error) and not out_of_quota:
-                out_of_quota = True
-                # An agent makes several calls in a row, so it can hit the limit halfway. Google says
-                # how long that lasts, and waiting a few seconds beats giving up on the work so far.
-                wait = seconds_to_wait(error)
-                if wait <= min(LONGEST_WAIT, deadline - time.monotonic() - 10):
-                    time.sleep(wait)
+            if is_out_of_quota(model, error):
+                waits[model] = seconds_to_wait(error)
         except httpx.HTTPError as error:
             log.warning("%s didn't answer: %s", model, type(error).__name__)
-    raise Busy if out_of_quota else NoAnswer
+    raise Busy if waits else NoAnswer

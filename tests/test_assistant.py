@@ -153,8 +153,10 @@ def test_waits_for_the_limit_when_google_says_it_is_short(ask, monkeypatch):
     monkeypatch.setattr("backend.gemini.time.sleep", waits.append)
     full = lambda s: errors.APIError(429, {"error": {"code": 429, "message": f"Please retry in {s}s.", "status": "X"}})
     assert ask(full(5.5), [say("Hi")])[0].json()["reply"] == "Hi"
-    assert waits == [6.5]
-    assert ask(full(3000), [say("Hi")])[0].status_code == 200
+    assert waits == []  # the second model has its own limit, so there is no need to wait
+    assert ask(full(5.5), full(3000), [say("Hi")])[0].json()["reply"] == "Hi"
+    assert waits == [6.5]  # as long as the first model said, since it is next again
+    assert ask(full(3000), full(5.5), [say("Hi")])[0].status_code == 200
     assert waits == [6.5]
 
 
