@@ -4,12 +4,17 @@
  */
 import { findDestinationById } from '../data';
 import { findCity } from '../data/cities';
-import { toMinutes } from './clock';
 import { conversionRates } from './currency';
 import { findOrGenerateDestination } from './destinationGenerator';
 import { MAX_NOTE, MAX_TITLE } from './planEdits';
 
-export const draftDestination = (draft) => findDestinationById(draft.destination_id)
+/** "13:30" to minutes after midnight. clock.js reads the page's own "1:30 pm" */
+const minutesOf = (time) => {
+  const [hours, minutes] = time.split(':').map(Number);
+  return hours * 60 + minutes;
+};
+
+const draftDestination = (draft) => findDestinationById(draft.destination_id)
   || findOrGenerateDestination(`${draft.destination_name.replace(/,/g, ' ')}, ${draft.country}`);
 
 /** The AI only reads the budget out of the message. The sums are done here. */
@@ -26,7 +31,7 @@ export function tripFromDraft(draft) {
     const isPlace = placeIds.has(placeId);
     return {
       kind: isPlace ? 'place' : 'custom',
-      time: toMinutes(time),
+      time: minutesOf(time),
       body: isPlace ? placeId : title.slice(0, MAX_TITLE),
       note: note.slice(0, MAX_NOTE),
       isBonus: false,
