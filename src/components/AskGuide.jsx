@@ -15,7 +15,11 @@ function AnswerText({ text, sources }) {
   return text.split(/\s*(\[\d+\])/).map((part, i) => {
     const source = sources.find(({ number }) => part === `[${number}]`);
     return source
-      ? <a key={i} href={source.url} target="_blank" rel="noopener noreferrer" aria-label={`Source ${source.number}, opens in a new tab`} className="mx-0.5 rounded px-1 py-1 text-[15px] font-bold text-ember-dark underline">{source.number}</a>
+      ? (
+        <sup key={i}>
+          <a href={source.url} target="_blank" rel="noopener noreferrer" aria-label={`Source ${source.number}, opens in a new tab`} className="px-1 py-2 font-bold text-ember-dark underline">{source.number}</a>
+        </sup>
+      )
       : <React.Fragment key={i}>{part}</React.Fragment>;
   });
 }
