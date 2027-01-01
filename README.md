@@ -18,6 +18,7 @@ Requires Node 18+.
 - **AI trip planner**: describe a trip in your own words and get a day-by-day plan, then ask for changes. See [AI trip planner](#ai-trip-planner) below.
 - **Trip assistant**: on a trip, ask for a change such as "Day 2 is too packed" or "plan around the rain", and an AI agent makes it. See [Trip assistant](#trip-assistant) below.
 - **Travel guide**: ask a question about a place and get a short answer with links to the articles it came from. See [Travel guide](#travel-guide) below.
+- **Landmark photos**: add a photo of a landmark, learn what it is, and add it to your trip or plan one around it. See [Landmark photos](#landmark-photos) below.
 - **Search & autocomplete** across the destination catalogue. Unknown places get a generated plan.
 - **Day-by-day itinerary** with morning, afternoon and evening activities, paced by how long each place takes (`src/utils/pacing.js`). If the places need more days than the trip has, the page says so and offers to add them. It recalculates when you toggle attractions, change the dates or number of days or switch budget tier.
 - **Editable plan**: drag stops within a day or to another day, change times, add your own stops and notes, remove what you don't want. Edits are kept in the link (`plan=…`, see `src/utils/planEdits.js`), so sharing and saved trips include them.
@@ -97,12 +98,30 @@ The checks prove that an answer has real sources, not that it reads them correct
 
 The articles are by [Wikivoyage](https://en.wikivoyage.org/) contributors, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). That licence also covers the text in `backend/library/`, and the page credits them under each answer. To refresh the articles, run `python -m backend.build_library`.
 
+## Landmark photos
+
+This is multimodal AI: the model gets a picture and words in the same prompt.
+
+```
+photo ──▶ shrunk in the browser ──POST /api/landmark──▶ Gemini (photo + rules + catalogue)
+                                                          │  name, clues, how certain, ids
+page ◀── add to trip / plan a trip ◀── ids checked ◀──────┘
+```
+
+1. **The photo is redrawn in the browser** (`src/utils/photo.js`), at most 1,024 pixels wide or high. That makes a large phone photo a small upload, turns an iPhone's HEIC into JPEG in Safari, and drops the hidden location data. The backend only takes JPEGs up to 2 MB and doesn't store them.
+2. **Clues first** (`LandmarkGuess` in `backend/schemas.py`). A model writes its answer from top to bottom, so the schema asks what it can see before it asks for a name. The page shows those clues, so people can judge the answer.
+3. **"I don't know" is allowed.** The model says if it is certain, if it is only likely, or if the photo could be anywhere. The page words its answer to match.
+4. **The catalogue decides** (`backend/landmark.py`). Made-up ids are dropped, and a listed place always gets its real destination, whatever the model paired it with.
+5. **Adding it.** A place the destination lists joins the plan at once. Any other landmark opens the "Add a stop" form with its name filled in. Its map pin comes from OpenStreetMap, because a model's coordinates can be made up.
+
+`evals/landmark.py` sends 12 of the site's own photos to the real model: 10 landmarks, and two ordinary bays where the right answer is that it can't tell.
+
 ## Setting up the AI features (free)
 
 1. Create a key at [Google AI Studio](https://aistudio.google.com/apikey), in a project without billing so it can never cost money.
 2. In Vercel: **Settings > Environment Variables**, add `GEMINI_API_KEY` for Production and Preview, then redeploy.
 
-Good to know: the free tier has [limits](https://aistudio.google.com/rate-limit) shared by everyone using the site, and Google may use what people type to improve its products. Its [terms](https://ai.google.dev/gemini-api/terms) don't allow offering the free tier to people in the EEA, Switzerland or the UK, so `backend/main.py` turns them away there.
+Good to know: the free tier has [limits](https://aistudio.google.com/rate-limit) shared by everyone using the site, and Google may use what people type and the photos they add to improve its products. Its [terms](https://ai.google.dev/gemini-api/terms) don't allow offering the free tier to people in the EEA, Switzerland or the UK, so `backend/main.py` turns them away there.
 
 ### Working on them
 
@@ -116,6 +135,7 @@ pytest                                              # no key needed
 python -m evals.run                                 # or --url https://trippy-toe.vercel.app
 python -m evals.guide                               # the same for the travel guide
 python -m evals.assistant                           # and the trip assistant, which needs no server running
+python -m evals.landmark                            # and landmark photos
 ```
 
 Run `npm run catalogue` after changing `src/data`, so the planner knows about it.
@@ -128,6 +148,7 @@ backend/                        # main (web API), gemini (calls and errors), sch
                                 # AI planner: planner, prompt, catalogue
                                 # Trip assistant: assistant (the loop), trip_tools
                                 # Travel guide: guide, library (search), build_library
+                                # Landmark photos: landmark
 evals/                          # Scores the real model's answers
 tests/                          # Backend tests, without the real model
 src/
@@ -156,6 +177,8 @@ src/
 │   ├── api.js                  # Calls the Python backend
 │   ├── aiPlanner.js            # Itinerary generator for the search form (rules, not AI)
 │   ├── chatTrip.js             # Turns the AI planner's trip into the app's
+│   ├── photo.js                # Shrinks a photo and drops its location before it is sent
+│   ├── landmarkTrip.js         # Adds a landmark to a trip, or plans one around it
 │   ├── assistantTrip.js        # The open trip to and from the trip assistant
 │   ├── pacing.js               # How much fits in a day, and sharing places out over a trip
 │   ├── planEdits.js            # Edited plans: changes, and reading/writing them in the link
@@ -171,7 +194,7 @@ src/
 │   └── image.js                # Picks photo URLs at the rendered size
 ├── globe/                      # 3D globe (three.js, loaded after the page): scene + landmark models
 └── components/
-    ├── SplashLoader, Navbar, SearchHero, HeroGlobe, TripChat, TripAssistant, AskGuide
+    ├── SplashLoader, Navbar, SearchHero, HeroGlobe, TripChat, TripAssistant, AskGuide, PhotoSearch
     ├── PopularDestinations, PlanFeatures, DestinationGrid
     ├── TripSummary, TripDates, TierPicker, DayWeather
     ├── OriginPicker, TravellersStepper, Stepper

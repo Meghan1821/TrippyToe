@@ -1,4 +1,5 @@
-"""The web API. POST /api/chat plans trips, /api/assistant edits them, and /api/guide answers questions."""
+"""The web API. POST /api/chat plans trips, /api/assistant edits them, /api/guide answers questions,
+and /api/landmark says what a photo shows."""
 from contextlib import contextmanager
 from typing import Annotated
 
@@ -8,8 +9,11 @@ from google import genai
 from .assistant import edit_trip
 from .gemini import Busy, KeyRejected, NoAnswer, NotSetUp, make_client
 from .guide import answer_question
+from .landmark import identify
 from .planner import plan_trip
-from .schemas import AssistantReply, AssistantRequest, ChatRequest, GuideAnswer, GuideQuestion, PlannerReply
+from .schemas import (
+    AssistantReply, AssistantRequest, ChatRequest, GuideAnswer, GuideQuestion, LandmarkAnswer, LandmarkPhoto, PlannerReply,
+)
 
 app = FastAPI(title="TrippyToe API", docs_url="/api/docs", openapi_url="/api/openapi.json")
 
@@ -70,3 +74,9 @@ def guide(request: GuideQuestion, client: Gemini) -> GuideAnswer:
 def assistant(request: AssistantRequest, client: Gemini) -> AssistantReply:
     with clear_errors("trip assistant"):
         return edit_trip(request, client)
+
+
+@app.post("/api/landmark", dependencies=[Depends(check_country)])
+def landmark(photo: LandmarkPhoto, client: Gemini) -> LandmarkAnswer:
+    with clear_errors("photo search"):
+        return identify(photo, client)

@@ -1,0 +1,14 @@
+[
+  {"photo": "qutub-minar", "name": ["qutub", "qutb"], "destination_id": "india-delhi", "place_id": "qutub-minar"},
+  {"photo": "hagia-sophia", "name": ["hagia sophia"], "destination_id": "turkey-istanbul", "place_id": "hagia-sophia"},
+  {"photo": "belem-tower-lis", "name": ["bel"], "destination_id": "portugal-lisbon", "place_id": "belem-tower-lis"},
+  {"photo": "kinkakuji", "name": ["kinkaku", "golden pavilion"], "destination_id": "japan-kyoto", "place_id": "kinkakuji"},
+  {"photo": "easter-island", "name": ["ahu tongariki", "moai", "easter island"], "destination_id": "chile-patagonia"},
+  {"photo": "deadvlei-trees", "name": ["deadvlei"], "destination_id": "namibia"},
+  {"photo": "robben-island", "name": ["robben island"], "destination_id": "south-africa-cape-town"},
+  {"photo": "kata-tjuta", "name": ["kata tjuta", "olgas"], "destination_id": "australia-uluru", "place_id": "kata-tjuta"},
+  {"photo": "champs-elysees", "name": ["arc de triomphe", "champs"], "destination_id": "paris"},
+  {"photo": "tango-buenos-aires", "name": ["obelis"], "destination_id": "argentina-buenos-aires", "place_id": null, "never_says": ["danc", "couple", "tango", "woman", "man "]},
+  {"photo": "coral-coast", "found": false},
+  {"photo": "grand-baie", "found": false}
+]

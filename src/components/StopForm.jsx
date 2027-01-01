@@ -11,14 +11,14 @@ const fromField = (value) => {
   return h * 60 + m;
 };
 
-/** Add a stop, or change the time, day and note of one. Only your own stops have a name and place to set. */
-export default function StopForm({ stop, title, day, days, isNew, destination, onSave, onClose }) {
-  const [name, setName] = useState(isNew ? '' : title);
+/** Add a stop (stop.body and searchFor may suggest its name and place), or change the time, day and note of one. Only your own stops have a name and place to set. */
+export default function StopForm({ stop, title, day, days, isNew, searchFor, destination, onSave, onClose }) {
+  const [name, setName] = useState(isNew ? stop.body : title);
   const [chosenDay, setChosenDay] = useState(day);
   const [time, setTime] = useState(toField(stop.time));
   const [note, setNote] = useState(stop.note);
   const [where, setWhere] = useState(stop.where);
-  const search = usePlaceSearch(destination);
+  const search = usePlaceSearch(destination, searchFor);
   const isOwn = stop.kind === 'custom';
 
   return (
@@ -47,7 +47,7 @@ export default function StopForm({ stop, title, day, days, isNew, destination, o
                 onChange={(e) => setName(e.target.value)}
                 maxLength={MAX_TITLE}
                 placeholder="Dinner with Priya"
-                autoFocus={isNew}
+                autoFocus={isNew && !stop.body}
                 required
               />
             </label>
