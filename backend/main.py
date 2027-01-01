@@ -1,5 +1,6 @@
 """The web API. POST /api/chat plans trips, /api/assistant edits them, /api/guide answers questions,
-/api/landmark says what a photo shows, and /api/rehearsal plays a trip to see where it breaks."""
+/api/landmark says what a photo shows, /api/rehearsal plays a trip to see where it breaks, and
+/api/practice plays someone with a trick, to practise saying no."""
 from contextlib import contextmanager
 from typing import Annotated
 
@@ -11,11 +12,12 @@ from .gemini import Busy, KeyRejected, NoAnswer, NotSetUp, make_client
 from .guide import answer_question
 from .landmark import identify
 from .planner import plan_trip
+from .practice import NoSuchScene, next_line, review, scenes_for
 from .rehearsal import rehearse
 from .repair import repair
 from .schemas import (
     AssistantReply, AssistantRequest, ChatRequest, GuideAnswer, GuideQuestion, LandmarkAnswer, LandmarkPhoto, PlannerReply,
-    FixReply, RehearsalReply, RehearsalRequest,
+    FixReply, PracticeRequest, PracticeReview, PracticeTurn, RehearsalReply, RehearsalRequest, SceneCard,
 )
 
 app = FastAPI(title="TrippyToe API", docs_url="/api/docs", openapi_url="/api/openapi.json")
@@ -51,6 +53,8 @@ def clear_errors(name: str):
         raise HTTPException(503, f"The {name}’s key isn’t working.")
     except Busy:
         raise HTTPException(429, f"The {name} has reached its free limit. Try again in a minute, or tomorrow.")
+    except NoSuchScene:
+        raise HTTPException(404, "That scene isn’t here any more. Pick another one.")
     except NoAnswer:
         raise HTTPException(502, f"The {name} didn’t answer properly. Please try again.")
 
@@ -95,3 +99,31 @@ def rehearsal(request: RehearsalRequest, client: Gemini) -> RehearsalReply:
 def fix(request: RehearsalRequest, client: Gemini) -> FixReply:
     with clear_errors("trip rehearsal"):
         return repair(request, client)
+
+
+@app.get("/api/practice/{destination_id}")
+def practice_scenes(destination_id: str) -> list[SceneCard]:
+    return scenes_for(destination_id)
+
+
+def _has_spoken(request: PracticeRequest) -> PracticeRequest:
+    if not request.lines:
+        raise HTTPException(422, "Say something first.")
+    return request
+
+
+Spoken = Annotated[PracticeRequest, Depends(_has_spoken)]
+
+
+@app.post("/api/practice", dependencies=[Depends(check_country)])
+def practice(request: Spoken, client: Gemini) -> PracticeTurn:
+    if request.lines[-1].role != "you":
+        raise HTTPException(422, "It’s your turn to speak.")
+    with clear_errors("scam practice"):
+        return next_line(request, client)
+
+
+@app.post("/api/practice/review", dependencies=[Depends(check_country)])
+def practice_review(request: Spoken, client: Gemini) -> PracticeReview:
+    with clear_errors("scam practice"):
+        return review(request, client)
