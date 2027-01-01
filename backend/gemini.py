@@ -1,6 +1,8 @@
 """Everything that talks to Gemini: the client, the models we try, and what can go wrong."""
 import logging
 import os
+import re
+import time
 from typing import TypeVar
 
 import httpx2 as httpx
@@ -12,6 +14,8 @@ from .schemas import schema_for_model
 
 log = logging.getLogger(__name__)
 Answer = TypeVar("Answer", bound=BaseModel)
+
+LONGEST_WAIT = 20  # seconds, for room under the limit of answers a minute
 
 # Tried in order. The small model goes first: on the free tier it answers in a few seconds, where
 # the bigger one was often overloaded. It gets a second try, because a bad answer is usually a
@@ -51,6 +55,12 @@ def is_out_of_quota(model: str, error: errors.APIError) -> bool:
     return error.code == 429
 
 
+def seconds_to_wait(error: errors.APIError) -> float:
+    """From "Please retry in 5.49s." Without that there is no telling, so: too long."""
+    said = re.search(r"retry in ([\d.]+)s", error.message or "")
+    return float(said[1]) + 1 if said else float("inf")
+
+
 def generate(client: genai.Client, system: str, contents, shape: type[Answer]) -> Answer:
     """Asks the models in turn until one gives an answer that passes every check in `shape`."""
     config = types.GenerateContentConfig(
@@ -69,4 +79,39 @@ def generate(client: genai.Client, system: str, contents, shape: type[Answer]) -
         except (ValidationError, httpx.HTTPError) as error:
             # Only the kind of error: the details can hold what the traveller wrote
             log.warning("%s gave no usable answer: %s", model, type(error).__name__)
+    raise Busy if out_of_quota else NoAnswer
+
+
+def next_step(client: genai.Client, system: str, contents: list[types.Content], tools: list[types.FunctionDeclaration],
+              deadline: float, may_call: bool = True) -> types.Content:
+    """One turn of an agent: the model either calls some of `tools` or writes its reply."""
+    mode = types.FunctionCallingConfigMode.AUTO if may_call else types.FunctionCallingConfigMode.NONE
+    out_of_quota = False
+    for model in MODELS:
+        seconds_left = deadline - time.monotonic()
+        if seconds_left < 1:
+            break
+        config = types.GenerateContentConfig(
+            system_instruction=system,
+            tools=[types.Tool(function_declarations=tools)],
+            tool_config=types.ToolConfig(function_calling_config=types.FunctionCallingConfig(mode=mode)),
+            thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW),
+            http_options=types.HttpOptions(timeout=int(min(TIMEOUT_MS, seconds_left * 1000))),
+        )
+        try:
+            response = client.models.generate_content(model=model, contents=contents, config=config)
+            content = response.candidates[0].content if response.candidates else None
+            if content and any(part.function_call or (part.text and not part.thought) for part in content.parts or []):
+                return content
+            log.warning("%s gave an empty answer", model)
+        except errors.APIError as error:
+            if is_out_of_quota(model, error) and not out_of_quota:
+                out_of_quota = True
+                # An agent makes several calls in a row, so it can hit the limit halfway. Google says
+                # how long that lasts, and waiting a few seconds beats giving up on the work so far.
+                wait = seconds_to_wait(error)
+                if wait <= min(LONGEST_WAIT, deadline - time.monotonic() - 10):
+                    time.sleep(wait)
+        except httpx.HTTPError as error:
+            log.warning("%s didn't answer: %s", model, type(error).__name__)
     raise Busy if out_of_quota else NoAnswer

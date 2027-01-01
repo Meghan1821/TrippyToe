@@ -1,14 +1,15 @@
-"""The web API. POST /api/chat plans trips, and POST /api/guide answers questions with sources."""
+"""The web API. POST /api/chat plans trips, /api/assistant edits them, and /api/guide answers questions."""
 from contextlib import contextmanager
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, Header, HTTPException
 from google import genai
 
+from .assistant import edit_trip
 from .gemini import Busy, KeyRejected, NoAnswer, NotSetUp, make_client
 from .guide import answer_question
 from .planner import plan_trip
-from .schemas import ChatRequest, GuideAnswer, GuideQuestion, PlannerReply
+from .schemas import AssistantReply, AssistantRequest, ChatRequest, GuideAnswer, GuideQuestion, PlannerReply
 
 app = FastAPI(title="TrippyToe API", docs_url="/api/docs", openapi_url="/api/openapi.json")
 
@@ -63,3 +64,9 @@ def chat(request: ChatRequest, client: Gemini) -> PlannerReply:
 def guide(request: GuideQuestion, client: Gemini) -> GuideAnswer:
     with clear_errors("travel guide"):
         return answer_question(request, client)
+
+
+@app.post("/api/assistant", dependencies=[Depends(check_country)])
+def assistant(request: AssistantRequest, client: Gemini) -> AssistantReply:
+    with clear_errors("trip assistant"):
+        return edit_trip(request, client)

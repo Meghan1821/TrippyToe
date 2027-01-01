@@ -9,7 +9,7 @@ import { findOrGenerateDestination } from './destinationGenerator';
 import { MAX_NOTE, MAX_TITLE } from './planEdits';
 
 /** "13:30" to minutes after midnight. clock.js reads the page's own "1:30 pm" */
-const minutesOf = (time) => {
+export const minutesOf = (time) => {
   const [hours, minutes] = time.split(':').map(Number);
   return hours * 60 + minutes;
 };
