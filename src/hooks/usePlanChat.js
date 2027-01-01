@@ -1,30 +1,8 @@
 import { useCallback, useRef, useState } from 'react';
+import { postJSON } from '../utils/api';
 import { todayISO } from '../utils/dates';
 
-const TIMEOUT = 100000;
 const REMEMBER = 19; // the backend takes 20 messages at most
-const OFFLINE = 'Couldn’t reach the AI planner. Check your connection and try again.';
-
-async function ask(body) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIMEOUT);
-  try {
-    const response = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-      signal: controller.signal,
-    });
-    const answer = await response.json();
-    if (response.ok) return answer;
-    // FastAPI puts a sentence here for errors we expect, and a list for a request it can't read
-    throw new Error(typeof answer.detail === 'string' ? answer.detail : 'Something went wrong. Please try again.');
-  } catch (error) {
-    throw error instanceof TypeError || error instanceof SyntaxError || error.name === 'AbortError' ? new Error(OFFLINE) : error;
-  } finally {
-    clearTimeout(timer);
-  }
-}
 
 /** The conversation with the AI planner. `draft` is the latest trip it came up with. */
 export function usePlanChat(currency) {
@@ -42,7 +20,7 @@ export function usePlanChat(currency) {
     setError(null);
     setIsWaiting(true);
     try {
-      const { reply, trip } = await ask({ messages: next.slice(-REMEMBER), trip: draft, today: todayISO(), currency });
+      const { reply, trip } = await postJSON('/api/chat', { messages: next.slice(-REMEMBER), trip: draft, today: todayISO(), currency });
       if (turn !== latest.current) return true;
       setMessages([...next, { role: 'assistant', text: reply }]);
       if (trip) setDraft(trip);

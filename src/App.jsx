@@ -5,6 +5,7 @@ import SplashLoader        from './components/SplashLoader';
 import Navbar              from './components/Navbar';
 import SearchHero          from './components/SearchHero';
 import TripChat            from './components/TripChat';
+import AskGuide            from './components/AskGuide';
 import PlaceSelector       from './components/PlaceSelector';
 import ItineraryDisplay    from './components/ItineraryDisplay';
 import HotelSuggestions    from './components/HotelSuggestions';
@@ -48,6 +49,7 @@ const TRIP_SECTIONS = [
   { id: 'stay',          label: 'Stay' },
   { id: 'getting-there', label: 'Getting there' },
   { id: 'tips',          label: 'Tips' },
+  { id: 'guide',         label: 'Ask' },
 ];
 
 // Browsers and chat apps cope with links this long. Longer ones start to break.
@@ -113,6 +115,8 @@ export default function App() {
       : suggested;
   }, [activeDestination, start, days, budgetTier, selectedPlaceIds, plan]);
 
+  // The travel guide has read about the destinations in the catalogue, not about every place on earth
+  const hasGuide = Boolean(activeDestination && findDestinationById(activeDestination.id));
   const directions = activeDestination && destinationDirections(activeDestination);
   const forecast = useForecast(activeDestination, start, days);
   const route = useWaysThere(activeDestination, trip);
@@ -389,7 +393,7 @@ export default function App() {
           {/* ── Section links: the page is one long column on phones ── */}
           <nav aria-label="On this page" className="rail sticky top-0 z-20 mt-6 border-b border-line bg-white lg:hidden print:hidden">
             <div className="flex w-max gap-1 px-2.5">
-              {TRIP_SECTIONS.map(s => (
+              {TRIP_SECTIONS.filter(s => s.id !== 'guide' || hasGuide).map(s => (
                 <button key={s.id} onClick={() => scrollToSection(s.id)} className="min-h-[52px] px-2.5 font-bold hover:text-ember focus-visible:-outline-offset-4">
                   {s.label}
                 </button>
@@ -460,11 +464,13 @@ export default function App() {
               </section>
             </aside>
           </div>
+          {hasGuide && <AskGuide key={activeDestination.id} destination={activeDestination} />}
         </main>
       ) : (
         <main className="flex-1">
           <SearchHero onSearch={handleSearch} selectedCurrency={selectedCurrency} {...usual} paused={isCovered} />
           <TripChat chat={chat} selectedCurrency={selectedCurrency} onOpen={handleSearch} />
+          <AskGuide />
           <PopularDestinations onExplore={handleExploreById} selectedCurrency={selectedCurrency} />
           <PlanFeatures />
           <DestinationGrid onSelect={(dest) => handleSearch({ destination: dest, days: 4, budgetTier: 'midRange' })} />

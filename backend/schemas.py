@@ -1,14 +1,16 @@
 """The shapes of data that go in and out. Pydantic checks every one of them.
 
-`PlannerReply` is also sent to Gemini as a JSON schema, so the model has to answer in this
-shape. The descriptions are instructions the model reads.
+`PlannerReply` and `GuideDraft` are also sent to Gemini as a JSON schema, so the model has to
+answer in that shape. The descriptions are instructions the model reads.
 """
+import re
 from datetime import date
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, BeforeValidator, Field, model_validator
 
 MAX_DAYS = 14
+CITATION = r"\[(\d+(?:\s*,\s*\d+)*)\]"  # [2] or [1, 3]
 
 
 def _tidy(limit: int):
@@ -79,15 +81,51 @@ class ChatRequest(BaseModel):
     currency: Literal["INR", "USD", "EUR", "GBP", "JPY"] = "INR"
 
 
+class GuideQuestion(BaseModel):
+    question: str = Field(min_length=3, max_length=300)
+    destination_id: str | None = None  # only look in this destination's articles
+
+
+class GuideDraft(BaseModel):
+    """What the model sends back: the sources are still just numbers in the text."""
+    found: bool = Field(description="Whether the passages answer the question")
+    answer: str = Field(min_length=1, max_length=2000, description="The answer, with the numbers of its passages, like [2]")
+
+    @model_validator(mode="after")
+    def cites_something(self):
+        if self.found and not cited_numbers(self.answer):
+            raise ValueError("The answer has no sources")
+        return self
+
+
+class Source(BaseModel):
+    number: int
+    title: str
+    section: str
+    url: str
+
+
+class GuideAnswer(BaseModel):
+    found: bool
+    answer: str
+    sources: list[Source]
+
+
+def cited_numbers(text: str) -> list[int]:
+    """[2, 1] for "Take the train [2], not the bus [1, 2]." """
+    groups = re.findall(CITATION, text)
+    return list(dict.fromkeys(int(n) for group in groups for n in re.findall(r"\d+", group)))
+
+
 # Limits on sizes and patterns make a schema too complex for Gemini, which then refuses it
 _LIMITS = {"pattern", "minLength", "maxLength", "minItems", "maxItems", "minimum", "maximum", "exclusiveMinimum"}
 
 
-def schema_for_model() -> dict:
-    """PlannerReply as JSON schema, without the limits. Pydantic still checks those afterwards."""
+def schema_for_model(shape: type[BaseModel]) -> dict:
+    """`shape` as JSON schema, without the limits. Pydantic still checks those afterwards."""
     def strip(node):
         if isinstance(node, dict):
             return {key: strip(value) for key, value in node.items() if key not in _LIMITS}
         return [strip(item) for item in node] if isinstance(node, list) else node
 
-    return strip(PlannerReply.model_json_schema())
+    return strip(shape.model_json_schema())

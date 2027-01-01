@@ -16,6 +16,7 @@ Requires Node 18+.
 ## Features
 
 - **AI trip planner**: describe a trip in your own words and get a day-by-day plan, then ask for changes. See [AI trip planner](#ai-trip-planner) below.
+- **Travel guide**: ask a question about a place and get a short answer with links to the articles it came from. See [Travel guide](#travel-guide) below.
 - **Search & autocomplete** across the destination catalogue. Unknown places get a generated plan.
 - **Day-by-day itinerary** with morning, afternoon and evening activities, paced by how long each place takes (`src/utils/pacing.js`). If the places need more days than the trip has, the page says so and offers to add them. It recalculates when you toggle attractions, change the dates or number of days or switch budget tier.
 - **Editable plan**: drag stops within a day or to another day, change times, add your own stops and notes, remove what you don't want. Edits are kept in the link (`plan=…`, see `src/utils/planEdits.js`), so sharing and saved trips include them.
@@ -46,20 +47,42 @@ TripChat.jsx ──POST /api/chat──▶ FastAPI (backend/main.py) ──▶ G
 1. **The request.** The browser sends the whole conversation and the current plan each time. The backend stores nothing, so it fits serverless hosting.
 2. **The prompt** (`backend/prompt.py`). Rules, today's date, and a catalogue of the site's 59 destinations with ids, visit lengths and daily costs. The catalogue keeps the model to places the app can show.
 3. **Structured output** (`backend/schemas.py`). One set of Pydantic models is the JSON schema Gemini has to follow, the check on its answer, and the API's own documentation at `/api/docs`.
-4. **Checks** (`backend/planner.py`). A schema guarantees the shape of an answer, not that it is true. Made-up ids are dropped, stops are put in time order, and past dates are removed. An answer with days missing is refused. If the first model is busy, out of quota or gives a bad answer, it gets one more try, and then a second model takes over. The small, fast model goes first: in testing on the free tier the bigger one often took over 45 seconds.
+4. **Checks** (`backend/planner.py`, `backend/gemini.py`). A schema guarantees the shape of an answer, not that it is true. Made-up ids are dropped, stops are put in time order, and past dates are removed. An answer with days missing is refused. If the first model is busy, out of quota or gives a bad answer, it gets one more try, and then a second model takes over. The small, fast model goes first: in testing on the free tier the bigger one often took over 45 seconds.
 5. **Sums stay in code.** The model only reads "₹40,000 for all of us" into an amount, a currency and who it covers. `src/utils/chatTrip.js` and `costs.js` work out the cost.
 6. **Opening the trip.** The plan becomes an edited plan in the link, so maps, editing, saving and sharing work as for any other trip.
 
 Two kinds of tests: `tests/` uses a stand-in for Gemini and checks our code. `evals/` sends 10 conversations to the real model and scores each answer with plain rules, such as the right number of days, real place ids and no overlapping stops.
 
-### Setting it up (free)
+## Travel guide
+
+This is retrieval-augmented generation (RAG). A model on its own answers from memory, which can be wrong and has no sources. Here it gets the right passages to read first, and may use nothing else.
+
+```
+Once, on a developer's computer (backend/build_library.py):
+Wikivoyage articles ──▶ passages of about 1,500 characters ──▶ a vector for each ──▶ backend/library/
+
+For every question (backend/guide.py):
+question ──▶ its vector ──▶ the 6 closest passages ──▶ Gemini answers from them ──▶ sources checked ──▶ page
+```
+
+1. **Passages.** Articles are cut by section ("Get in", "Eat", "Stay safe"), keeping paragraphs whole. A whole article would bury the one useful line, and a single sentence would lose what it is about.
+2. **Embeddings** (`backend/library.py`). Gemini turns each passage into 768 numbers that stand for its meaning, so "will I feel sick when I arrive?" finds a passage on altitude.
+3. **Vector search.** The question gets a vector too. Multiplying it with all the others gives their cosine similarity, and the 6 highest win. With about a thousand passages this takes a few milliseconds in NumPy, so there is no vector database to run. With hundreds of thousands, one such as pgvector would be the next step.
+4. **The answer** (`backend/guide.py`). The passages are numbered in the prompt, and the model has to cite them like `[2]`. An answer without a citation is refused and asked for again. Numbers that don't exist are removed, and the rest become links to the exact version of the article that was read.
+5. **"I don't know" is allowed.** The model reports whether the passages answer the question, and the page says so if they don't.
+
+The checks prove that an answer has real sources, not that it reads them correctly. `evals/guide.py` measures that with questions whose right article and key fact are known, including some the guide should decline.
+
+The articles are by [Wikivoyage](https://en.wikivoyage.org/) contributors, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). That licence also covers the text in `backend/library/`, and the page credits them under each answer. To refresh the articles, run `python -m backend.build_library`.
+
+## Setting up the AI features (free)
 
 1. Create a key at [Google AI Studio](https://aistudio.google.com/apikey), in a project without billing so it can never cost money.
 2. In Vercel: **Settings > Environment Variables**, add `GEMINI_API_KEY` for Production and Preview, then redeploy.
 
 Good to know: the free tier has [limits](https://aistudio.google.com/rate-limit) shared by everyone using the site, and Google may use what people type to improve its products. Its [terms](https://ai.google.dev/gemini-api/terms) don't allow offering the free tier to people in the EEA, Switzerland or the UK, so `backend/main.py` turns them away there.
 
-### Working on it
+### Working on them
 
 ```bash
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
@@ -69,6 +92,7 @@ uvicorn api.index:app --reload --port 8000          # next to `npm run dev`, whi
 
 pytest                                              # no key needed
 python -m evals.run                                 # or --url https://trippy-toe.vercel.app
+python -m evals.guide                               # the same for the travel guide
 ```
 
 Run `npm run catalogue` after changing `src/data`, so the planner knows about it.
@@ -77,7 +101,9 @@ Run `npm run catalogue` after changing `src/data`, so the planner knows about it
 
 ```
 api/index.py                    # Where Vercel starts the Python backend
-backend/                        # AI planner: main (web API), planner, prompt, schemas, catalogue
+backend/                        # main (web API), gemini (calls and errors), schemas
+                                # AI planner: planner, prompt, catalogue
+                                # Travel guide: guide, library (search), build_library
 evals/                          # Scores the real model's answers
 tests/                          # Backend tests, without the real model
 src/
@@ -102,6 +128,7 @@ src/
 │   ├── usePlaceSearch.js       # Finding the place of a stop someone adds
 │   └── useLocalStorage.js      # Persisted state
 ├── utils/
+│   ├── api.js                  # Calls the Python backend
 │   ├── aiPlanner.js            # Itinerary generator for the search form (rules, not AI)
 │   ├── chatTrip.js             # Turns the AI planner's trip into the app's
 │   ├── pacing.js               # How much fits in a day, and sharing places out over a trip
@@ -118,7 +145,7 @@ src/
 │   └── image.js                # Picks photo URLs at the rendered size
 ├── globe/                      # 3D globe (three.js, loaded after the page): scene + landmark models
 └── components/
-    ├── SplashLoader, Navbar, SearchHero, HeroGlobe, TripChat
+    ├── SplashLoader, Navbar, SearchHero, HeroGlobe, TripChat, AskGuide
     ├── PopularDestinations, PlanFeatures, DestinationGrid
     ├── TripSummary, TripDates, TierPicker, DayWeather
     ├── OriginPicker, TravellersStepper, Stepper
