@@ -1,0 +1,84 @@
+"""The shapes of data that go in and out. Pydantic checks every one of them.
+
+`PlannerReply` is also sent to Gemini as a JSON schema, so the model has to answer in this
+shape. The descriptions are instructions the model reads.
+"""
+from datetime import date
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, BeforeValidator, Field
+
+MAX_DAYS = 14
+
+
+def _tidy(limit: int):
+    """Collapse line breaks and cut long text, instead of rejecting a good answer for it."""
+    return BeforeValidator(lambda v: " ".join(v.split())[:limit] if isinstance(v, str) else v)
+
+
+Title = Annotated[str, _tidy(80)]
+Note = Annotated[str, _tidy(200)]
+ReplyText = Annotated[str, _tidy(800)]
+
+
+class Stop(BaseModel):
+    time: str = Field(pattern=r"^([01]\d|2[0-3]):[0-5]\d$", description="24-hour start time, such as 09:30")
+    title: Title = Field(min_length=1, description="What to do, in a few words")
+    note: Note = Field(default="", description="One short, practical sentence. May be empty.")
+    place_id: str | None = Field(
+        default=None,
+        description="The id of this place under the chosen destination in the catalogue, or null if it is not listed",
+    )
+
+
+class Day(BaseModel):
+    stops: list[Stop] = Field(min_length=1, max_length=8)
+
+
+class Budget(BaseModel):
+    amount: float = Field(gt=0)
+    currency: Literal["INR", "USD", "EUR", "GBP", "JPY"]
+    covers: Literal["whole_group", "one_person"]
+
+
+class Trip(BaseModel):
+    destination_id: str | None = Field(default=None, description="The id from the catalogue, or null if it is not listed")
+    destination_name: Title = Field(min_length=1)
+    country: Title
+    origin_city: Title | None = Field(default=None, description="Where they set off from, only if they said")
+    start_date: date | None = Field(default=None, description="Only if they gave a date")
+    travellers: int = Field(ge=1, le=12)
+    style: Literal["budget", "midRange", "luxury"]
+    budget: Budget | None = Field(default=None, description="Only if they gave an amount")
+    days: list[Day] = Field(min_length=1, max_length=MAX_DAYS, description="One entry for each day, in order")
+
+
+class PlannerReply(BaseModel):
+    reply: ReplyText = Field(min_length=1, description="What to say to the traveller, in one to three sentences")
+    trip: Trip | None = Field(default=None, description="The full, updated trip, or null if there is no plan yet")
+
+
+class Message(BaseModel):
+    role: Literal["user", "assistant"]
+    text: str = Field(min_length=1, max_length=1000)
+
+
+class ChatRequest(BaseModel):
+    messages: list[Message] = Field(min_length=1, max_length=20)
+    trip: Trip | None = None  # the plan so far, so the traveller can ask for changes
+    today: date
+    currency: Literal["INR", "USD", "EUR", "GBP", "JPY"] = "INR"
+
+
+# Limits on sizes and patterns make a schema too complex for Gemini, which then refuses it
+_LIMITS = {"pattern", "minLength", "maxLength", "minItems", "maxItems", "minimum", "maximum", "exclusiveMinimum"}
+
+
+def schema_for_model() -> dict:
+    """PlannerReply as JSON schema, without the limits. Pydantic still checks those afterwards."""
+    def strip(node):
+        if isinstance(node, dict):
+            return {key: strip(value) for key, value in node.items() if key not in _LIMITS}
+        return [strip(item) for item in node] if isinstance(node, list) else node
+
+    return strip(PlannerReply.model_json_schema())
