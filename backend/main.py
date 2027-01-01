@@ -4,7 +4,7 @@ from typing import Annotated
 from fastapi import Depends, FastAPI, Header, HTTPException
 from google import genai
 
-from .planner import Busy, NoAnswer, NotSetUp, make_client, plan_trip
+from .planner import Busy, KeyRejected, NoAnswer, NotSetUp, make_client, plan_trip
 from .schemas import ChatRequest, PlannerReply
 
 app = FastAPI(title="TrippyToe API", docs_url="/api/docs", openapi_url="/api/openapi.json")
@@ -39,8 +39,8 @@ def chat(
         raise HTTPException(451, "The AI planner isn’t available in your country yet. The search form above still works.")
     try:
         return plan_trip(request, client)
-    except NotSetUp:
-        raise HTTPException(503, "The AI planner isn’t set up yet.")
+    except KeyRejected:
+        raise HTTPException(503, "The AI planner’s key isn’t working.")
     except Busy:
         raise HTTPException(429, "The AI planner has reached its free limit. Try again in a minute, or tomorrow.")
     except NoAnswer:

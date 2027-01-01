@@ -21,7 +21,11 @@ TIMEOUT_MS = 45_000
 
 
 class NotSetUp(Exception):
-    """There is no working API key."""
+    """There is no API key."""
+
+
+class KeyRejected(Exception):
+    """Google doesn't accept the API key."""
 
 
 class Busy(Exception):
@@ -85,7 +89,7 @@ def plan_trip(request: ChatRequest, client: genai.Client) -> PlannerReply:
         except errors.APIError as error:
             log.warning("%s failed: %s %s", model, error.code, error.status)
             if error.code in (401, 403) or "API key" in str(error):
-                raise NotSetUp from error
+                raise KeyRejected from error
             out_of_quota = out_of_quota or error.code == 429
         except (ValidationError, httpx.HTTPError) as error:
             # Only the kind of error: the details can hold what the traveller wrote
