@@ -2,6 +2,10 @@
 
     python -m evals.run                                      # the backend on this computer
     python -m evals.run --url https://trippy-toe.vercel.app  # the live site
+    python -m evals.run --answers answers.json               # answers collected earlier
+
+The last one is for preview links, which need a Vercel sign-in. The file lists the last answer
+of each case, in order, as the API returned it.
 
 Every message uses some of the free Gemini quota.
 """
@@ -36,13 +40,17 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--url", default="http://127.0.0.1:8000")
     parser.add_argument("--pause", type=float, default=5, help="seconds between messages, for the free limit")
+    parser.add_argument("--answers", type=Path, help="score the answers in this file instead of asking for new ones")
     args = parser.parse_args()
+    cases = json.loads((Path(__file__).parent / "cases.json").read_text(encoding="utf-8"))
+    saved = json.loads(args.answers.read_text(encoding="utf-8")) if args.answers else None
 
     passed = total = 0
-    for case in json.loads((Path(__file__).parent / "cases.json").read_text(encoding="utf-8")):
+    for i, case in enumerate(cases):
         started = time.monotonic()
         try:
-            checks = score(case, converse(args.url.rstrip("/"), case["messages"], args.pause))
+            answer = saved[i] if saved else converse(args.url.rstrip("/"), case["messages"], args.pause)
+            checks = score(case, answer)
         except httpx.HTTPError as error:
             checks = {f"got an answer ({error})": False}
         failed = [name for name, ok in checks.items() if not ok]
