@@ -46,7 +46,7 @@ TripChat.jsx ──POST /api/chat──▶ FastAPI (backend/main.py) ──▶ G
 1. **The request.** The browser sends the whole conversation and the current plan each time. The backend stores nothing, so it fits serverless hosting.
 2. **The prompt** (`backend/prompt.py`). Rules, today's date, and a catalogue of the site's 59 destinations with ids, visit lengths and daily costs. The catalogue keeps the model to places the app can show.
 3. **Structured output** (`backend/schemas.py`). One set of Pydantic models is the JSON schema Gemini has to follow, the check on its answer, and the API's own documentation at `/api/docs`.
-4. **Checks** (`backend/planner.py`). A schema guarantees the shape of an answer, not that it is true. Made-up ids are dropped, stops are put in time order, and past dates are removed. If the first model is busy, out of quota or gives a bad answer, a second one is tried. The small, fast model goes first: in testing on the free tier the bigger one often took over 45 seconds.
+4. **Checks** (`backend/planner.py`). A schema guarantees the shape of an answer, not that it is true. Made-up ids are dropped, stops are put in time order, and past dates are removed. An answer with days missing is refused. If the first model is busy, out of quota or gives a bad answer, it gets one more try, and then a second model takes over. The small, fast model goes first: in testing on the free tier the bigger one often took over 45 seconds.
 5. **Sums stay in code.** The model only reads "₹40,000 for all of us" into an amount, a currency and who it covers. `src/utils/chatTrip.js` and `costs.js` work out the cost.
 6. **Opening the trip.** The plan becomes an edited plan in the link, so maps, editing, saving and sharing work as for any other trip.
 
