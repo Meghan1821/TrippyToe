@@ -52,11 +52,16 @@ ARTICLES = {
 }
 
 # The sections travellers ask about, and how many passages to keep of each. The start of a section
-# is its overview. Lists of hotels and restaurants go out of date fastest, so "Sleep" is left out.
+# is its overview.
 SECTIONS = {
     "Understand": 3, "Get in": 2, "Get around": 2, "See": 2, "Do": 1, "Buy": 1, "Eat": 2, "Drink": 1,
     "Stay safe": 2, "Stay healthy": 1, "Respect": 1,
 }
+# Left out, because travellers rarely ask and they would push out the climate and the culture
+SKIPPED_PARTS = {"History", "Politics", "Economy", "Tourist information", "Visitor information", "Read", "Listen", "Watch"}
+# Entries for single hotels, restaurants and shops go out of date fastest. They have a phone number.
+# There is no "Sleep" above for the same reason.
+WITHOUT_ENTRIES = {"Buy", "Eat", "Drink"}
 SIZE = 1500  # characters in a passage, about 350 tokens
 
 BATCH = 20  # passages in one request
@@ -69,8 +74,13 @@ def download(title: str) -> dict:
         "action": "query", "titles": title, "redirects": 1, "format": "json", "formatversion": 2,
         "prop": "extracts|revisions", "explaintext": 1, "exsectionformat": "wiki", "rvprop": "ids",
     }
-    response = httpx.get(API, params=params, headers={"User-Agent": "travel-guide-builder/1.0"}, timeout=30)
+    for _ in range(20):
+        response = httpx.get(API, params=params, headers={"User-Agent": "travel-guide-builder/1.0"}, timeout=30)
+        if response.status_code != 429:
+            break
+        time.sleep(int(response.headers.get("retry-after", 60)) + 1)  # Wikivoyage says how long to wait
     response.raise_for_status()
+    time.sleep(1)
     page = response.json()["query"]["pages"][0]
     if page.get("missing"):
         raise SystemExit(f"Wikivoyage has no article called {title!r}")
@@ -90,6 +100,15 @@ def split(text: str, size: int = SIZE) -> list[str]:
     return pieces + [current] if current else pieces
 
 
+def tidy(section: str, text: str) -> str:
+    """Drops the parts we don't want, and turns smaller headings into "By train:"."""
+    first, *rest = re.split(r"^=== *([^=].*?) *===$", text, flags=re.M)
+    text = first + "".join(f"=== {name} ==={body}" for name, body in zip(rest[::2], rest[1::2]) if name not in SKIPPED_PARTS)
+    if section in WITHOUT_ENTRIES:
+        text = "\n".join(line for line in text.split("\n") if "☏" not in line)
+    return re.sub(r"^=+ *(.*?) *=+$", r"\1:", text, flags=re.M)
+
+
 def to_passages(page: dict, destination_ids: list[str]) -> list[dict]:
     # re.split gives [introduction, heading, text, heading, text, ...]
     intro, *rest = re.split(r"^== *([^=].*?) *==$", page["extract"], flags=re.M)
@@ -98,7 +117,7 @@ def to_passages(page: dict, destination_ids: list[str]) -> list[dict]:
     url = f'https://en.wikivoyage.org/w/index.php?oldid={page["revisions"][0]["revid"]}'
     passages = []
     for heading, text, keep in sections:
-        text = re.sub(r"^=+ *(.*?) *=+$", r"\1:", text, flags=re.M)  # smaller headings become "By train:"
+        text = tidy(heading, text)
         passages += [
             {"title": page["title"], "section": heading, "url": url, "destination_ids": destination_ids, "text": piece}
             for piece in split(text)[:keep] if len(piece) > 80

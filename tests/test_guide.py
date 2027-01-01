@@ -7,7 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from backend import library
-from backend.build_library import ARTICLES, split, to_passages
+from backend.build_library import ARTICLES, split, tidy, to_passages
 from backend.catalogue import BY_ID
 from backend.main import app, gemini_client
 
@@ -110,6 +110,11 @@ def test_articles_are_cut_into_sections_without_the_hotels():
     assert [p["section"] for p in passages] == ["Overview", "Get in"]
     assert passages[1]["text"].startswith("By train:\nFast trains.")
     assert passages[0]["url"].endswith("oldid=7")
+
+
+def test_old_news_and_single_restaurants_are_left_out():
+    assert tidy("Understand", "Big city.\n=== History ===\nOld.\n=== Climate ===\nHot.") == "Big city.\nClimate:\nHot."
+    assert tidy("Eat", "Try dosa.\nCafe X, ☏ 123.") == "Try dosa."
 
 
 def test_split_keeps_paragraphs_whole_and_cuts_long_ones_between_sentences():

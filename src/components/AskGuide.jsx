@@ -12,7 +12,7 @@ const HERE = ['How do I get around?', 'What food should I try?', 'Is it safe for
 
 /** The answer, with each [1] in it as a link to that source */
 function AnswerText({ text, sources }) {
-  return text.split(/(\[\d+\])/).map((part, i) => {
+  return text.split(/\s*(\[\d+\])/).map((part, i) => {
     const source = sources.find(({ number }) => part === `[${number}]`);
     return source
       ? <a key={i} href={source.url} target="_blank" rel="noopener noreferrer" aria-label={`Source ${source.number}, opens in a new tab`} className="mx-0.5 rounded px-1 py-1 text-[15px] font-bold text-ember-dark underline">{source.number}</a>
