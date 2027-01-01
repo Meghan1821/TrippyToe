@@ -116,7 +116,7 @@ export default function TripChat({ chat, selectedCurrency, onOpen }) {
               <span className="sr-only">{m.role === 'user' ? 'You: ' : 'AI planner: '}</span>{m.text}
             </p>
           ))}
-          {isWaiting && <p className="flex-none animate-pulse self-start rounded-2xl bg-sea-dark px-4 py-3">Planning… this can take up to half a minute.</p>}
+          {isWaiting && <p className="flex-none animate-pulse self-start rounded-2xl bg-sea-dark px-4 py-3">Planning… this usually takes a few seconds.</p>}
         </div>
 
         {draft && (

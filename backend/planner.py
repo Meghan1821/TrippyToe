@@ -14,10 +14,11 @@ from .schemas import ChatRequest, PlannerReply, Trip, schema_for_model
 
 log = logging.getLogger(__name__)
 
-# Tried in order. The second is smaller and has its own free quota, so it covers for the first
-# when that is busy, used up for the day, or gives an answer that doesn't pass the checks.
-MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
-TIMEOUT_MS = 45_000
+# Tried in order. The small model goes first: on the free tier it answers in a few seconds, where
+# the bigger one was often overloaded. The second covers for it when it is busy, has used up its
+# quota, or gives an answer that doesn't pass the checks.
+MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
+TIMEOUT_MS = 30_000
 
 
 class NotSetUp(Exception):
