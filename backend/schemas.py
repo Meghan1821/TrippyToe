@@ -68,3 +68,17 @@ class ChatRequest(BaseModel):
     trip: Trip | None = None  # the plan so far, so the traveller can ask for changes
     today: date
     currency: Literal["INR", "USD", "EUR", "GBP", "JPY"] = "INR"
+
+
+# Limits on sizes and patterns make a schema too complex for Gemini, which then refuses it
+_LIMITS = {"pattern", "minLength", "maxLength", "minItems", "maxItems", "minimum", "maximum", "exclusiveMinimum"}
+
+
+def schema_for_model() -> dict:
+    """PlannerReply as JSON schema, without the limits. Pydantic still checks those afterwards."""
+    def strip(node):
+        if isinstance(node, dict):
+            return {key: strip(value) for key, value in node.items() if key not in _LIMITS}
+        return [strip(item) for item in node] if isinstance(node, list) else node
+
+    return strip(PlannerReply.model_json_schema())

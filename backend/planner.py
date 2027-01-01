@@ -10,7 +10,7 @@ from pydantic import ValidationError
 
 from .catalogue import BY_ID, BY_NAME
 from .prompt import system_prompt
-from .schemas import ChatRequest, PlannerReply, Trip
+from .schemas import ChatRequest, PlannerReply, Trip, schema_for_model
 
 log = logging.getLogger(__name__)
 
@@ -78,7 +78,7 @@ def plan_trip(request: ChatRequest, client: genai.Client) -> PlannerReply:
     config = types.GenerateContentConfig(
         system_instruction=system_prompt(request.today, request.currency),
         response_mime_type="application/json",
-        response_json_schema=PlannerReply.model_json_schema(),
+        response_json_schema=schema_for_model(),
         thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW),
     )
     out_of_quota = False
@@ -87,7 +87,7 @@ def plan_trip(request: ChatRequest, client: genai.Client) -> PlannerReply:
             response = client.models.generate_content(model=model, contents=to_contents(request), config=config)
             answer = PlannerReply.model_validate_json(response.text or "")
         except errors.APIError as error:
-            log.warning("%s failed: %s %s", model, error.code, error.status)
+            log.warning("%s failed: %s %s %s", model, error.code, error.status, error.message)
             if error.code in (401, 403) or "API key" in str(error):
                 raise KeyRejected from error
             out_of_quota = out_of_quota or error.code == 429

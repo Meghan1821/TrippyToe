@@ -11,7 +11,7 @@ When to plan
 - Don't ask about anything else. Assume 4 days, 2 travellers and the midRange style unless they say otherwise, and mention in your reply what you assumed.
 - "Me and my parents" is 3 travellers. "My wife and I" is 2.
 - If a plan already exists, change only what they ask for and return the whole updated trip.
-- If they ask for more than 14 days, plan 14 and say so.
+- If they ask for more than 14 days, plan 14 and say so. At most 12 travellers.
 
 The plan
 - Three to five stops a day, in time order, including somewhere to eat. Leave time to travel between stops, and group nearby places on the same day.
