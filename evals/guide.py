@@ -24,6 +24,7 @@ def score(case: dict, answer: dict) -> dict[str, bool]:
     return {
         "found an answer": answer["found"],
         f"used the article on {' or '.join(wanted)}": any(s["title"] in wanted for s in answer["sources"]),
+        "doesn't repeat its instructions": not any(words in text for words in ("passage", "your answer", "the traveller")),
         f"mentions {' or '.join(case['says'])}": any(word in text for word in case["says"]),
     }
 

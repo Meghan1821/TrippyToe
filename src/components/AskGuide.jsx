@@ -118,7 +118,7 @@ export default function AskGuide({ destination = null }) {
         {error && <p role="alert" className="mt-6 rounded-xl bg-blush px-4 py-3 font-semibold">{error}</p>}
 
         <p className="mt-6 max-w-[75ch] text-[15px] leading-relaxed text-muted">
-          AI can get details wrong, so check anything important. Questions go to Google’s Gemini, which may use them to improve its products. Leave out names and other private details. For ages 18 and over.
+          AI can get details wrong and articles go out of date, so check prices, opening times, visas and safety before you go. Questions go to Google’s Gemini, which may use them to improve its products. Leave out names and other private details. For ages 18 and over.
         </p>
       </div>
     </section>

@@ -41,5 +41,5 @@ def test_guide_answers_are_scored_on_source_and_fact():
     case = {"source": ["Iceland", "Norway"], "says": ["tromsø"]}
     answer = {"found": True, "answer": "Go to Tromsø [1].", "sources": [{"title": "Norway"}]}
     assert all(guide.score(case, answer).values())
-    assert list(guide.score(case, answer | {"sources": [{"title": "Fiji"}]}).values()) == [True, False, True]
+    assert list(guide.score(case, answer | {"sources": [{"title": "Fiji"}]}).values()) == [True, False, True, True]
     assert guide.score({"found": False}, answer) == {"says it doesn't know": False}
