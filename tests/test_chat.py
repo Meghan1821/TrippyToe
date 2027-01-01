@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 from google.genai import errors
 
 from backend.main import app, gemini_client
-from backend.planner import MODELS
+from backend.gemini import MODELS
 from backend.schemas import PlannerReply
 
 ASK = {"messages": [{"role": "user", "text": "2 days in Kerala"}], "today": "2027-01-01"}

@@ -1,11 +1,14 @@
-"""The web API: POST /api/chat takes the conversation so far and returns a reply and a trip."""
+"""The web API. POST /api/chat plans trips, and POST /api/guide answers questions with sources."""
+from contextlib import contextmanager
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, Header, HTTPException
 from google import genai
 
-from .planner import Busy, KeyRejected, NoAnswer, NotSetUp, make_client, plan_trip
-from .schemas import ChatRequest, PlannerReply
+from .gemini import Busy, KeyRejected, NoAnswer, NotSetUp, make_client
+from .guide import answer_question
+from .planner import plan_trip
+from .schemas import ChatRequest, GuideAnswer, GuideQuestion, PlannerReply
 
 app = FastAPI(title="TrippyToe API", docs_url="/api/docs", openapi_url="/api/openapi.json")
 
@@ -16,11 +19,32 @@ NO_FREE_TIER = set(
 )
 
 
+def check_country(x_vercel_ip_country: Annotated[str | None, Header()] = None):
+    if x_vercel_ip_country in NO_FREE_TIER:
+        raise HTTPException(451, "The AI features aren’t available in your country yet. The rest of TrippyToe still works.")
+
+
 def gemini_client() -> genai.Client:
     try:
         return make_client()
     except NotSetUp:
-        raise HTTPException(503, "The AI planner isn’t set up yet.")
+        raise HTTPException(503, "The AI features aren’t set up yet.")
+
+
+Gemini = Annotated[genai.Client, Depends(gemini_client)]
+
+
+@contextmanager
+def clear_errors(name: str):
+    """Turns what can go wrong with Gemini into a status code and a sentence for the page."""
+    try:
+        yield
+    except KeyRejected:
+        raise HTTPException(503, f"The {name}’s key isn’t working.")
+    except Busy:
+        raise HTTPException(429, f"The {name} has reached its free limit. Try again in a minute, or tomorrow.")
+    except NoAnswer:
+        raise HTTPException(502, f"The {name} didn’t answer properly. Please try again.")
 
 
 @app.get("/api/health")
@@ -28,20 +52,14 @@ def health():
     return {"ok": True}
 
 
-# A plain `def`: FastAPI runs it in a thread, so one slow answer doesn't hold up other people
-@app.post("/api/chat")
-def chat(
-    request: ChatRequest,
-    client: Annotated[genai.Client, Depends(gemini_client)],
-    x_vercel_ip_country: Annotated[str | None, Header()] = None,
-) -> PlannerReply:
-    if x_vercel_ip_country in NO_FREE_TIER:
-        raise HTTPException(451, "The AI planner isn’t available in your country yet. The search form above still works.")
-    try:
+# Plain `def`s: FastAPI runs them in a thread, so one slow answer doesn't hold up other people
+@app.post("/api/chat", dependencies=[Depends(check_country)])
+def chat(request: ChatRequest, client: Gemini) -> PlannerReply:
+    with clear_errors("AI planner"):
         return plan_trip(request, client)
-    except KeyRejected:
-        raise HTTPException(503, "The AI planner’s key isn’t working.")
-    except Busy:
-        raise HTTPException(429, "The AI planner has reached its free limit. Try again in a minute, or tomorrow.")
-    except NoAnswer:
-        raise HTTPException(502, "The AI planner didn’t answer properly. Please try again.")
+
+
+@app.post("/api/guide", dependencies=[Depends(check_country)])
+def guide(request: GuideQuestion, client: Gemini) -> GuideAnswer:
+    with clear_errors("travel guide"):
+        return answer_question(request, client)

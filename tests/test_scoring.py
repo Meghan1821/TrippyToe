@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from backend.catalogue import BY_ID
+from evals import guide
 from evals.scoring import score
 
 CASE = {"expect": {"destination_id": "goa", "days": 1, "travellers": 2}}
@@ -34,3 +35,11 @@ def test_cases_use_destinations_that_exist():
     cases = json.loads((Path(__file__).parent.parent / "evals/cases.json").read_text(encoding="utf-8"))
     wanted = {c["expect"].get("destination_id") for c in cases} - {None}
     assert wanted <= BY_ID.keys()
+
+
+def test_guide_answers_are_scored_on_source_and_fact():
+    case = {"source": ["Iceland", "Norway"], "says": ["tromsø"]}
+    answer = {"found": True, "answer": "Go to Tromsø [1].", "sources": [{"title": "Norway"}]}
+    assert all(guide.score(case, answer).values())
+    assert list(guide.score(case, answer | {"sources": [{"title": "Fiji"}]}).values()) == [True, False, True, True]
+    assert guide.score({"found": False}, answer) == {"says it doesn't know": False}
