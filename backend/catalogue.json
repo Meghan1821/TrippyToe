@@ -1,0 +1,1729 @@
+[
+ {
+  "id": "taj-mahal",
+  "name": "Taj Mahal (Agra)",
+  "country": "India",
+  "best_time": "October to March",
+  "usd_per_person_per_day": {
+   "budget": 20,
+   "midRange": 61,
+   "luxury": 372
+  },
+  "places": [
+   {
+    "id": "taj-mahal-monument",
+    "name": "Taj Mahal Complex",
+    "duration": "3 Hours"
+   },
+   {
+    "id": "agra-fort",
+    "name": "Agra Fort",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "mehtab-bagh",
+    "name": "Mehtab Bagh",
+    "duration": "1.5 Hours"
+   }
+  ]
+ },
+ {
+  "id": "goa",
+  "name": "Goa",
+  "country": "India",
+  "best_time": "November to February",
+  "usd_per_person_per_day": {
+   "budget": 19,
+   "midRange": 67,
+   "luxury": 292
+  },
+  "places": [
+   {
+    "id": "calangute-beach",
+    "name": "Calangute Beach",
+    "duration": "3 Hours"
+   },
+   {
+    "id": "bom-jesus-basilica",
+    "name": "Basilica of Bom Jesus",
+    "duration": "1.5 Hours"
+   },
+   {
+    "id": "dudhsagar-waterfalls",
+    "name": "Dudhsagar Waterfalls",
+    "duration": "4 Hours"
+   }
+  ]
+ },
+ {
+  "id": "paris",
+  "name": "Paris",
+  "country": "France",
+  "best_time": "April to October",
+  "usd_per_person_per_day": {
+   "budget": 78,
+   "midRange": 194,
+   "luxury": 830
+  },
+  "places": [
+   {
+    "id": "eiffel-tower",
+    "name": "Eiffel Tower",
+    "duration": "2-3 Hours"
+   },
+   {
+    "id": "louvre-museum",
+    "name": "Louvre Museum",
+    "duration": "4 Hours"
+   },
+   {
+    "id": "notre-dame",
+    "name": "Notre-Dame Cathedral",
+    "duration": "1.5 Hours"
+   },
+   {
+    "id": "arc-de-triomphe",
+    "name": "Arc de Triomphe",
+    "duration": "1 Hour"
+   },
+   {
+    "id": "champs-elysees",
+    "name": "Champs-Élysées",
+    "duration": "2 Hours"
+   }
+  ]
+ },
+ {
+  "id": "tokyo",
+  "name": "Tokyo",
+  "country": "Japan",
+  "best_time": "March to May & September to November",
+  "usd_per_person_per_day": {
+   "budget": 49,
+   "midRange": 144,
+   "luxury": 660
+  },
+  "places": [
+   {
+    "id": "shibuya-crossing",
+    "name": "Shibuya Crossing",
+    "duration": "1 Hour"
+   },
+   {
+    "id": "sensoji-temple",
+    "name": "Senso-ji Temple",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "tokyo-skytree",
+    "name": "Tokyo Skytree",
+    "duration": "2-3 Hours"
+   },
+   {
+    "id": "harajuku-takeshita",
+    "name": "Takeshita Street (Harajuku)",
+    "duration": "2 Hours"
+   }
+  ]
+ },
+ {
+  "id": "bali",
+  "name": "Bali",
+  "country": "Indonesia",
+  "best_time": "April to October",
+  "usd_per_person_per_day": {
+   "budget": 28,
+   "midRange": 94,
+   "luxury": 480
+  },
+  "places": [
+   {
+    "id": "ubud-monkey-forest",
+    "name": "Ubud Sacred Monkey Forest",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "uluwatu-temple",
+    "name": "Uluwatu Temple",
+    "duration": "3 Hours"
+   },
+   {
+    "id": "tegallalang-rice",
+    "name": "Tegallalang Rice Terraces",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "tanah-lot",
+    "name": "Tanah Lot Temple",
+    "duration": "2 Hours"
+   }
+  ]
+ },
+ {
+  "id": "new-york",
+  "name": "New York City",
+  "country": "United States",
+  "best_time": "September to November & June to August",
+  "usd_per_person_per_day": {
+   "budget": 94,
+   "midRange": 212,
+   "luxury": 790
+  },
+  "places": [
+   {
+    "id": "statue-of-liberty",
+    "name": "Statue of Liberty",
+    "duration": "3 Hours"
+   },
+   {
+    "id": "times-square",
+    "name": "Times Square",
+    "duration": "1 Hour"
+   },
+   {
+    "id": "central-park",
+    "name": "Central Park",
+    "duration": "3 Hours"
+   },
+   {
+    "id": "empire-state",
+    "name": "Empire State Building",
+    "duration": "2 Hours"
+   }
+  ]
+ },
+ {
+  "id": "egypt",
+  "name": "Egypt",
+  "country": "Egypt",
+  "best_time": "October to April",
+  "usd_per_person_per_day": {
+   "budget": 29,
+   "midRange": 94,
+   "luxury": 388
+  },
+  "places": [
+   {
+    "id": "great-pyramids",
+    "name": "Great Pyramids of Giza",
+    "duration": "4 Hours"
+   },
+   {
+    "id": "sphinx",
+    "name": "The Great Sphinx",
+    "duration": "1.5 Hours"
+   },
+   {
+    "id": "karnak-temple",
+    "name": "Karnak Temple Complex",
+    "duration": "3 Hours"
+   },
+   {
+    "id": "valley-of-kings",
+    "name": "Valley of the Kings",
+    "duration": "3 Hours"
+   }
+  ]
+ },
+ {
+  "id": "egypt-cairo",
+  "name": "Cairo & Pyramids",
+  "country": "Egypt",
+  "best_time": "October to April",
+  "usd_per_person_per_day": {
+   "budget": 29,
+   "midRange": 102,
+   "luxury": 388
+  },
+  "places": [
+   {
+    "id": "pyramids-giza",
+    "name": "Pyramids of Giza",
+    "duration": "4 Hours"
+   },
+   {
+    "id": "great-sphinx",
+    "name": "Great Sphinx",
+    "duration": "1.5 Hours"
+   },
+   {
+    "id": "egyptian-museum",
+    "name": "Egyptian Museum",
+    "duration": "3 Hours"
+   },
+   {
+    "id": "khan-el-khalili",
+    "name": "Khan el-Khalili Bazaar",
+    "duration": "2 Hours"
+   }
+  ]
+ },
+ {
+  "id": "egypt-luxor",
+  "name": "Luxor",
+  "country": "Egypt",
+  "best_time": "October to April",
+  "usd_per_person_per_day": {
+   "budget": 31,
+   "midRange": 94,
+   "luxury": 324
+  },
+  "places": [
+   {
+    "id": "valley-of-kings-lux",
+    "name": "Valley of the Kings",
+    "duration": "3 Hours"
+   },
+   {
+    "id": "karnak-temple-lux",
+    "name": "Karnak Temple Complex",
+    "duration": "3 Hours"
+   },
+   {
+    "id": "luxor-temple-lux",
+    "name": "Luxor Temple",
+    "duration": "2 Hours"
+   }
+  ]
+ },
+ {
+  "id": "morocco-marrakesh",
+  "name": "Marrakesh",
+  "country": "Morocco",
+  "best_time": "March to May & September to November",
+  "usd_per_person_per_day": {
+   "budget": 36,
+   "midRange": 162,
+   "luxury": 540
+  },
+  "places": [
+   {
+    "id": "jemaa-el-fnaa",
+    "name": "Jemaa el-Fnaa Square",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "bahia-palace-marr",
+    "name": "Bahia Palace",
+    "duration": "1.5 Hours"
+   },
+   {
+    "id": "majorelle-garden",
+    "name": "Majorelle Garden",
+    "duration": "1.5 Hours"
+   }
+  ]
+ },
+ {
+  "id": "south-africa-cape-town",
+  "name": "Cape Town",
+  "country": "South Africa",
+  "best_time": "October to April",
+  "usd_per_person_per_day": {
+   "budget": 30,
+   "midRange": 124,
+   "luxury": 480
+  },
+  "places": [
+   {
+    "id": "table-mountain",
+    "name": "Table Mountain",
+    "duration": "3 Hours"
+   },
+   {
+    "id": "robben-island",
+    "name": "Robben Island",
+    "duration": "4 Hours"
+   },
+   {
+    "id": "boulders-beach",
+    "name": "Boulders Beach Penguins",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "cape-point",
+    "name": "Cape Point",
+    "duration": "2 Hours"
+   }
+  ]
+ },
+ {
+  "id": "kenya-safari",
+  "name": "Maasai Mara & Nairobi",
+  "country": "Kenya",
+  "best_time": "July to October",
+  "usd_per_person_per_day": {
+   "budget": 44,
+   "midRange": 230,
+   "luxury": 700
+  },
+  "places": [
+   {
+    "id": "maasai-mara-reserve",
+    "name": "Maasai Mara Reserve",
+    "duration": "Full Day"
+   },
+   {
+    "id": "giraffe-centre",
+    "name": "Giraffe Centre Nairobi",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "nairobi-np",
+    "name": "Nairobi National Park",
+    "duration": "Half Day"
+   }
+  ]
+ },
+ {
+  "id": "tanzania-safari",
+  "name": "Serengeti & Zanzibar",
+  "country": "Tanzania",
+  "best_time": "June to September",
+  "usd_per_person_per_day": {
+   "budget": 34,
+   "midRange": 202,
+   "luxury": 820
+  },
+  "places": [
+   {
+    "id": "serengeti-plains",
+    "name": "Serengeti National Park",
+    "duration": "Full Day"
+   },
+   {
+    "id": "ngorongoro-crater",
+    "name": "Ngorongoro Crater",
+    "duration": "Full Day"
+   },
+   {
+    "id": "zanzibar-stone-town",
+    "name": "Stone Town Zanzibar",
+    "duration": "Half Day"
+   }
+  ]
+ },
+ {
+  "id": "mauritius",
+  "name": "Mauritius",
+  "country": "Mauritius",
+  "best_time": "May to December",
+  "usd_per_person_per_day": {
+   "budget": 44,
+   "midRange": 122,
+   "luxury": 532
+  },
+  "places": [
+   {
+    "id": "le-morne",
+    "name": "Le Morne Brabant",
+    "duration": "Half Day"
+   },
+   {
+    "id": "chamarel-earth",
+    "name": "Seven Coloured Earth Chamarel",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "grand-baie",
+    "name": "Grand Baie Beach",
+    "duration": "Half Day"
+   }
+  ]
+ },
+ {
+  "id": "seychelles",
+  "name": "Seychelles",
+  "country": "Seychelles",
+  "best_time": "April to May & October to November",
+  "usd_per_person_per_day": {
+   "budget": 67,
+   "midRange": 328,
+   "luxury": 1720
+  },
+  "places": [
+   {
+    "id": "anse-source-dargent",
+    "name": "Anse Source d'Argent",
+    "duration": "Half Day"
+   },
+   {
+    "id": "vallee-de-mai",
+    "name": "Vallée de Mai",
+    "duration": "3 Hours"
+   },
+   {
+    "id": "anse-lazio",
+    "name": "Anse Lazio",
+    "duration": "Half Day"
+   }
+  ]
+ },
+ {
+  "id": "namibia",
+  "name": "Namibia",
+  "country": "Namibia",
+  "best_time": "May to October",
+  "usd_per_person_per_day": {
+   "budget": 29,
+   "midRange": 202,
+   "luxury": 560
+  },
+  "places": [
+   {
+    "id": "sossusvlei-dunes",
+    "name": "Sossusvlei & Deadvlei",
+    "duration": "Full Day"
+   },
+   {
+    "id": "etosha-np",
+    "name": "Etosha National Park",
+    "duration": "2 Days"
+   },
+   {
+    "id": "fish-river-canyon",
+    "name": "Fish River Canyon",
+    "duration": "Half Day"
+   }
+  ]
+ },
+ {
+  "id": "india-delhi",
+  "name": "Delhi",
+  "country": "India",
+  "best_time": "October to March",
+  "usd_per_person_per_day": {
+   "budget": 25,
+   "midRange": 69,
+   "luxury": 332
+  },
+  "places": [
+   {
+    "id": "red-fort-delhi",
+    "name": "Red Fort",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "india-gate",
+    "name": "India Gate",
+    "duration": "1 Hour"
+   },
+   {
+    "id": "qutub-minar",
+    "name": "Qutub Minar",
+    "duration": "1.5 Hours"
+   },
+   {
+    "id": "humayuns-tomb",
+    "name": "Humayun's Tomb",
+    "duration": "2 Hours"
+   }
+  ]
+ },
+ {
+  "id": "india-jaipur",
+  "name": "Jaipur (Pink City)",
+  "country": "India",
+  "best_time": "October to March",
+  "usd_per_person_per_day": {
+   "budget": 19,
+   "midRange": 73,
+   "luxury": 400
+  },
+  "places": [
+   {
+    "id": "amber-fort-jai",
+    "name": "Amber Fort",
+    "duration": "3 Hours"
+   },
+   {
+    "id": "hawa-mahal",
+    "name": "Hawa Mahal",
+    "duration": "1 Hour"
+   },
+   {
+    "id": "city-palace-jaipur",
+    "name": "City Palace Jaipur",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "jantar-mantar-jai",
+    "name": "Jantar Mantar",
+    "duration": "1 Hour"
+   }
+  ]
+ },
+ {
+  "id": "india-varanasi",
+  "name": "Varanasi",
+  "country": "India",
+  "best_time": "October to March",
+  "usd_per_person_per_day": {
+   "budget": 18,
+   "midRange": 107,
+   "luxury": 292
+  },
+  "places": [
+   {
+    "id": "dashashwamedh-ghat",
+    "name": "Dashashwamedh Ghat",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "kashi-vishwanath",
+    "name": "Kashi Vishwanath Temple",
+    "duration": "1.5 Hours"
+   },
+   {
+    "id": "ganges-boat-ride",
+    "name": "Sunrise Ganges Boat Ride",
+    "duration": "2 Hours"
+   }
+  ]
+ },
+ {
+  "id": "india-kerala",
+  "name": "Kerala",
+  "country": "India",
+  "best_time": "October to February",
+  "usd_per_person_per_day": {
+   "budget": 19,
+   "midRange": 101,
+   "luxury": 372
+  },
+  "places": [
+   {
+    "id": "alleppey-backwaters",
+    "name": "Alleppey Backwaters",
+    "duration": "Overnight"
+   },
+   {
+    "id": "munnar-tea",
+    "name": "Munnar Tea Hills",
+    "duration": "Full Day"
+   },
+   {
+    "id": "fort-kochi",
+    "name": "Fort Kochi",
+    "duration": "Half Day"
+   }
+  ]
+ },
+ {
+  "id": "india-kashmir",
+  "name": "Kashmir",
+  "country": "India",
+  "best_time": "April to June & October to November",
+  "usd_per_person_per_day": {
+   "budget": 27,
+   "midRange": 93,
+   "luxury": 268
+  },
+  "places": [
+   {
+    "id": "dal-lake",
+    "name": "Dal Lake Srinagar",
+    "duration": "Half Day"
+   },
+   {
+    "id": "gulmarg-gondola",
+    "name": "Gulmarg Gondola",
+    "duration": "Full Day"
+   },
+   {
+    "id": "pahalgam-valley",
+    "name": "Pahalgam Valley",
+    "duration": "Full Day"
+   }
+  ]
+ },
+ {
+  "id": "india-ladakh",
+  "name": "Ladakh",
+  "country": "India",
+  "best_time": "June to September",
+  "usd_per_person_per_day": {
+   "budget": 24,
+   "midRange": 73,
+   "luxury": 372
+  },
+  "places": [
+   {
+    "id": "pangong-lake-lad",
+    "name": "Pangong Lake",
+    "duration": "Full Day"
+   },
+   {
+    "id": "thiksey-monastery",
+    "name": "Thiksey Monastery",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "nubra-valley",
+    "name": "Nubra Valley",
+    "duration": "2 Days"
+   }
+  ]
+ },
+ {
+  "id": "india-udaipur",
+  "name": "Udaipur",
+  "country": "India",
+  "best_time": "September to March",
+  "usd_per_person_per_day": {
+   "budget": 19,
+   "midRange": 89,
+   "luxury": 480
+  },
+  "places": [
+   {
+    "id": "city-palace-udaipur",
+    "name": "City Palace Udaipur",
+    "duration": "3 Hours"
+   },
+   {
+    "id": "lake-pichola-udaipur",
+    "name": "Lake Pichola Boat Ride",
+    "duration": "1.5 Hours"
+   },
+   {
+    "id": "sajjangarh-udaipur",
+    "name": "Sajjangarh (Monsoon Palace)",
+    "duration": "2 Hours"
+   }
+  ]
+ },
+ {
+  "id": "thailand-bangkok",
+  "name": "Bangkok",
+  "country": "Thailand",
+  "best_time": "November to February",
+  "usd_per_person_per_day": {
+   "budget": 29,
+   "midRange": 162,
+   "luxury": 520
+  },
+  "places": [
+   {
+    "id": "grand-palace-bkk",
+    "name": "Grand Palace",
+    "duration": "3 Hours"
+   },
+   {
+    "id": "wat-pho-bkk",
+    "name": "Wat Pho Reclining Buddha",
+    "duration": "1.5 Hours"
+   },
+   {
+    "id": "chatuchak-market",
+    "name": "Chatuchak Weekend Market",
+    "duration": "4 Hours"
+   }
+  ]
+ },
+ {
+  "id": "thailand-phuket",
+  "name": "Phuket & Krabi",
+  "country": "Thailand",
+  "best_time": "November to April",
+  "usd_per_person_per_day": {
+   "budget": 31,
+   "midRange": 202,
+   "luxury": 1020
+  },
+  "places": [
+   {
+    "id": "railay-beach",
+    "name": "Railay Beach Krabi",
+    "duration": "Full Day"
+   },
+   {
+    "id": "maya-bay",
+    "name": "Maya Bay Phi Phi",
+    "duration": "Half Day"
+   },
+   {
+    "id": "old-phuket-town",
+    "name": "Old Phuket Town",
+    "duration": "Half Day"
+   }
+  ]
+ },
+ {
+  "id": "china-beijing",
+  "name": "Beijing",
+  "country": "China",
+  "best_time": "April to June & September to October",
+  "usd_per_person_per_day": {
+   "budget": 28,
+   "midRange": 120,
+   "luxury": 660
+  },
+  "places": [
+   {
+    "id": "great-wall-bj",
+    "name": "Great Wall of China",
+    "duration": "Full Day"
+   },
+   {
+    "id": "forbidden-city",
+    "name": "Forbidden City",
+    "duration": "4 Hours"
+   },
+   {
+    "id": "temple-of-heaven",
+    "name": "Temple of Heaven",
+    "duration": "2.5 Hours"
+   }
+  ]
+ },
+ {
+  "id": "uae-dubai",
+  "name": "Dubai",
+  "country": "UAE",
+  "best_time": "November to March",
+  "usd_per_person_per_day": {
+   "budget": 61,
+   "midRange": 220,
+   "luxury": 920
+  },
+  "places": [
+   {
+    "id": "burj-khalifa",
+    "name": "Burj Khalifa",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "palm-jumeirah",
+    "name": "Palm Jumeirah",
+    "duration": "Half Day"
+   },
+   {
+    "id": "dubai-mall-dt",
+    "name": "Dubai Mall",
+    "duration": "3 Hours"
+   },
+   {
+    "id": "museum-of-future",
+    "name": "Museum of the Future",
+    "duration": "2 Hours"
+   }
+  ]
+ },
+ {
+  "id": "turkey-istanbul",
+  "name": "Istanbul",
+  "country": "Turkey",
+  "best_time": "April to May & September to October",
+  "usd_per_person_per_day": {
+   "budget": 44,
+   "midRange": 134,
+   "luxury": 492
+  },
+  "places": [
+   {
+    "id": "hagia-sophia",
+    "name": "Hagia Sophia",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "blue-mosque",
+    "name": "Blue Mosque",
+    "duration": "1.5 Hours"
+   },
+   {
+    "id": "grand-bazaar-ist",
+    "name": "Grand Bazaar",
+    "duration": "3 Hours"
+   },
+   {
+    "id": "bosphorus-cruise",
+    "name": "Bosphorus Cruise",
+    "duration": "2.5 Hours"
+   }
+  ]
+ },
+ {
+  "id": "jordan-petra",
+  "name": "Petra & Wadi Rum",
+  "country": "Jordan",
+  "best_time": "March to May & September to November",
+  "usd_per_person_per_day": {
+   "budget": 33,
+   "midRange": 104,
+   "luxury": 520
+  },
+  "places": [
+   {
+    "id": "petra-treasury",
+    "name": "The Treasury Al-Khazneh",
+    "duration": "5 Hours"
+   },
+   {
+    "id": "wadi-rum-jordan",
+    "name": "Wadi Rum Desert",
+    "duration": "Overnight"
+   },
+   {
+    "id": "dead-sea",
+    "name": "Dead Sea",
+    "duration": "Half Day"
+   }
+  ]
+ },
+ {
+  "id": "japan-kyoto",
+  "name": "Kyoto",
+  "country": "Japan",
+  "best_time": "March to May & October to November",
+  "usd_per_person_per_day": {
+   "budget": 47,
+   "midRange": 152,
+   "luxury": 660
+  },
+  "places": [
+   {
+    "id": "fushimi-inari-ky",
+    "name": "Fushimi Inari Shrine",
+    "duration": "3 Hours"
+   },
+   {
+    "id": "kinkakuji",
+    "name": "Kinkaku-ji Golden Pavilion",
+    "duration": "1.5 Hours"
+   },
+   {
+    "id": "arashiyama-bamboo",
+    "name": "Arashiyama Bamboo Grove",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "gion-district-ky",
+    "name": "Gion Geisha District",
+    "duration": "2 Hours"
+   }
+  ]
+ },
+ {
+  "id": "nepal-everest",
+  "name": "Kathmandu & Everest",
+  "country": "Nepal",
+  "best_time": "March to May & October to November",
+  "usd_per_person_per_day": {
+   "budget": 18,
+   "midRange": 69,
+   "luxury": 332
+  },
+  "places": [
+   {
+    "id": "boudhanath",
+    "name": "Boudhanath Stupa",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "pashupatinath",
+    "name": "Pashupatinath Temple",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "ebc-trek",
+    "name": "Everest Base Camp Trek",
+    "duration": "14 Days"
+   }
+  ]
+ },
+ {
+  "id": "singapore",
+  "name": "Singapore",
+  "country": "Singapore",
+  "best_time": "February to April",
+  "usd_per_person_per_day": {
+   "budget": 46,
+   "midRange": 118,
+   "luxury": 540
+  },
+  "places": [
+   {
+    "id": "gardens-by-bay",
+    "name": "Gardens by the Bay",
+    "duration": "3 Hours"
+   },
+   {
+    "id": "marina-bay-sands",
+    "name": "Marina Bay Sands",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "sentosa",
+    "name": "Sentosa Island",
+    "duration": "Full Day"
+   }
+  ]
+ },
+ {
+  "id": "maldives",
+  "name": "Maldives",
+  "country": "Maldives",
+  "best_time": "November to April",
+  "usd_per_person_per_day": {
+   "budget": 61,
+   "midRange": 232,
+   "luxury": 1120
+  },
+  "places": [
+   {
+    "id": "overwater-villa",
+    "name": "Overwater Villa Experience",
+    "duration": "Multiple Nights"
+   },
+   {
+    "id": "coral-reef-snorkel",
+    "name": "Coral Reef Snorkeling",
+    "duration": "Half Day"
+   },
+   {
+    "id": "bioluminescent-beach",
+    "name": "Bioluminescent Beach",
+    "duration": "Evening"
+   }
+  ]
+ },
+ {
+  "id": "italy-rome",
+  "name": "Rome",
+  "country": "Italy",
+  "best_time": "April to June & September to October",
+  "usd_per_person_per_day": {
+   "budget": 46,
+   "midRange": 184,
+   "luxury": 660
+  },
+  "places": [
+   {
+    "id": "colosseum-rome",
+    "name": "Colosseum",
+    "duration": "3 Hours"
+   },
+   {
+    "id": "vatican-sistine",
+    "name": "Vatican Museums & Sistine Chapel",
+    "duration": "4 Hours"
+   },
+   {
+    "id": "trevi-fountain",
+    "name": "Trevi Fountain",
+    "duration": "30 Mins"
+   },
+   {
+    "id": "pantheon-rome",
+    "name": "Pantheon",
+    "duration": "1 Hour"
+   }
+  ]
+ },
+ {
+  "id": "italy-venice",
+  "name": "Venice",
+  "country": "Italy",
+  "best_time": "April to June & September to October",
+  "usd_per_person_per_day": {
+   "budget": 49,
+   "midRange": 196,
+   "luxury": 760
+  },
+  "places": [
+   {
+    "id": "st-marks-venice",
+    "name": "St Mark's Square & Basilica",
+    "duration": "3 Hours"
+   },
+   {
+    "id": "grand-canal-venice",
+    "name": "Grand Canal Vaporetto",
+    "duration": "1 Hour"
+   },
+   {
+    "id": "rialto-bridge",
+    "name": "Rialto Bridge & Market",
+    "duration": "1.5 Hours"
+   }
+  ]
+ },
+ {
+  "id": "spain-barcelona",
+  "name": "Barcelona",
+  "country": "Spain",
+  "best_time": "May to June & September to October",
+  "usd_per_person_per_day": {
+   "budget": 45,
+   "midRange": 204,
+   "luxury": 512
+  },
+  "places": [
+   {
+    "id": "sagrada-familia",
+    "name": "Sagrada Familia",
+    "duration": "2.5 Hours"
+   },
+   {
+    "id": "park-guell-bcn",
+    "name": "Park Guell",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "gothic-quarter",
+    "name": "Gothic Quarter",
+    "duration": "3 Hours"
+   }
+  ]
+ },
+ {
+  "id": "uk-london",
+  "name": "London",
+  "country": "United Kingdom",
+  "best_time": "May to September",
+  "usd_per_person_per_day": {
+   "budget": 74,
+   "midRange": 260,
+   "luxury": 830
+  },
+  "places": [
+   {
+    "id": "tower-of-london",
+    "name": "Tower of London",
+    "duration": "3 Hours"
+   },
+   {
+    "id": "british-museum",
+    "name": "British Museum",
+    "duration": "4 Hours"
+   },
+   {
+    "id": "buckingham-palace",
+    "name": "Buckingham Palace",
+    "duration": "1.5 Hours"
+   }
+  ]
+ },
+ {
+  "id": "greece-santorini",
+  "name": "Santorini",
+  "country": "Greece",
+  "best_time": "April to October",
+  "usd_per_person_per_day": {
+   "budget": 45,
+   "midRange": 232,
+   "luxury": 680
+  },
+  "places": [
+   {
+    "id": "oia-sunset",
+    "name": "Oia Village & Sunset",
+    "duration": "3 Hours"
+   },
+   {
+    "id": "fira-caldera",
+    "name": "Fira Caldera Walk",
+    "duration": "4 Hours"
+   },
+   {
+    "id": "akrotiri-san",
+    "name": "Akrotiri Archaeological Site",
+    "duration": "2 Hours"
+   }
+  ]
+ },
+ {
+  "id": "portugal-lisbon",
+  "name": "Lisbon",
+  "country": "Portugal",
+  "best_time": "March to May & September to October",
+  "usd_per_person_per_day": {
+   "budget": 43,
+   "midRange": 192,
+   "luxury": 592
+  },
+  "places": [
+   {
+    "id": "belem-tower-lis",
+    "name": "Belem Tower",
+    "duration": "1.5 Hours"
+   },
+   {
+    "id": "alfama-fado",
+    "name": "Alfama & Fado Night",
+    "duration": "Evening"
+   },
+   {
+    "id": "jeronimos",
+    "name": "Jeronimos Monastery",
+    "duration": "2 Hours"
+   }
+  ]
+ },
+ {
+  "id": "iceland",
+  "name": "Iceland",
+  "country": "Iceland",
+  "best_time": "June to August (midnight sun) & October to March (Northern Lights)",
+  "usd_per_person_per_day": {
+   "budget": 76,
+   "midRange": 244,
+   "luxury": 930
+  },
+  "places": [
+   {
+    "id": "northern-lights-ice",
+    "name": "Northern Lights",
+    "duration": "Evening"
+   },
+   {
+    "id": "golden-circle",
+    "name": "Golden Circle",
+    "duration": "Full Day"
+   },
+   {
+    "id": "jokulsarlon",
+    "name": "Jokulsarlon Glacier Lagoon",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "blue-lagoon",
+    "name": "Blue Lagoon Geothermal Spa",
+    "duration": "3 Hours"
+   }
+  ]
+ },
+ {
+  "id": "norway-fjords",
+  "name": "Norwegian Fjords",
+  "country": "Norway",
+  "best_time": "June to August & October to March",
+  "usd_per_person_per_day": {
+   "budget": 74,
+   "midRange": 272,
+   "luxury": 750
+  },
+  "places": [
+   {
+    "id": "geirangerfjord",
+    "name": "Geirangerfjord",
+    "duration": "Full Day"
+   },
+   {
+    "id": "bergen-bryggen",
+    "name": "Bergen & Bryggen Wharf",
+    "duration": "Half Day"
+   },
+   {
+    "id": "lofoten-islands",
+    "name": "Lofoten Islands",
+    "duration": "3 Days"
+   }
+  ]
+ },
+ {
+  "id": "czechia-prague",
+  "name": "Prague",
+  "country": "Czechia",
+  "best_time": "April to May & September to October",
+  "usd_per_person_per_day": {
+   "budget": 41,
+   "midRange": 138,
+   "luxury": 592
+  },
+  "places": [
+   {
+    "id": "charles-bridge",
+    "name": "Charles Bridge",
+    "duration": "1 Hour"
+   },
+   {
+    "id": "prague-castle",
+    "name": "Prague Castle",
+    "duration": "3 Hours"
+   },
+   {
+    "id": "old-town-prague",
+    "name": "Old Town Square & Astronomical Clock",
+    "duration": "2 Hours"
+   }
+  ]
+ },
+ {
+  "id": "hungary-budapest",
+  "name": "Budapest",
+  "country": "Hungary",
+  "best_time": "April to June & September to October",
+  "usd_per_person_per_day": {
+   "budget": 27,
+   "midRange": 94,
+   "luxury": 468
+  },
+  "places": [
+   {
+    "id": "hungarian-parliament",
+    "name": "Hungarian Parliament",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "fishermans-bastion",
+    "name": "Fisherman's Bastion",
+    "duration": "1.5 Hours"
+   },
+   {
+    "id": "szechenyi-baths",
+    "name": "Szechenyi Thermal Baths",
+    "duration": "3 Hours"
+   }
+  ]
+ },
+ {
+  "id": "croatia-dubrovnik",
+  "name": "Dubrovnik & Croatia",
+  "country": "Croatia",
+  "best_time": "May to June & September to October",
+  "usd_per_person_per_day": {
+   "budget": 47,
+   "midRange": 180,
+   "luxury": 632
+  },
+  "places": [
+   {
+    "id": "dubrovnik-old-town",
+    "name": "Dubrovnik Old Town Walls",
+    "duration": "3 Hours"
+   },
+   {
+    "id": "plitvice-lakes",
+    "name": "Plitvice Lakes National Park",
+    "duration": "Full Day"
+   },
+   {
+    "id": "hvar-island",
+    "name": "Hvar Island",
+    "duration": "2 Days"
+   }
+  ]
+ },
+ {
+  "id": "usa-los-angeles",
+  "name": "Los Angeles",
+  "country": "United States",
+  "best_time": "March to May & September to November",
+  "usd_per_person_per_day": {
+   "budget": 74,
+   "midRange": 208,
+   "luxury": 722
+  },
+  "places": [
+   {
+    "id": "griffith-observatory",
+    "name": "Griffith Observatory",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "santa-monica-pier",
+    "name": "Santa Monica Pier",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "getty-center",
+    "name": "The Getty Center",
+    "duration": "3 Hours"
+   }
+  ]
+ },
+ {
+  "id": "usa-national-parks",
+  "name": "Grand Canyon & US National Parks",
+  "country": "United States",
+  "best_time": "March to May & September to November",
+  "usd_per_person_per_day": {
+   "budget": 108,
+   "midRange": 272,
+   "luxury": 562
+  },
+  "places": [
+   {
+    "id": "grand-canyon-rim",
+    "name": "Grand Canyon South Rim",
+    "duration": "Full Day"
+   },
+   {
+    "id": "yellowstone-np",
+    "name": "Yellowstone National Park",
+    "duration": "3 Days"
+   },
+   {
+    "id": "yosemite-valley",
+    "name": "Yosemite National Park",
+    "duration": "3 Days"
+   }
+  ]
+ },
+ {
+  "id": "canada-banff",
+  "name": "Banff & Canadian Rockies",
+  "country": "Canada",
+  "best_time": "June to October & December to March",
+  "usd_per_person_per_day": {
+   "budget": 78,
+   "midRange": 208,
+   "luxury": 750
+  },
+  "places": [
+   {
+    "id": "lake-louise",
+    "name": "Lake Louise",
+    "duration": "Half Day"
+   },
+   {
+    "id": "moraine-lake",
+    "name": "Moraine Lake",
+    "duration": "Half Day"
+   },
+   {
+    "id": "icefields-parkway",
+    "name": "Icefields Parkway",
+    "duration": "Full Day"
+   }
+  ]
+ },
+ {
+  "id": "mexico-cancun",
+  "name": "Cancun & Riviera Maya",
+  "country": "Mexico",
+  "best_time": "November to April",
+  "usd_per_person_per_day": {
+   "budget": 30,
+   "midRange": 162,
+   "luxury": 480
+  },
+  "places": [
+   {
+    "id": "chichen-itza",
+    "name": "Chichen Itza",
+    "duration": "4 Hours"
+   },
+   {
+    "id": "tulum-ruins",
+    "name": "Tulum Archaeological Site",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "cenote-swimming",
+    "name": "Cenote Swimming",
+    "duration": "Half Day"
+   }
+  ]
+ },
+ {
+  "id": "caribbean-cuba",
+  "name": "Havana & Cuba",
+  "country": "Cuba",
+  "best_time": "November to April",
+  "usd_per_person_per_day": {
+   "budget": 33,
+   "midRange": 102,
+   "luxury": 372
+  },
+  "places": [
+   {
+    "id": "old-havana",
+    "name": "Old Havana Historic Centre",
+    "duration": "Full Day"
+   },
+   {
+    "id": "malecon-havana",
+    "name": "Malecon Seawall",
+    "duration": "Evening"
+   },
+   {
+    "id": "vinales-valley",
+    "name": "Valle de Vinales",
+    "duration": "Full Day"
+   }
+  ]
+ },
+ {
+  "id": "brazil-rio",
+  "name": "Rio de Janeiro",
+  "country": "Brazil",
+  "best_time": "December to March (Carnival) & June to September",
+  "usd_per_person_per_day": {
+   "budget": 30,
+   "midRange": 282,
+   "luxury": 560
+  },
+  "places": [
+   {
+    "id": "christ-redeemer",
+    "name": "Christ the Redeemer",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "sugarloaf",
+    "name": "Sugarloaf Mountain",
+    "duration": "2.5 Hours"
+   },
+   {
+    "id": "copacabana-beach",
+    "name": "Copacabana Beach",
+    "duration": "Half Day"
+   }
+  ]
+ },
+ {
+  "id": "peru-machu-picchu",
+  "name": "Machu Picchu & Cusco",
+  "country": "Peru",
+  "best_time": "May to September",
+  "usd_per_person_per_day": {
+   "budget": 29,
+   "midRange": 242,
+   "luxury": 700
+  },
+  "places": [
+   {
+    "id": "machu-picchu-citadel",
+    "name": "Machu Picchu",
+    "duration": "Full Day"
+   },
+   {
+    "id": "cusco-historic",
+    "name": "Cusco Historic Centre",
+    "duration": "Full Day"
+   },
+   {
+    "id": "sacred-valley",
+    "name": "Sacred Valley",
+    "duration": "Full Day"
+   }
+  ]
+ },
+ {
+  "id": "argentina-buenos-aires",
+  "name": "Buenos Aires",
+  "country": "Argentina",
+  "best_time": "September to November & March to May",
+  "usd_per_person_per_day": {
+   "budget": 28,
+   "midRange": 108,
+   "luxury": 400
+  },
+  "places": [
+   {
+    "id": "la-boca-caminito",
+    "name": "La Boca & Caminito",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "recoleta-cemetery",
+    "name": "Recoleta Cemetery",
+    "duration": "1.5 Hours"
+   },
+   {
+    "id": "tango-show",
+    "name": "Tango Milonga Show",
+    "duration": "Evening"
+   }
+  ]
+ },
+ {
+  "id": "chile-patagonia",
+  "name": "Patagonia & Torres del Paine",
+  "country": "Chile",
+  "best_time": "November to March",
+  "usd_per_person_per_day": {
+   "budget": 56,
+   "midRange": 162,
+   "luxury": 532
+  },
+  "places": [
+   {
+    "id": "torres-del-paine",
+    "name": "Torres del Paine",
+    "duration": "3-8 Days"
+   },
+   {
+    "id": "atacama-desert",
+    "name": "Atacama Desert",
+    "duration": "3 Days"
+   },
+   {
+    "id": "easter-island",
+    "name": "Easter Island",
+    "duration": "3 Days"
+   }
+  ]
+ },
+ {
+  "id": "colombia-cartagena",
+  "name": "Cartagena & Colombia",
+  "country": "Colombia",
+  "best_time": "December to March",
+  "usd_per_person_per_day": {
+   "budget": 31,
+   "midRange": 112,
+   "luxury": 412
+  },
+  "places": [
+   {
+    "id": "walled-city-cartagena",
+    "name": "Cartagena Walled City",
+    "duration": "Full Day"
+   },
+   {
+    "id": "medellin-cable",
+    "name": "Medellin Cable Cars",
+    "duration": "Half Day"
+   },
+   {
+    "id": "cocora-valley",
+    "name": "Cocora Valley",
+    "duration": "Full Day"
+   }
+  ]
+ },
+ {
+  "id": "bolivia-uyuni",
+  "name": "Salar de Uyuni & Bolivia",
+  "country": "Bolivia",
+  "best_time": "November to March (wet season for reflections)",
+  "usd_per_person_per_day": {
+   "budget": 20,
+   "midRange": 71,
+   "luxury": 252
+  },
+  "places": [
+   {
+    "id": "salar-de-uyuni",
+    "name": "Salar de Uyuni",
+    "duration": "2 Days"
+   },
+   {
+    "id": "moon-valley-lapaz",
+    "name": "Moon Valley La Paz",
+    "duration": "Half Day"
+   },
+   {
+    "id": "lapaz-cable-cars",
+    "name": "La Paz Mi Teleferico",
+    "duration": "2 Hours"
+   }
+  ]
+ },
+ {
+  "id": "australia-sydney",
+  "name": "Sydney",
+  "country": "Australia",
+  "best_time": "September to November & March to May",
+  "usd_per_person_per_day": {
+   "budget": 71,
+   "midRange": 232,
+   "luxury": 790
+  },
+  "places": [
+   {
+    "id": "sydney-opera-house",
+    "name": "Sydney Opera House",
+    "duration": "2 Hours"
+   },
+   {
+    "id": "harbour-bridge-climb",
+    "name": "Sydney Harbour Bridge Climb",
+    "duration": "3.5 Hours"
+   },
+   {
+    "id": "bondi-beach",
+    "name": "Bondi Beach",
+    "duration": "Half Day"
+   }
+  ]
+ },
+ {
+  "id": "australia-uluru",
+  "name": "Uluru & Outback Australia",
+  "country": "Australia",
+  "best_time": "May to September (Outback) & June to October (Reef)",
+  "usd_per_person_per_day": {
+   "budget": 78,
+   "midRange": 232,
+   "luxury": 1170
+  },
+  "places": [
+   {
+    "id": "uluru-monolith",
+    "name": "Uluru Sunrise",
+    "duration": "Morning"
+   },
+   {
+    "id": "great-barrier-reef",
+    "name": "Great Barrier Reef",
+    "duration": "Full Day"
+   },
+   {
+    "id": "kata-tjuta",
+    "name": "Kata Tjuta (The Olgas)",
+    "duration": "3 Hours"
+   }
+  ]
+ },
+ {
+  "id": "new-zealand-queenstown",
+  "name": "New Zealand",
+  "country": "New Zealand",
+  "best_time": "December to February (summer) & June to August (skiing)",
+  "usd_per_person_per_day": {
+   "budget": 72,
+   "midRange": 272,
+   "luxury": 642
+  },
+  "places": [
+   {
+    "id": "milford-sound-nz",
+    "name": "Milford Sound",
+    "duration": "Full Day"
+   },
+   {
+    "id": "queenstown-adventure",
+    "name": "Queenstown Adventures",
+    "duration": "Full Day"
+   },
+   {
+    "id": "rotorua-geothermal",
+    "name": "Rotorua Geothermal Area",
+    "duration": "Full Day"
+   }
+  ]
+ },
+ {
+  "id": "fiji",
+  "name": "Fiji",
+  "country": "Fiji",
+  "best_time": "May to October",
+  "usd_per_person_per_day": {
+   "budget": 44,
+   "midRange": 202,
+   "luxury": 2220
+  },
+  "places": [
+   {
+    "id": "yasawa-islands",
+    "name": "Yasawa Islands",
+    "duration": "Multiple Days"
+   },
+   {
+    "id": "denarau-resort",
+    "name": "Denarau Island",
+    "duration": "Multiple Days"
+   },
+   {
+    "id": "coral-coast",
+    "name": "Coral Coast",
+    "duration": "Full Day"
+   }
+  ]
+ }
+]

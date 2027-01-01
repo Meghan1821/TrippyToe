@@ -4,6 +4,7 @@ import { Share2, Printer, Heart, Check } from 'lucide-react';
 import SplashLoader        from './components/SplashLoader';
 import Navbar              from './components/Navbar';
 import SearchHero          from './components/SearchHero';
+import TripChat            from './components/TripChat';
 import PlaceSelector       from './components/PlaceSelector';
 import ItineraryDisplay    from './components/ItineraryDisplay';
 import HotelSuggestions    from './components/HotelSuggestions';
@@ -34,6 +35,7 @@ import { useAccount }                from './hooks/useAccount';
 import { useSavedTrips }             from './hooks/useSavedTrips';
 import { useForecast }               from './hooks/useForecast';
 import { useWaysThere }              from './hooks/useWaysThere';
+import { usePlanChat }               from './hooks/usePlanChat';
 import { useTripUrl, buildTripUrl, buildArUrl, savedTripKey } from './hooks/useTripUrl';
 
 // Loaded on demand so AR (and the QR library) stays out of the main bundle
@@ -77,6 +79,7 @@ export default function App() {
   const [budgetUSD, setBudgetUSD]               = useState(null); // only set when the user enters one
   const [toast, setToast]                       = useState(null);
   const toastTimer = useRef(null);
+  const chat = usePlanChat(selectedCurrency); // kept here, so it is still there on the way back from a trip
 
   /* ── Trip state lives in the URL (?dest=…&from=…&days=…&tier=…) ── */
   const [trip, setTrip, { openAR, closeAR }] = useTripUrl();
@@ -171,10 +174,14 @@ export default function App() {
     if (travellers !== undefined) setPartySize(travellers);
   };
 
-  const handleSearch = ({ destination, origin = usual.origin, travellers = usual.travellers, start = null, days, budgetTier, customBudget }) => {
+  const handleSearch = ({ destination, origin = usual.origin, travellers = usual.travellers, start = null, days, budgetTier, customBudget, plan = null }) => {
     setBudgetUSD(customBudget ?? null);
     rememberUsual({ origin, travellers });
-    setTrip({ ...destParams(destination), origin, travellers, start, days, tier: budgetTier, excluded: [] }, { toTop: true });
+    const next = { ...destParams(destination), origin, travellers, start, days, tier: budgetTier, excluded: [] };
+    if (plan) next.plan = writePlan(plan);
+    // The stops matter more than the notes on them
+    if (plan && buildTripUrl(next).length > MAX_LINK) next.plan = writePlan(plan.map(stops => stops.map(s => ({ ...s, note: '' }))));
+    setTrip(next, { toTop: true });
   };
 
   const handleExploreById = (destId) => {
@@ -457,6 +464,7 @@ export default function App() {
       ) : (
         <main className="flex-1">
           <SearchHero onSearch={handleSearch} selectedCurrency={selectedCurrency} {...usual} paused={isCovered} />
+          <TripChat chat={chat} selectedCurrency={selectedCurrency} onOpen={handleSearch} />
           <PopularDestinations onExplore={handleExploreById} selectedCurrency={selectedCurrency} />
           <PlanFeatures />
           <DestinationGrid onSelect={(dest) => handleSearch({ destination: dest, days: 4, budgetTier: 'midRange' })} />

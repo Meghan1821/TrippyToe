@@ -18,6 +18,7 @@ export default defineConfig({
   },
   server: {
     port: 5173,
-    host: true
+    host: true,
+    proxy: { '/api': 'http://127.0.0.1:8000' } // the Python backend, see README
   }
 })
