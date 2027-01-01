@@ -6,7 +6,8 @@
 2. Cut them into passages of a few paragraphs, each within one section.
 3. Ask Gemini for a vector for every passage, and save both.
 
-The free tier limits how many passages a day get a vector. Finished ones are saved as it goes,
+The free tier gives 1,000 vectors a day, counted until midnight in California, and the questions
+people ask the guide use the same allowance. Finished ones are saved as it goes,
 so if it stops, run it again later and it carries on. Unchanged passages are never sent twice.
 """
 import json
@@ -54,8 +55,8 @@ ARTICLES = {
 # The sections travellers ask about, and how many passages to keep of each. The start of a section
 # is its overview.
 SECTIONS = {
-    "Understand": 3, "Get in": 2, "Get around": 2, "See": 2, "Do": 1, "Buy": 1, "Eat": 2, "Drink": 1,
-    "Stay safe": 2, "Stay healthy": 1, "Respect": 1,
+    "Understand": 3, "Get in": 2, "Get around": 2, "See": 4, "Do": 1, "Buy": 1, "Eat": 2, "Drink": 1,
+    "Stay safe": 2, "Stay healthy": 1, "Respect": 1, "Fees and permits": 1,
 }
 # Left out, because travellers rarely ask and they would push out the climate and the culture
 SKIPPED_PARTS = {"History", "Politics", "Economy", "Tourist information", "Visitor information", "Read", "Listen", "Watch"}
@@ -117,9 +118,10 @@ def to_passages(page: dict, destination_ids: list[str]) -> list[dict]:
     url = f'https://en.wikivoyage.org/w/index.php?oldid={page["revisions"][0]["revid"]}'
     passages = []
     for heading, text, keep in sections:
+        link = url if heading == "Overview" else f'{url}#{heading.replace(" ", "_")}'
         text = tidy(heading, text)
         passages += [
-            {"title": page["title"], "section": heading, "url": url, "destination_ids": destination_ids, "text": piece}
+            {"title": page["title"], "section": heading, "url": link, "destination_ids": destination_ids, "text": piece}
             for piece in split(text)[:keep] if len(piece) > 80
         ]
     return passages

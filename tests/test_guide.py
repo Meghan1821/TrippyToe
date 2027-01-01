@@ -9,11 +9,13 @@ from fastapi.testclient import TestClient
 from backend import library
 from backend.build_library import ARTICLES, split, tidy, to_passages
 from backend.catalogue import BY_ID
+from backend.guide import with_sources
 from backend.main import app, gemini_client
+from backend.schemas import GuideDraft
 
 
 def passage(title, section, *destination_ids):
-    return {"title": title, "section": section, "url": f"https://example.org/{title}", "text": f"About {title}.",
+    return {"title": title, "section": section, "url": f"https://example.org/{title}#{section}", "text": f"About {title}.",
             "destination_ids": list(destination_ids)}
 
 
@@ -78,6 +80,13 @@ def test_made_up_sources_are_removed(ask):
     assert ask(found("Yes [9]."))[0].json()["found"] is False
 
 
+def test_two_passages_of_one_section_are_one_source():
+    passages = [passage("Goa", "Eat"), passage("Goa", "Eat"), passage("Goa", "Drink")]
+    answer = with_sources(GuideDraft(found=True, answer="Fish [1][2]. Feni [3]."), passages)
+    assert answer.answer == "Fish [1]. Feni [2]."
+    assert [s.section for s in answer.sources] == ["Eat", "Drink"]
+
+
 def test_an_answer_without_sources_is_asked_for_again(ask):
     response, gemini = ask(found("Trust me."), found("Yes [1]."))
     assert response.json()["answer"] == "Yes [1]."
@@ -110,6 +119,7 @@ def test_articles_are_cut_into_sections_without_the_hotels():
     assert [p["section"] for p in passages] == ["Overview", "Get in"]
     assert passages[1]["text"].startswith("By train:\nFast trains.")
     assert passages[0]["url"].endswith("oldid=7")
+    assert passages[1]["url"].endswith("oldid=7#Get_in")
 
 
 def test_old_news_and_single_restaurants_are_left_out():
