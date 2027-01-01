@@ -7,6 +7,7 @@ import SearchHero          from './components/SearchHero';
 import TripChat            from './components/TripChat';
 import PhotoSearch         from './components/PhotoSearch';
 import AskGuide            from './components/AskGuide';
+import ScamPractice        from './components/ScamPractice';
 import PlaceSelector       from './components/PlaceSelector';
 import ItineraryDisplay    from './components/ItineraryDisplay';
 import HotelSuggestions    from './components/HotelSuggestions';
@@ -488,6 +489,7 @@ export default function App() {
             }}
             onPlan={(landmark) => handleSearch(tripWithLandmark(landmark))}
           />
+          <ScamPractice key={`practice-${activeDestination.id}`} destination={activeDestination} />
           {hasGuide && <AskGuide key={activeDestination.id} destination={activeDestination} />}
         </main>
       ) : (

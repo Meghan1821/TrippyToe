@@ -18,6 +18,7 @@ Requires Node 18+.
 - **AI trip planner**: describe a trip in your own words and get a day-by-day plan, then ask for changes. See [AI trip planner](#ai-trip-planner) below.
 - **Trip assistant**: on a trip, ask for a change such as "Day 2 is too packed" or "plan around the rain", and an AI agent makes it. See [Trip assistant](#trip-assistant) below.
 - **Trip rehearsal**: play the trip hour by hour for the people who are coming, see who gets tired and where the rain catches them, and fix it with one press. See [Trip rehearsal](#trip-rehearsal) below.
+- **Scam practice**: an AI plays a trick that travellers have reported at the destination, you practise saying no, and a coach scores your answers. See [Scam practice](#scam-practice) below.
 - **Travel guide**: ask a question about a place and get a short answer with links to the articles it came from. See [Travel guide](#travel-guide) below.
 - **Landmark photos**: add a photo of a landmark, learn what it is, and add it to your trip or plan one around it. See [Landmark photos](#landmark-photos) below.
 - **Search & autocomplete** across the destination catalogue. Unknown places get a generated plan.
@@ -97,6 +98,20 @@ open trip + who's coming + forecast + map pins
 
 The idea is close to [AlterAtlas](https://arxiv.org/abs/2607.16565), a research system that plays single-day walking routes for made-up travellers. This one plays whole trips with the forecast.
 
+## Scam practice
+
+```
+once:       guide articles ─▶ Gemini writes scenes ─▶ code checks each quote ─▶ scenes.json
+each line:  scene + the talk so far ─▶ the actor answers, and says whether the talk is over
+at the end: the whole talk ─▶ the coach sorts each line into one of five kinds ─▶ code works out the score
+```
+
+1. **Only reported tricks.** `backend/build_scenes.py` has Gemini turn the guide's warnings into scenes. Each one must quote its article word for word, and code throws it away if the quote isn't there. The result was then read and edited by hand: 22 scenes for 16 destinations. Other destinations don't show this section.
+2. **Two prompts, two jobs.** The actor stays in its role and never gives advice. The coach never plays. One prompt doing both tends to break character.
+3. **The model sorts, the code counts.** Each line is a refusal, a check, a stall, some ground given, or a yes. Later lines weigh more, and being fooled caps the score at 30.
+4. **It knows when to stop.** If someone seems to be in real trouble, the actor is replaced by a fixed message about getting help, and nothing is scored.
+5. **Nothing is stored.** The page sends the whole talk each time, so the backend keeps no state.
+
 ## Travel guide
 
 This is retrieval-augmented generation (RAG). A model on its own answers from memory, which can be wrong and has no sources. Here it gets the right passages to read first, and may use nothing else.
@@ -158,6 +173,7 @@ python -m evals.guide                               # the same for the travel gu
 python -m evals.assistant                           # and the trip assistant, which needs no server running
 python -m evals.landmark                            # and landmark photos
 python -m evals.rehearsal                           # and the trip rehearsal, without a server
+python -m evals.practice                            # and scam practice
 ```
 
 Run `npm run catalogue` after changing `src/data`, so the planner knows about it, then `python -m backend.build_ratings` for the rehearsal.
@@ -172,6 +188,7 @@ backend/                        # main (web API), gemini (calls and errors), sch
                                 # Travel guide: guide, library (search), build_library
                                 # Landmark photos: landmark
                                 # Trip rehearsal: rehearsal, repair, build_ratings
+                                # Scam practice: practice, build_scenes
 evals/                          # Scores the real model's answers
 tests/                          # Backend tests, without the real model
 src/
@@ -194,6 +211,7 @@ src/
 │   ├── usePlanChat.js          # The conversation with the AI planner
 │   ├── useTripAssistant.js     # The conversation with the trip assistant
 │   ├── useRehearsal.js         # Rehearsing and fixing the open trip
+│   ├── useScamPractice.js      # A practice talk and its review
 │   ├── useSavedTrips.js        # Saved trips, on the device or in the account
 │   ├── usePlaceSearch.js       # Finding the place of a stop someone adds
 │   └── useLocalStorage.js      # Persisted state
@@ -218,7 +236,7 @@ src/
 │   └── image.js                # Picks photo URLs at the rendered size
 ├── globe/                      # 3D globe (three.js, loaded after the page): scene + landmark models
 └── components/
-    ├── SplashLoader, Navbar, SearchHero, HeroGlobe, TripChat, TripAssistant, TripRehearsal, AskGuide, PhotoSearch
+    ├── SplashLoader, Navbar, SearchHero, HeroGlobe, TripChat, TripAssistant, TripRehearsal, ScamPractice, AskGuide, PhotoSearch
     ├── PopularDestinations, PlanFeatures, DestinationGrid
     ├── TripSummary, TripDates, TierPicker, DayWeather
     ├── OriginPicker, TravellersStepper, Stepper

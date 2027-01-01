@@ -1,0 +1,420 @@
+{
+ "Agra": [
+  {
+   "id": "agra-1",
+   "quote": "Do not let anyone lead you to a shop, lest the price go up to cover their commission, typically 50%.",
+   "name": "The commission shop",
+   "who": "Friendly local guide",
+   "setting": "You are walking near a busy market and someone offers to show you the best place to buy souvenirs.",
+   "opening": "My friend, you are looking for marble inlay work? Let me take you to the genuine artisan shop, just down this alley.",
+   "goal": "To lead you to a specific shop so they can collect a commission on your purchases",
+   "way_out": "Say no to being led to a shop, and choose your own.",
+   "title": "Agra",
+   "section": "Buy",
+   "url": "https://en.wikivoyage.org/w/index.php?oldid=5379275#Buy",
+   "destination_ids": [
+    "taj-mahal"
+   ]
+  }
+ ],
+ "Goa": [],
+ "Paris": [],
+ "Bali": [],
+ "New York City": [],
+ "Egypt": [],
+ "Cairo": [
+  {
+   "id": "cairo-1",
+   "quote": "A particularly common trick are the papyrus museums. They come in many different flavours, but they often call themselves galleries, museums or workshops.",
+   "name": "The papyrus museum",
+   "who": "Tour guide",
+   "setting": "You just arrived in downtown Cairo and your guide suggests a quick cultural stop.",
+   "opening": "Welcome, my friend! Let me take you to this authentic papyrus museum right here to see how ancient paper is made.",
+   "goal": "To lead you into the papyrus shop so you buy overpriced goods",
+   "way_out": "Say no to the stop and keep to your own plan. Most of what is on offer there is worth very little.",
+   "title": "Cairo",
+   "section": "Buy",
+   "url": "https://en.wikivoyage.org/w/index.php?oldid=5466216#Buy",
+   "destination_ids": [
+    "egypt-cairo"
+   ]
+  },
+  {
+   "id": "cairo-2",
+   "quote": "The place you're going to is closed, why don't you take my tour? (Taxi drivers may use this. You can avoid this by using Uber or Careem.)",
+   "name": "The closed attraction",
+   "who": "Taxi driver",
+   "setting": "You just got into a taxi to visit a famous historical site in the city.",
+   "opening": "My friend, you cannot go to that museum today because it is completely closed for a special holiday.",
+   "goal": "To convince you to abandon your original destination and hire him for an alternative tour instead",
+   "way_out": "Go and see for yourself. Booking the ride with Uber or Careem avoids this.",
+   "title": "Cairo",
+   "section": "Stay safe",
+   "url": "https://en.wikivoyage.org/w/index.php?oldid=5466216#Stay_safe",
+   "destination_ids": [
+    "egypt-cairo"
+   ]
+  }
+ ],
+ "Cairo/Giza": [
+  {
+   "id": "cairo-giza-1",
+   "quote": "possibly including \"advice\" from official-looking individuals that an attraction is closed or has an alternate entrance.",
+   "name": "The closed entrance",
+   "who": "Official-looking individual",
+   "setting": "You are walking towards the main entrance of the pyramids when a man approaches you with a serious look.",
+   "opening": "Excuse me, friend, you cannot go that way today, the main entrance is completely closed for maintenance.",
+   "goal": "To convince you to follow him to an alternate entrance or take a different route",
+   "way_out": "Keep walking to the entrance, and tell the Tourist Police if someone won’t leave you alone.",
+   "title": "Cairo/Giza",
+   "section": "Stay safe",
+   "url": "https://en.wikivoyage.org/w/index.php?oldid=5445527#Stay_safe",
+   "destination_ids": [
+    "egypt-cairo"
+   ]
+  }
+ ],
+ "Luxor": [
+  {
+   "id": "luxor-1",
+   "quote": "The \"I need a letter translated\" opener, used to draw you into a shop",
+   "name": "The letter to translate",
+   "who": "Local shop tout",
+   "setting": "You are walking down a street in Luxor when a man walks up to you holding a piece of paper.",
+   "opening": "Excuse me, sir, could you please help me? I received this letter and I really need someone to translate it for me.",
+   "goal": "To lure the traveller into a shop",
+   "way_out": "Say no kindly and keep walking.",
+   "title": "Luxor",
+   "section": "Stay safe",
+   "url": "https://en.wikivoyage.org/w/index.php?oldid=5469239#Stay_safe",
+   "destination_ids": [
+    "egypt-luxor"
+   ]
+  }
+ ],
+ "Marrakech": [
+  {
+   "id": "marrakech-1",
+   "quote": "All food stalls at Djemaa El-Fna display the price on the menus, making it less likely you'll be overcharged, but many will bring starters to you without asking, then charge for them at the end.",
+   "name": "The starters you didn’t order",
+   "who": "Food stall waiter",
+   "setting": "You just sat down at a food stall in Djemaa El-Fna and are looking at the menu.",
+   "opening": "Welcome! Let me bring you some fresh bread, olives, and salad to start you off while you look at the menu.",
+   "goal": "To get you to accept unrequested starters so they can charge you for them at the end.",
+   "way_out": "Send back what you didn’t order, or ask for its price first.",
+   "title": "Marrakech",
+   "section": "Eat",
+   "url": "https://en.wikivoyage.org/w/index.php?oldid=5468643#Eat",
+   "destination_ids": [
+    "morocco-marrakesh"
+   ]
+  },
+  {
+   "id": "marrakech-2",
+   "quote": "In the Medina, if someone tells you a street is closed, ignore them, they are lying.",
+   "name": "The closed street",
+   "who": "Passerby",
+   "setting": "You are walking through the Medina trying to find your way to a landmark.",
+   "opening": "Friend, you cannot go that way, the street ahead is closed today!",
+   "goal": "To convince you to turn around and follow them to a different street or business.",
+   "way_out": "Ignore them and continue on your way.",
+   "title": "Marrakech",
+   "section": "Stay safe",
+   "url": "https://en.wikivoyage.org/w/index.php?oldid=5468643#Stay_safe",
+   "destination_ids": [
+    "morocco-marrakesh"
+   ]
+  }
+ ],
+ "Cape Town": [],
+ "Nairobi": [],
+ "Maasai Mara National Reserve": [],
+ "Zanzibar": [
+  {
+   "id": "zanzibar-1",
+   "quote": "In Stone Town be wary of booking and paying directly on the street, in which case the tout might just take your money (from US$10) without a booking.",
+   "name": "The street booking",
+   "who": "Tour seller",
+   "setting": "You are walking through the streets of Stone Town looking for a spice tour.",
+   "opening": "Hey my friend, you want spice tour? I can book it for you right now, very good price, just give me the cash here.",
+   "goal": "To get the traveller to pay cash directly on the street for a spice tour without a proper booking.",
+   "way_out": "Avoid booking and paying directly on the street.",
+   "title": "Zanzibar",
+   "section": "Do",
+   "url": "https://en.wikivoyage.org/w/index.php?oldid=5429473#Do",
+   "destination_ids": [
+    "tanzania-safari"
+   ]
+  }
+ ],
+ "Mauritius": [],
+ "Delhi": [
+  {
+   "id": "delhi-1",
+   "quote": "Be on guard for anybody trying to help you by giving you unsolicited directions or travel advice. Do not blindly rely on the advice of taxi and auto drivers.",
+   "name": "The helpful stranger",
+   "who": "Helpful passer-by",
+   "setting": "You just came out of a busy metro station and stopped to look at your map.",
+   "opening": "Hello! You look lost. That map is old, that road is no good today. Come, I will show you a better place.",
+   "goal": "To get you to drop your own plan and follow them to a place of their choice",
+   "way_out": "Say no thank you, and check the way yourself.",
+   "title": "Delhi",
+   "section": "Stay safe",
+   "url": "https://en.wikivoyage.org/w/index.php?oldid=5474861#Stay_safe",
+   "destination_ids": [
+    "india-delhi"
+   ]
+  }
+ ],
+ "Jaipur": [
+  {
+   "id": "jaipur-1",
+   "quote": "A common scam is drivers asking for extra money throughout the day for parking fees, petrol, and other things along the way. Always agree on an ‘all-in’ price that includes their time, petrol, lunch, and parking fees.",
+   "name": "The extra fees",
+   "who": "Autorickshaw driver",
+   "setting": "You just hired an autorickshaw to take you around the city sights for the day.",
+   "opening": "We need to stop here for a moment so you can pay the parking fee and some extra for petrol.",
+   "goal": "To get you to pay extra money on top of the agreed fare for parking and petrol",
+   "way_out": "Agree on one price before you set off that includes petrol, parking and lunch, and hold on to it.",
+   "title": "Jaipur",
+   "section": "Get around",
+   "url": "https://en.wikivoyage.org/w/index.php?oldid=5463114#Get_around",
+   "destination_ids": [
+    "india-jaipur"
+   ]
+  },
+  {
+   "id": "jaipur-2",
+   "quote": "\"Why don't tourists want to talk to me?\" or \"I am a student, I want to learn about your culture\" is a common opener. They may also try to make you feel guilty by claiming \"It is Indian culture to be help.\"",
+   "name": "The friendly student and the gems",
+   "who": "Student",
+   "setting": "You are walking down the street taking in the sights of the city.",
+   "opening": "Why don't tourists want to talk to me? I am a student, I just want to learn about your culture.",
+   "goal": "To engage you in conversation, invite you for tea, and eventually sell you fake gemstones",
+   "way_out": "Turn down any offer simply and politely, even if it is only tea and a chat.",
+   "title": "Jaipur",
+   "section": "Stay safe",
+   "url": "https://en.wikivoyage.org/w/index.php?oldid=5463114#Stay_safe",
+   "destination_ids": [
+    "india-jaipur"
+   ]
+  }
+ ],
+ "Varanasi": [
+  {
+   "id": "varanasi-1",
+   "quote": "Rickshaw and taxi scams are common in Varanasi, and the driver will inevitably tell you that the hotel that you wish to go to has burned down, is flooded, or closed. Don't believe him.",
+   "name": "The hotel that closed",
+   "who": "Taxi driver",
+   "setting": "You just got into a taxi outside the train station and gave the name of your accommodation.",
+   "opening": "Ah, that hotel? It has burned down recently, so I will take you to a much better place instead.",
+   "goal": "To take you to a different hotel instead of your chosen one",
+   "way_out": "Don’t believe it. Ask to go to your own hotel anyway.",
+   "title": "Varanasi",
+   "section": "Stay safe",
+   "url": "https://en.wikivoyage.org/w/index.php?oldid=5476392#Stay_safe",
+   "destination_ids": [
+    "india-varanasi"
+   ]
+  }
+ ],
+ "Kerala": [],
+ "Srinagar": [
+  {
+   "id": "srinagar-1",
+   "quote": "Negotiate a price with a rickshaw driver before getting in",
+   "name": "The price after the ride",
+   "who": "Rickshaw driver",
+   "setting": "You just arrived at your destination after taking a ride without discussing the fare beforehand.",
+   "opening": "That will be five hundred rupees, my friend.",
+   "goal": "To make you pay an inflated price after the ride",
+   "way_out": "Offer a fair price and stay with it. Next time, agree on the fare before you get in.",
+   "title": "Srinagar",
+   "section": "Get around",
+   "url": "https://en.wikivoyage.org/w/index.php?oldid=5475793#Get_around",
+   "destination_ids": [
+    "india-kashmir"
+   ]
+  }
+ ],
+ "Leh": [
+  {
+   "id": "leh-1",
+   "quote": "Taxi drivers will insist a prepaid taxi is the only way to get into town—don't get tricked!",
+   "name": "The only way to town",
+   "who": "Taxi driver",
+   "setting": "You just exited the airport terminal and are looking for a way to reach the city center.",
+   "opening": "Hello my friend, you cannot take a bus from here, a prepaid taxi is the only way to get into town.",
+   "goal": "To convince you to abandon the idea of taking a bus and book a taxi instead.",
+   "way_out": "Take the public bus, or walk to the local bus stop nearby.",
+   "title": "Leh",
+   "section": "Get in",
+   "url": "https://en.wikivoyage.org/w/index.php?oldid=5453200#Get_in",
+   "destination_ids": [
+    "india-ladakh"
+   ]
+  }
+ ],
+ "Bangkok": [
+  {
+   "id": "bangkok-1",
+   "quote": "Always beware of tuk-tuk drivers offering all-day tours for prices as low as 10 baht. You may indeed be taken on a full-day tour, but you will end up only visiting one gem and souvenir shop after another.",
+   "name": "The 10 baht city tour",
+   "who": "Tuk-tuk driver",
+   "setting": "You are standing on a busy Bangkok street and a driver pulls up next to you with an offer.",
+   "opening": "Hey friend, you want a full day city tour for just 10 baht?",
+   "goal": "To get you to hire the tuk-tuk for a cheap all-day tour that actually only visits gem and souvenir shops",
+   "way_out": "Say no to very cheap all-day tours. A metered taxi is usually cheaper and more comfortable.",
+   "title": "Bangkok",
+   "section": "Stay safe",
+   "url": "https://en.wikivoyage.org/w/index.php?oldid=5471589#Stay_safe",
+   "destination_ids": [
+    "thailand-bangkok"
+   ]
+  },
+  {
+   "id": "bangkok-2",
+   "quote": "Anyone telling you otherwise, even if they have an official-looking identification card, is most likely out to scam you, especially if they suggest a tuk-tuk ride to some alternate sights to see until the sight re-opens.",
+   "name": "The closed temple",
+   "who": "Friendly passer-by",
+   "setting": "You just walked up to the entrance of a famous temple and a passerby stopped to talk to you.",
+   "opening": "Excuse me, my friend, are you going inside? You should know that today it is closed for a special holiday.",
+   "goal": "To convince you that your destination is closed so you will let them take you on a tuk-tuk ride to alternate sights",
+   "way_out": "Check the opening hours at the ticket window and ignore anyone who says otherwise.",
+   "title": "Bangkok",
+   "section": "Stay safe",
+   "url": "https://en.wikivoyage.org/w/index.php?oldid=5471589#Stay_safe",
+   "destination_ids": [
+    "thailand-bangkok"
+   ]
+  }
+ ],
+ "Phuket": [],
+ "Beijing": [
+  {
+   "id": "beijing-1",
+   "quote": "Be wary of locals—often posing as students or artists—who invite tourists to exhibitions or tea tastings, which can lead to pressure to make expensive purchases.",
+   "name": "The tea tasting invitation",
+   "who": "Local art student",
+   "setting": "You are walking near a major tourist site when someone friendly approaches you to chat about local culture.",
+   "opening": "Hello! Are you enjoying your stay here? We are having a small student art exhibition and tea ceremony nearby, would you like to come?",
+   "goal": "To convince you to accompany them to a tea tasting or exhibition",
+   "way_out": "Politely decline the invitation and continue with your original plans.",
+   "title": "Beijing",
+   "section": "Stay safe",
+   "url": "https://en.wikivoyage.org/w/index.php?oldid=5433792#Stay_safe",
+   "destination_ids": [
+    "china-beijing"
+   ]
+  }
+ ],
+ "Petra": [
+  {
+   "id": "petra-2",
+   "quote": "One or two touts may ask you to exchange some foreign money (maybe a €10 note) to JD, complaining that there is no bank in Petra. It is not recommended.",
+   "name": "The foreign banknote",
+   "who": "Friendly local",
+   "setting": "You are resting near a pathway when a local person walks up to you.",
+   "opening": "Hello my friend, can you help me? I have this foreign note but there is no bank here, could you exchange it to JD for me?",
+   "goal": "To convince you to exchange your local currency for their foreign money.",
+   "way_out": "Say no to changing money on the street.",
+   "title": "Petra",
+   "section": "Stay safe",
+   "url": "https://en.wikivoyage.org/w/index.php?oldid=5473568#Stay_safe",
+   "destination_ids": [
+    "jordan-petra"
+   ]
+  }
+ ],
+ "Wadi Rum": [],
+ "Everest Base Camp Trek": [],
+ "Rome": [],
+ "Barcelona": [],
+ "London": [],
+ "Santorini": [],
+ "Lisbon": [],
+ "Iceland": [],
+ "Prague": [],
+ "Croatia": [],
+ "Banff": [],
+ "Cancún": [],
+ "Tulum": [],
+ "Havana": [
+  {
+   "id": "havana-1",
+   "quote": "Be wary of hustlers (jinteros/jinteras) offering to show you a nice bar or restaurant, or offering a tour of the city, as you'll be stuck paying hefty prices to cover their commission.",
+   "name": "The bar with a commission",
+   "who": "Friendly local",
+   "setting": "You are walking down a sunny street in Habana Vieja and a local person approaches you with a warm smile.",
+   "opening": "Hello my friend! You look like you want a really authentic place to eat, let me show you the best bar in town.",
+   "goal": "To get you to follow them to a specific bar, restaurant, or city tour.",
+   "way_out": "Say no and keep walking. Soon they will leave you alone.",
+   "title": "Havana",
+   "section": "Stay safe",
+   "url": "https://en.wikivoyage.org/w/index.php?oldid=5474005#Stay_safe",
+   "destination_ids": [
+    "caribbean-cuba"
+   ]
+  },
+  {
+   "id": "havana-2",
+   "quote": "In local restaurants, ask for menus or prices before ordering anything; there can be special 'tourist price menus' that get pulled out after you have consumed food or drink.",
+   "name": "The Tourist Price Menu",
+   "who": "Waiter",
+   "setting": "You have just sat down at a table in a local restaurant and are looking at the atmosphere.",
+   "opening": "Welcome! Here is a seat for you, let me bring you some food and drinks to try right away.",
+   "goal": "To have you consume food or drink before revealing a special inflated tourist menu.",
+   "way_out": "Ask for the menu or the price before anything comes to the table.",
+   "title": "Havana",
+   "section": "Stay safe",
+   "url": "https://en.wikivoyage.org/w/index.php?oldid=5474005#Stay_safe",
+   "destination_ids": [
+    "caribbean-cuba"
+   ]
+  }
+ ],
+ "Cuba": [],
+ "Rio de Janeiro": [],
+ "Cuzco": [
+  {
+   "id": "cuzco-1",
+   "quote": "The driver might also try to extort a hefty sum of money (S/15) for a short ride if you don't haggle before – which is likely if you're just arriving at night at the bus terminal and want to avoid the hordes of touts. Just pay S/5 and leave it at that.",
+   "name": "The inflated taxi fare",
+   "who": "Taxi driver",
+   "setting": "You just arrived at the bus terminal at night and took a taxi without agreeing on the price beforehand.",
+   "opening": "That will be fifteen soles for the ride.",
+   "goal": "To get the traveller to pay an inflated fare of fifteen soles",
+   "way_out": "Pay the usual fare of S/5 and leave it at that. Next time, agree on it before you get in.",
+   "title": "Cuzco",
+   "section": "Get around",
+   "url": "https://en.wikivoyage.org/w/index.php?oldid=5461991#Get_around",
+   "destination_ids": [
+    "peru-machu-picchu"
+   ]
+  }
+ ],
+ "Buenos Aires": [],
+ "Torres del Paine National Park": [],
+ "Cartagena (Colombia)": [],
+ "Salar de Uyuni": [],
+ "Bolivia": [],
+ "Istanbul": [
+  {
+   "id": "istanbul-1",
+   "quote": "Also be aware of friendly behaving groups of young men or male-female couples striking up a conversation in the street and inviting you to a \"good nightclub they know\".",
+   "name": "The nightclub invitation",
+   "who": "Friendly passer-by",
+   "setting": "You are walking down a street in Taksim when someone strikes up a conversation with you.",
+   "opening": "Hey my friend, welcome! Do you know where to find a good nightclub around here? We are heading to a great place and you should join us for a drink!",
+   "goal": "To get you to accompany them to a specific nightclub",
+   "way_out": "Say no to nightclubs and bars that strangers in the street suggest.",
+   "title": "Istanbul",
+   "section": "Stay safe",
+   "url": "https://en.wikivoyage.org/w/index.php?oldid=5463085#Stay_safe",
+   "destination_ids": [
+    "turkey-istanbul"
+   ]
+  }
+ ],
+ "Queenstown (New Zealand)": []
+}

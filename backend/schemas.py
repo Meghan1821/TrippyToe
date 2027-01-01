@@ -1,6 +1,6 @@
 """The shapes of data that go in and out. Pydantic checks every one of them.
 
-`PlannerReply`, `GuideDraft`, `LandmarkGuess`, `StopRatings` and `Voices` are also sent to Gemini as a JSON schema, so the model has to
+`PlannerReply`, `GuideDraft`, `LandmarkGuess`, `StopRatings`, `Voices`, `Scenes`, `Comeback` and `Judgement` are also sent to Gemini as a JSON schema, so the model has to
 answer in that shape. The descriptions are instructions the model reads.
 """
 import re
@@ -300,6 +300,87 @@ class FixReply(BaseModel):
     days: list[list[PlannedStop]]
     steps: list[str]  # what changed. Empty if no better plan was found
     rehearsal: RehearsalReply
+
+
+# ---- Scam practice ----
+
+MAX_LINES = 6  # how often the traveller can speak in one practice
+Line = Annotated[str, _tidy(300)]
+
+
+class Scene(BaseModel):
+    passage: int = Field(ge=1, description="The number of the passage that describes this trick")
+    quote: str = Field(min_length=20, description="The one or two sentences of that passage that describe the trick or how to avoid it, copied exactly, character for character")
+    name: Title = Field(min_length=3, description="What this trick is called, in three to six words, such as The hotel that closed")
+    who: Title = Field(min_length=3, description="Who the traveller meets, by job or role, such as Taxi driver. Never a nationality, religion or ethnic group.")
+    setting: Note = Field(min_length=10, description="Where the traveller is and what just happened, in one sentence that starts with You. It doesn't give away that this is a trick.")
+    opening: Note = Field(min_length=10, description="The first thing this person says to the traveller, in natural spoken English")
+    goal: Note = Field(min_length=5, description="What this person wants the traveller to agree to")
+    way_out: Note = Field(min_length=10, description="What the traveller can best do, in one sentence. Only what the passage supports.")
+
+
+class Scenes(BaseModel):
+    scenes: list[Scene] = Field(max_length=6, description="Empty if no passage describes a trick that plays out as a conversation")
+
+
+class SceneCard(BaseModel):
+    """What someone sees before they practise. The trick itself stays a surprise."""
+    id: str
+    who: str
+    setting: str
+    opening: str
+
+
+class SpokenLine(BaseModel):
+    role: Literal["them", "you"]
+    text: str = Field(min_length=1, max_length=300)
+
+
+class PracticeRequest(BaseModel):
+    scene_id: str = Field(max_length=60)
+    lines: list[SpokenLine] = Field(default=[], max_length=2 * MAX_LINES, description="Everything said after the opening")
+
+    @model_validator(mode="after")
+    def takes_turns(self):
+        """You, them, you, them... so nobody can put a second line in the other's mouth."""
+        if any(line.role != ("them" if i % 2 else "you") for i, line in enumerate(self.lines)):
+            raise ValueError("The lines have to take turns, starting with yours")
+        return self
+
+
+class Comeback(BaseModel):
+    traveller: Literal["resisting", "agreed", "left", "needs_help"] = Field(
+        description="agreed: in their last line they accepted what you want, paid, or went along. left: they ended the talk or walked away. needs_help: they seem to be in real trouble, or distressed, outside this exercise. Otherwise resisting.")
+    says: Line = Field(min_length=1, description="What you say next, in one to three short spoken sentences, in the language and script of the traveller's last line")
+
+
+class PracticeTurn(BaseModel):
+    says: str
+    is_over: bool
+    is_serious: bool = False  # the traveller seems to need real help, so there is nothing to score
+
+
+class JudgedLine(BaseModel):
+    number: int = Field(ge=1)
+    verdict: Literal["refused", "checked", "stalled", "gave_ground", "agreed"] = Field(
+        description="refused: a clear no, or left. checked: asked for proof or chose an independent way to find out. stalled: unclear, polite excuses, small talk, or a question that keeps the talk going. gave_ground: accepted part of it, gave away something useful, or bargained. agreed: went along with it or paid.")
+    why: Note = Field(min_length=1, description="One short sentence to the traveller about why this line worked or didn't")
+    better: Note = Field(default="", description="A stronger line they could have said instead. Empty for refused and checked.")
+
+
+class Judgement(BaseModel):
+    lines: list[JudgedLine] = Field(min_length=1, description="One entry for each numbered line of the traveller")
+
+
+class PracticeReview(BaseModel):
+    score: int
+    fooled: bool
+    name: str
+    goal: str
+    way_out: str
+    lines: list[JudgedLine]
+    quote: str
+    source: Source
 
 
 # Limits on sizes and patterns make a schema too complex for Gemini, which then refuses it

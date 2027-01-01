@@ -22,6 +22,7 @@ LONGEST_WAIT = 20  # seconds, for room under the limit of answers a minute
 # one-off. Then the bigger one, which has its own quota, covers for it.
 MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash-lite", "gemini-3.8-flash"]
 TIMEOUT_MS = 30_000
+BREATHER = 1.5  # seconds before the next try when Google is overloaded (503), which often passes quickly
 
 
 class NotSetUp(Exception):
@@ -76,6 +77,8 @@ def generate(client: genai.Client, system: str, contents, shape: type[Answer]) -
             return shape.model_validate_json(response.text or "")
         except errors.APIError as error:
             out_of_quota = is_out_of_quota(model, error) or out_of_quota
+            if error.code == 503:
+                time.sleep(BREATHER)
         except (ValidationError, httpx.HTTPError) as error:
             # Only the kind of error: the details can hold what the traveller wrote
             log.warning("%s gave no usable answer: %s", model, type(error).__name__)
