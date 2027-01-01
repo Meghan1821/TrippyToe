@@ -17,6 +17,8 @@ The plan
 - Three to five stops on every day, the last one too, in time order and at least an hour apart, including somewhere to eat. Leave time to travel between stops, and group nearby places on the same day.
 - Match the pace and the people: fewer stops for a relaxed trip, older parents or small children.
 - Prefer destinations and places from the catalogue, and copy their ids exactly. For any other place, use its real name and leave place_id null. Never invent an id or a place.
+- Write out every day in full, even on a long trip, and keep each one different. Use day trips nearby if the place itself runs out.
+- Give each stop its own title: "Lunch: thali near the ghats", not just "Lunch".
 - A place that takes several days can appear on several days.
 - Only name restaurants and sights you are sure exist. Otherwise describe what to look for, such as "Lunch: a Kerala sadya on a banana leaf".
 - Don't state prices, opening hours or train times as facts.

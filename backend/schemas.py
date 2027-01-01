@@ -6,7 +6,7 @@ shape. The descriptions are instructions the model reads.
 from datetime import date
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, BeforeValidator, Field
+from pydantic import BaseModel, BeforeValidator, Field, model_validator
 
 MAX_DAYS = 14
 
@@ -50,7 +50,16 @@ class Trip(BaseModel):
     travellers: int = Field(ge=1, le=12)
     style: Literal["budget", "midRange", "luxury"]
     budget: Budget | None = Field(default=None, description="Only if they gave an amount")
-    days: list[Day] = Field(min_length=1, max_length=MAX_DAYS, description="One entry for each day, in order")
+    day_count: int = Field(ge=1, le=MAX_DAYS, description="How many days the trip has")
+    days: list[Day] = Field(
+        min_length=1, max_length=MAX_DAYS, description="One entry for each day, in order: exactly day_count entries")
+
+    @model_validator(mode="after")
+    def has_every_day(self):
+        """On long trips the model sometimes promises 14 days and writes out only 4."""
+        if len(self.days) != self.day_count:
+            raise ValueError("The plan doesn't have as many days as it says")
+        return self
 
 
 class PlannerReply(BaseModel):

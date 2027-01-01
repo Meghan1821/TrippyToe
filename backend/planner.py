@@ -15,9 +15,9 @@ from .schemas import ChatRequest, PlannerReply, Trip, schema_for_model
 log = logging.getLogger(__name__)
 
 # Tried in order. The small model goes first: on the free tier it answers in a few seconds, where
-# the bigger one was often overloaded. The second covers for it when it is busy, has used up its
-# quota, or gives an answer that doesn't pass the checks.
-MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
+# the bigger one was often overloaded. It gets a second try, because a bad answer is usually a
+# one-off. Then the bigger one, which has its own quota, covers for it.
+MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash-lite", "gemini-3.8-flash"]
 TIMEOUT_MS = 30_000
 
 

@@ -17,7 +17,7 @@ def a_reply(**trip):
     stops = [{"time": "14:00", "title": "Boat ride"}, {"time": "09:00", "title": "Tea gardens"}]
     defaults = {
         "destination_id": "india-kerala", "destination_name": "Kerala", "country": "India",
-        "travellers": 2, "style": "midRange", "days": [{"stops": stops}, {"stops": stops}],
+        "travellers": 2, "style": "midRange", "day_count": 2, "days": [{"stops": stops}, {"stops": stops}],
     }
     return PlannerReply.model_validate({"reply": "Here you go.", "trip": defaults | trip}).model_dump_json()
 
@@ -60,7 +60,7 @@ def test_returns_a_trip_with_stops_in_time_order(post):
 
 def test_made_up_ids_are_dropped_but_the_stop_stays(post):
     stops = [{"time": "09:00", "title": "Moon base", "place_id": "moon-base"}]
-    response, _ = post(a_reply(days=[{"stops": stops}]))
+    response, _ = post(a_reply(day_count=1, days=[{"stops": stops}]))
     assert response.json()["trip"]["days"][0]["stops"][0] == {
         "time": "09:00", "title": "Moon base", "note": "", "place_id": None}
 
@@ -75,16 +75,16 @@ def test_dates_in_the_past_are_dropped(post):
     assert response.json()["trip"]["start_date"] is None
 
 
-@pytest.mark.parametrize("first", ["not json", '{"reply": "Hi", "trip": {"days": []}}', api_error(429), api_error(503)])
+@pytest.mark.parametrize("first", ["not json", a_reply(day_count=2).replace('"day_count":2', '"day_count":14'), '{"reply": "Hi", "trip": {"days": []}}', api_error(429), api_error(503)])
 def test_second_model_covers_for_the_first(post, first):
-    response, gemini = post(first, a_reply())
+    response, gemini = post(first, first, a_reply())
     assert response.status_code == 200
     assert [c["model"] for c in gemini.calls] == MODELS
 
 
 @pytest.mark.parametrize("answers, status", [
-    ([api_error(429), api_error(429)], 429),
-    ([api_error(503), "not json"], 502),
+    ([api_error(429)] * 3, 429),
+    ([api_error(503), "not json", "not json"], 502),
     ([api_error(403)], 503),
 ])
 def test_failures_become_clear_errors(post, answers, status):
