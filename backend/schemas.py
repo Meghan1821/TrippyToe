@@ -11,6 +11,7 @@ from pydantic import BaseModel, BeforeValidator, Field, model_validator
 
 MAX_DAYS = 14
 CITATION = r"\[(\d+(?:\s*,\s*\d+)*)\]"  # [2] or [1, 3]
+CLOCK = r"^([01]\d|2[0-3]):[0-5]\d$"  # 09:30
 
 
 def _tidy(limit: int):
@@ -24,7 +25,7 @@ ReplyText = Annotated[str, _tidy(800)]
 
 
 class Stop(BaseModel):
-    time: str = Field(pattern=r"^([01]\d|2[0-3]):[0-5]\d$", description="24-hour start time, such as 09:30")
+    time: str = Field(pattern=CLOCK, description="24-hour start time, such as 09:30")
     title: Title = Field(min_length=1, description="What to do, in a few words")
     note: Note = Field(default="", description="One short, practical sentence. May be empty.")
     place_id: str | None = Field(
@@ -115,6 +116,55 @@ def cited_numbers(text: str) -> list[int]:
     """[2, 1] for "Take the train [2], not the bus [1, 2]." """
     groups = re.findall(CITATION, text)
     return list(dict.fromkeys(int(n) for group in groups for n in re.findall(r"\d+", group)))
+
+
+class PlannedStop(BaseModel):
+    """A stop on the trip page. The website keeps its photo, pin and so on, and finds them again by `id`."""
+    id: str = Field(min_length=1, max_length=20)
+    time: str = Field(pattern=CLOCK)
+    title: str = Field(min_length=1, max_length=120)
+    note: str = Field(default="", max_length=300)
+    place_id: str | None = None
+    is_suggestion: bool = False  # a meal or a stroll the app filled in, not something the traveller picked
+
+
+class Place(BaseModel):
+    id: str = Field(max_length=100)
+    name: str = Field(max_length=120)
+    category: str = Field(default="", max_length=60)
+    duration: str = Field(default="", max_length=40)
+
+
+class Weather(BaseModel):
+    label: str = Field(max_length=40)
+    max: int
+    min: int
+    rain_chance: int | None = None
+
+
+class OpenTrip(BaseModel):
+    """The trip someone has open, as the page shows it."""
+    destination_id: str | None = None
+    destination_name: str = Field(min_length=1, max_length=120)
+    country: str = Field(default="", max_length=80)
+    start_date: date | None = None
+    travellers: int = Field(default=2, ge=1, le=12)
+    style: Literal["budget", "midRange", "luxury"] = "midRange"
+    days: list[Annotated[list[PlannedStop], Field(max_length=40)]] = Field(min_length=1, max_length=MAX_DAYS)
+    places: list[Place] = Field(default=[], max_length=20)
+    forecast: dict[date, Weather] | None = Field(default=None, max_length=20)  # None: it didn't load
+
+
+class AssistantRequest(BaseModel):
+    messages: list[Message] = Field(min_length=1, max_length=20)
+    trip: OpenTrip
+    today: date
+
+
+class AssistantReply(BaseModel):
+    reply: str
+    steps: list[str]  # what the assistant did, written by our code and not by the model
+    days: list[list[PlannedStop]] | None = None  # the changed plan, or None if nothing changed
 
 
 # Limits on sizes and patterns make a schema too complex for Gemini, which then refuses it

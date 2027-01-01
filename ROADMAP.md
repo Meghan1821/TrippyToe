@@ -44,7 +44,7 @@ Effort: 🟢 small (≤1 day) · 🟡 medium (2–5 days) · 🔴 large (1–3 w
 | 21 | **Weather forecast for trip dates** | MMT "weather at destination" | ✅ done | Open-Meteo API (free, no key). |
 | 22 | **Live currency rates** | n/a | 🟢 | Frankfurter API (free, no key). Replaces the hard-coded rates in `currency.js`. |
 | 23 | **Real AI itineraries** | MMT "Myra" assistant | 🟡 | A Vercel serverless function calls an LLM API. The current planner is template-based. |
-| 24 | **AI trip chat assistant** | MMT Myra, Booking AI | 🟡 | "Make day 2 more relaxed" or "add a vegetarian dinner spot". |
+| 24 | **AI trip chat assistant** | MMT Myra, Booking AI | ✅ done | An agent with tools, on the trip page. See the README. |
 | 25 | **Real attraction photos & details** | Tripadvisor | 🟡 | Wikipedia / Wikimedia API (free). |
 | 26 | **Search any city worldwide** | All OTAs | 🟡 | Photon / Nominatim geocoding (free) for autocomplete beyond the built-in 59 destinations. |
 | 27 | **Visa requirement checker** | MMT "Visa" tab | 🟡 | "Indian passport → Thailand: visa on arrival". Start with a static dataset. |

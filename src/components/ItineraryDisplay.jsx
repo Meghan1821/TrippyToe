@@ -1,16 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Box, Pencil, RotateCcw } from 'lucide-react';
+import { Box, Pencil, RotateCcw, WandSparkles } from 'lucide-react';
 import { sizedImage } from '../utils/image';
 import { formatDay } from '../utils/dates';
 import DayWeather from './DayWeather';
 import TripMap from './TripMap';
 import TightPlan from './TightPlan';
+import TripAssistant from './TripAssistant';
 import DirectionsLink from './DirectionsLink';
 import { placeDirections, spotDirections } from '../utils/directions';
 import { visitLength } from '../utils/pacing';
+import { useTripAssistant } from '../hooks/useTripAssistant';
 import { findArModel } from '../data/arModels';
 
-export default function ItineraryDisplay({ itinerary, plan, isEdited, onEdit, onReset, onChangeDays, destination, forecast, arUrlFor, onViewAR, actions }) {
+export default function ItineraryDisplay({ trip, itinerary, plan, isEdited, onEdit, onAssistantPlan, onReset, onChangeDays, destination, forecast, arUrlFor, onViewAR, actions }) {
   const [selectedDay, setSelectedDay] = useState(1);
   const [turn, setTurn] = useState(''); // which way the day's plan swings in
   const chooseDay = (day) => {
@@ -40,6 +42,11 @@ export default function ItineraryDisplay({ itinerary, plan, isEdited, onEdit, on
   // If the trip gets shorter (or a new trip loads), never point at a day that no longer exists
   const activeDay = Math.min(selectedDay, itinerary.days.length);
   const currentDay = itinerary.days.find((d) => d.dayNumber === activeDay);
+
+  const assistant = useTripAssistant({
+    trip, plan, itinerary, destination, forecast, onApply: onAssistantPlan, onShowDay: chooseDay,
+  });
+  const [isAssistantOpen, setIsAssistantOpen] = useState(false);
 
   /** "Day 2 of 3" for a place that takes several days */
   const partOfStay = (place) => {
@@ -104,23 +111,31 @@ export default function ItineraryDisplay({ itinerary, plan, isEdited, onEdit, on
 
       <TripMap key={destination.id} destination={destination} days={itinerary.days} activeDay={activeDay} />
 
+      {/* Outside the day below, which starts afresh when another day is chosen */}
+      <div className="mt-5 flex flex-wrap items-center gap-2.5 print:hidden">
+        <button onClick={() => setIsAssistantOpen(open => !open)} aria-expanded={isAssistantOpen} className="btn-primary">
+          <WandSparkles className="h-[18px] w-[18px]" /> Ask AI to change it
+        </button>
+        <button onClick={startEditing} disabled={editorStatus === 'loading'} className="btn-secondary">
+          <Pencil className="h-[18px] w-[18px]" /> Edit it yourself
+        </button>
+        {editorStatus === 'failed' && <p role="alert" className="text-muted">The editor couldn’t load. Check your connection and try again.</p>}
+      </div>
+      {isAssistantOpen && (
+        <TripAssistant
+          assistant={assistant}
+          dayCount={itinerary.days.length}
+          hasDates={Boolean(trip.start)}
+          onClose={() => setIsAssistantOpen(false)}
+        />
+      )}
+
       <div key={activeDay} className={turn}>
       <div className="hidden pt-4 text-xl font-bold print:block">Day {activeDay}</div>
       <div className="mt-3">
         {currentDay.date && (
           <DayWeather day={currentDay} forecast={forecast} bestTime={destination.bestTime} />
         )}
-      </div>
-
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-line py-4 print:hidden">
-        <p className="text-muted">
-          {editorStatus === 'failed'
-            ? 'The editor couldn’t load. Check your connection and try again.'
-            : 'Move stops around, add your own and leave notes.'}
-        </p>
-        <button onClick={startEditing} disabled={editorStatus === 'loading'} className="btn-primary">
-          <Pencil className="h-[18px] w-[18px]" /> Edit plan
-        </button>
       </div>
 
       {/* Timeline */}

@@ -16,6 +16,7 @@ Requires Node 18+.
 ## Features
 
 - **AI trip planner**: describe a trip in your own words and get a day-by-day plan, then ask for changes. See [AI trip planner](#ai-trip-planner) below.
+- **Trip assistant**: on a trip, ask for a change such as "Day 2 is too packed" or "plan around the rain", and an AI agent makes it. See [Trip assistant](#trip-assistant) below.
 - **Travel guide**: ask a question about a place and get a short answer with links to the articles it came from. See [Travel guide](#travel-guide) below.
 - **Search & autocomplete** across the destination catalogue. Unknown places get a generated plan.
 - **Day-by-day itinerary** with morning, afternoon and evening activities, paced by how long each place takes (`src/utils/pacing.js`). If the places need more days than the trip has, the page says so and offers to add them. It recalculates when you toggle attractions, change the dates or number of days or switch budget tier.
@@ -52,6 +53,27 @@ TripChat.jsx ──POST /api/chat──▶ FastAPI (backend/main.py) ──▶ G
 6. **Opening the trip.** The plan becomes an edited plan in the link, so maps, editing, saving and sharing work as for any other trip.
 
 Two kinds of tests: `tests/` uses a stand-in for Gemini and checks our code. `evals/` sends 10 conversations to the real model and scores each answer with plain rules, such as the right number of days, real place ids and no overlapping stops.
+
+## Trip assistant
+
+This is an AI agent: a model that works in a loop and uses tools. The planner above makes one call and writes a whole trip. The assistant looks at the open trip, decides what to do, does it, sees what happened, and goes on until it is finished.
+
+```
+"It may rain on Saturday"
+   └▶ Gemini: check_weather()              ──▶ our code: "Saturday: Thunderstorm, 95% chance of rain"
+   └▶ Gemini: move_stop("s6", day 3, 16:30) ──▶ our code: day 3 as it is now, or what went wrong
+   └▶ Gemini: "I moved the beach to Sunday, because Saturday looks wet."
+```
+
+1. **Tools** (`backend/trip_tools.py`). `check_weather`, `search_guide`, `move_stop`, `add_stop`, `remove_stop`, `set_note` and `set_trip_length`. Each has a Pydantic model, which Gemini gets as a JSON schema and which checks what comes back. The model only ever names a tool and its arguments. Our code does the work.
+2. **The loop** (`backend/assistant.py`). Run the tools the model asks for, send back the results, ask again. It stops when the model replies without asking for a tool, or after 7 rounds or 90 seconds. Without a limit, a confused model could use up the free quota.
+3. **Mistakes go back to the model.** A made-up stop, a day that doesn't exist or a badly written time comes back as an error it can read, so it can try something else.
+4. **Small edits, not a new plan.** Each stop has an id, and only the tools can change one. Stops nobody asked about can't be lost or reworded, and keep their map pins and notes.
+5. **You can see what it did.** The list under each reply is written by our code from the tools that ran, not by the model. Changes show up at once, and one press undoes them.
+6. **The forecast comes from the browser**, which has already loaded it for the page. Open-Meteo limits requests by address, and a server shares its address with many other sites.
+7. **The guide is a tool too.** `search_guide` is the vector search described below, so ideas for a rainy day come from real articles.
+
+`evals/assistant.py` gives the real model a 3-day trip with a made-up storm on day 2. It scores the plan that comes out: is the beach on a dry day, is anything lost, were the other days left alone?
 
 ## Travel guide
 
@@ -93,6 +115,7 @@ uvicorn api.index:app --reload --port 8000          # next to `npm run dev`, whi
 pytest                                              # no key needed
 python -m evals.run                                 # or --url https://trippy-toe.vercel.app
 python -m evals.guide                               # the same for the travel guide
+python -m evals.assistant                           # and the trip assistant, which needs no server running
 ```
 
 Run `npm run catalogue` after changing `src/data`, so the planner knows about it.
@@ -103,6 +126,7 @@ Run `npm run catalogue` after changing `src/data`, so the planner knows about it
 api/index.py                    # Where Vercel starts the Python backend
 backend/                        # main (web API), gemini (calls and errors), schemas
                                 # AI planner: planner, prompt, catalogue
+                                # Trip assistant: assistant (the loop), trip_tools
                                 # Travel guide: guide, library (search), build_library
 evals/                          # Scores the real model's answers
 tests/                          # Backend tests, without the real model
@@ -124,6 +148,7 @@ src/
 │   ├── useForecast.js          # Forecast for the open trip
 │   ├── useAccount.js           # Who is signed in
 │   ├── usePlanChat.js          # The conversation with the AI planner
+│   ├── useTripAssistant.js     # The conversation with the trip assistant
 │   ├── useSavedTrips.js        # Saved trips, on the device or in the account
 │   ├── usePlaceSearch.js       # Finding the place of a stop someone adds
 │   └── useLocalStorage.js      # Persisted state
@@ -131,6 +156,7 @@ src/
 │   ├── api.js                  # Calls the Python backend
 │   ├── aiPlanner.js            # Itinerary generator for the search form (rules, not AI)
 │   ├── chatTrip.js             # Turns the AI planner's trip into the app's
+│   ├── assistantTrip.js        # The open trip to and from the trip assistant
 │   ├── pacing.js               # How much fits in a day, and sharing places out over a trip
 │   ├── planEdits.js            # Edited plans: changes, and reading/writing them in the link
 │   ├── destinationGenerator.js # Plans for places not in the catalogue
@@ -145,7 +171,7 @@ src/
 │   └── image.js                # Picks photo URLs at the rendered size
 ├── globe/                      # 3D globe (three.js, loaded after the page): scene + landmark models
 └── components/
-    ├── SplashLoader, Navbar, SearchHero, HeroGlobe, TripChat, AskGuide
+    ├── SplashLoader, Navbar, SearchHero, HeroGlobe, TripChat, TripAssistant, AskGuide
     ├── PopularDestinations, PlanFeatures, DestinationGrid
     ├── TripSummary, TripDates, TierPicker, DayWeather
     ├── OriginPicker, TravellersStepper, Stepper

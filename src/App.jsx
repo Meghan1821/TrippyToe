@@ -247,6 +247,10 @@ export default function App() {
     return done;
   };
 
+  /** Returns what undoes it, or null if the plan doesn't fit */
+  const applyAssistantPlan = (nextPlan) =>
+    editPlan(nextPlan, { days: nextPlan.length }) ? undoTo(trip) : null;
+
   const resetPlan = () => {
     replaceTrip({ ...trip, plan: null });
     showToast('Back to the suggested plan', undoTo(trip));
@@ -405,6 +409,8 @@ export default function App() {
             <div id="plan" className="min-w-0 scroll-mt-20">
               <ItineraryDisplay
                 key={activeDestination.id}
+                trip={trip}
+                onAssistantPlan={applyAssistantPlan}
                 plan={plan || planFromItinerary(itinerary)}
                 isEdited={Boolean(plan)}
                 onEdit={handleEditPlan}
