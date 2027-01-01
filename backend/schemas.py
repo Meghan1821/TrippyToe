@@ -1,6 +1,6 @@
 """The shapes of data that go in and out. Pydantic checks every one of them.
 
-`PlannerReply`, `GuideDraft` and `LandmarkGuess` are also sent to Gemini as a JSON schema, so the model has to
+`PlannerReply`, `GuideDraft`, `LandmarkGuess`, `StopRatings` and `Voices` are also sent to Gemini as a JSON schema, so the model has to
 answer in that shape. The descriptions are instructions the model reads.
 """
 import re
@@ -210,6 +210,96 @@ class LandmarkAnswer(BaseModel):
     about: str = ""
     destination_id: str | None = None
     place_id: str | None = None
+
+
+Who = Literal["adult", "teenager", "child", "grandparent", "tires_easily"]
+
+
+class StopRating(BaseModel):
+    """What a visit is like. The model judges this, and the rehearsal counts with it."""
+    is_break: bool
+    outdoors: bool
+    effort: int = Field(ge=1, le=4)
+    suits_children: bool
+    when: Literal["any", "morning", "evening"] = "any"
+    opens: int = Field(default=9, ge=0, le=23)  # the hour it usually opens
+    minutes: Annotated[int, BeforeValidator(lambda m: max(10, min(720, m)) if isinstance(m, int) else m)]  # a trek takes days
+
+
+class NumberedRating(StopRating):
+    number: int = Field(description="The number of the stop in the list")
+
+    def rating(self) -> StopRating:
+        return StopRating(**self.model_dump(exclude={"number"}))
+
+
+class StopRatings(BaseModel):
+    ratings: list[NumberedRating]
+
+
+class StopFacts(BaseModel):
+    """What the website knows about a stop: its map pin, and how long it is listed to take."""
+    position: tuple[Annotated[float, Field(ge=-90, le=90)], Annotated[float, Field(ge=-180, le=180)]] | None = None
+    minutes: int | None = Field(default=None, ge=10, le=720)
+
+
+class RehearsalRequest(BaseModel):
+    trip: OpenTrip
+    company: list[Who] = Field(min_length=1, max_length=5)
+    facts: dict[str, StopFacts] = Field(default={}, max_length=200)  # by stop id
+    ratings: dict[str, StopRating] = Field(default={}, max_length=200)  # by title, from an earlier rehearsal
+
+    @model_validator(mode="after")
+    def is_small_enough(self):
+        self.company = list(dict.fromkeys(self.company))
+        if sum(len(day) for day in self.trip.days) > 112:  # 8 a day for two weeks
+            raise ValueError("Too many stops to rehearse")
+        return self
+
+
+class Moment(BaseModel):
+    """One stop, as it went in the rehearsal."""
+    stop_id: str
+    day: int
+    time: str
+    until: str
+    title: str
+    walked_km: float  # so far that day
+    energy: dict[Who, int]  # 0 to 100, at the end of the stop
+    weather: str | None
+
+
+class Problem(BaseModel):
+    stop_id: str
+    day: int
+    kind: Literal["exhausted", "rain", "heat", "late", "rushed", "hungry", "bored", "bedtime"]
+    who: Who | None
+    text: str
+
+
+class Voice(BaseModel):
+    stop_id: str
+    who: Who
+    says: Annotated[str, _tidy(200)] = Field(min_length=1)
+
+
+class Voices(BaseModel):
+    voices: list[Voice]
+
+
+class RehearsalReply(BaseModel):
+    score: int
+    moments: list[Moment]
+    problems: list[Problem]
+    voices: list[Voice]
+    ratings: dict[str, StopRating]
+    knows_weather: bool
+
+
+class FixReply(BaseModel):
+    days: list[list[PlannedStop]]
+    steps: list[str]  # what changed. Empty if no better plan was found
+    rehearsal: RehearsalReply
 
 
 # Limits on sizes and patterns make a schema too complex for Gemini, which then refuses it
